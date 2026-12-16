@@ -41,7 +41,7 @@ From the repository root in an environment with the display dependencies install
 ~~~powershell
 cd zimam-v2
 python -B -m unittest discover -s tests -q
-python -B -m unittest qt_display qt_fleet -q
+python -B -m unittest discover -s tests -p "qt_*.py" -q
 ~~~
 
 To rebuild the static site and translated guides after editing `tools/locales.json`, run `python -B tools/site.py`. The site is served from `docs/`. It uses local images, regular links and no tracking scripts.
