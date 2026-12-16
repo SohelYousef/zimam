@@ -1,0 +1,2 @@
+-r requirements-s07-regions.txt
+PyQt5==5.15.11

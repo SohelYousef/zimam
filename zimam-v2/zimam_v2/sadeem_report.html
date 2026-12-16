@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سديم • الجولة التجريبية S01</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f0;color:#16302b;font:17px/1.7 "Segoe UI",Tahoma,Arial,sans-serif}
+main,header>div,nav>div{width:min(1140px,91%);margin:auto}
+header,nav{background:#103832;color:#f6fbf9}nav{border-bottom:1px solid #33554e}
+nav>div{display:flex;align-items:center;gap:26px;padding:12px 0;overflow:auto;white-space:nowrap}
+nav b{color:#b3edda;font-size:1.25rem;margin-left:auto}nav a{color:inherit;text-decoration:none;font-size:.92rem}
+header>div{padding:32px 0 48px}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4.5vw,49px);line-height:1.4;margin:8px 0}h2{font-size:1.65rem;line-height:1.4;margin-bottom:10px}
+header p{max-width:780px;color:#c9e1d8}small{font-size:14px;color:#49625c}
+.tag{color:#ffca8d;font-size:.93rem;font-weight:bold}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:-20px;gap:12px}
+.stats div,article,.note{border-radius:14px;border:1px solid #d5dfd8;background:white;overflow:hidden}
+.stats div{padding:16px 22px;color:#47635a;font-size:15px}
+.stats b{display:block;color:#103832;font-size:31px;font-weight:650;line-height:1.3;font-variant-numeric:tabular-nums}
+section{margin:36px 0}section>p{max-width:900px}
+.tools,.filters,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.tools{justify-content:space-between;margin:18px 0}
+button,label,a{cursor:pointer}button{font:inherit;color:inherit;background:white;padding:6px 14px;border:1px solid #cfdad3;border-radius:8px;font-size:15px}
+button[aria-pressed=true]{background:#175749;color:white;border-color:#175749}
+button:hover{border-color:#186354}
+button:focus-visible,a:focus-visible{outline:3px solid #ec843d;outline-offset:3px}
+.legend{font-size:15px;gap:15px}input{accent-color:#126654;width:17px;height:17px;vertical-align:middle}
+.key{display:inline-block;width:20px;height:14px;margin:0 3px;vertical-align:middle;border:2px dashed #068c9d}
+.key.detect{border:2px solid #dd7009}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.shot{display:block;position:relative;aspect-ratio:1;overflow:hidden;background:#15372e}
+.shot img{display:block;width:100%;height:100%;object-fit:contain}
+.shot i{pointer-events:none;position:absolute;outline:2px dashed #5cefff;box-shadow:0 0 0 1px #163531;z-index:1}
+.shot i.pred{outline:2px solid #ffad45}
+.hide-ref .ref,.hide-pred .pred{display:none}
+.caption{padding:12px 14px;font-size:15px}
+.caption b{display:block;margin-bottom:3px}
+.miss b{color:#ab4119}.match b{color:#08664d}
+.note{padding:22px 26px;margin:26px 0}.note h3{margin-bottom:6px}
+#raw{margin-top:18px;grid-template-columns:repeat(5,minmax(0,1fr))}
+#raw .shot{background:#e6eae4;aspect-ratio:1.35}
+#raw img{object-fit:contain}
+#raw small{display:block;padding:6px 12px}
+a{color:#00695a}nav a{color:#fff}
+footer{padding:24px 0 42px;border-top:1px solid #ccd7d2;color:#546c61}
+@media(max-width:900px){.grid,#raw{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:610px){.grid,#raw{grid-template-columns:1fr 1fr;gap:10px}nav>div{gap:14px}.stats div,.caption{padding:9px 11px}.stats b{font-size:25px}.caption b{font-size:14px}.caption small{font-size:13px}.note{padding:16px}.stats div{font-size:14px}.legend{gap:8px}header>div{padding:22px 0 38px}}
+</style>
+</head>
+<body>
+<nav><div><b>زمام / سديم</b><a href="#test">الاختبار</a><a href="#candidates">الأرشيف</a><a href="#next">الدفعة التالية</a></div></nav>
+<header><div><div class="tag">S01 &nbsp; • &nbsp; نموذج تجريبي للمراجعة فقط</div>
+<h1>وين نجح سديم ووين فاته الخطر؟</h1>
+<p>أول تجربة لتدريب نموذج منفصل على جزء من أرشيف سديم القديم. تعلّم الدخان واللهب كفئة واحدة. لم يتغيّر النموذج المستخدم في النسخة الأولى.</p></div></header>
+<main>
+<div class="stats" id="stats"></div>
+<section id="test">
+<h2>صور الاختبار المحجوزة</h2>
+<p>قارن الوسم المرجعي بتوقّع النموذج. كل صورة هنا تمثّل مجموعة مصدر مختلفة حسب أسماء الملفات. اضغط على الصورة لفتح الأصل، أو أخفِ إحدى الطبقتين لفحص مكان الكشف.</p>
+<div class="tools">
+<div class="filters" id="filters"></div>
+<div class="legend">
+<label><input type="checkbox" id="ref" checked> <span class="key"></span> الوسم المرجعي</label>
+<label><input type="checkbox" id="pred" checked> <span class="key detect"></span> توقع سديم</label>
+</div></div>
+<div id="cases" class="grid"></div>
+<div class="note"><h3>كيف نقرأ الأرقام؟</h3><p id="explain"></p><p id="split"></p>
+<p>أعطت النسخة القديمة أرقامًا على صور تعلّمت منها. لا يصح ترتيب النموذجين بتلك الأرقام. الاختبار الحالي صغير ولا يثبت سرعة الإنذار في الغابات.</p></div>
+</section>
+<section id="candidates"><h2>صور من الأرشيف تستحق المراجعة</h2>
+<p id="archive"></p>
+<div id="raw" class="grid"></div></section>
+<section class="note" id="next"><h2>شو نحتاج بالدفعة التالية؟</h2>
+<p>ابدأ بمقطعين أو ثلاثة من أرشيف مسموح باستخدامه. نحتاج دخانًا خفيفًا بعيدًا، ولهبًا بين الأشجار، وضبابًا أو غبارًا يلتبس بالدخان، وغابات عادية. احتفظ بالمقطع الكامل وبداية المشهد. لا حاجة للقص أو رسم مربعات.</p>
+<p>المجلد المخصّص هو <bdi>zimam-v2 / SADEEM-Inbox</bdi>. احتفظ بمقاطع الحادث نفسه معًا، ولا تقترب من حريق لجمع البيانات.</p>
+</section>
+<footer>التقرير يعمل على الجهاز من دون اتصال. تبقى الصور في مجلداتها. نتائج التجربة مخصّصة للمراجعة البشرية.</footer>
+</main>
+<script>
+const data=/*DATA*/null;
+const q=id=>document.getElementById(id);
+const s=data.test.summary, split=data.split;
+const add=(tag,parent,text,cls='')=>{
+ const node=document.createElement(tag);node.className=cls;if(text!==null)node.textContent=text;parent.appendChild(node);return node;
+};
+for(const [value,name] of [
+ [s.localized_images+' من '+s.positive_images,'صور إيجابية بتحديد صحيح'],
+ [s.tp+' من '+(s.tp+s.fn),'مربعات مرجعية طابقها النموذج'],
+ [s.flagged_negative+' من '+s.negative_images,'صور خلفية ظهرت فيها توقعات'],
+ [(100*s.map50).toFixed(1)+'%','متوسط الدقة عند IoU 0.50']
+]){
+ const el=add('div',q('stats'),null);add('b',el,value);el.append(name);
+}
+q('explain').textContent='عند عتبة ثقة '+s.score+' وتداخل مكاني 50%، طابق النموذج '+s.tp+' صناديق، وفاته '+s.fn+'، وأعطى '+s.fp+' من الصناديق الزائدة. قد تنجح مطابقة جزء من الصورة وتفوت مواضع أخرى فيها. بلغ mAP50–95 نحو '+(s.map50_95*100).toFixed(1)+'% عبر عتبات التداخل المختلفة.';
+q('split').textContent='تقسيم التجربة يضم '+split.train.images+' صورة تدريب و'+split.valid.images+' للتحقق واختيار الوزن و'+split.test.images+' للاختبار. لا تستعمل صور الاختبار لتعديل العتبات.';
+function photo(parent,url,alt){
+ const anchor=add('a',parent,null,'shot');anchor.href=url;anchor.target='_blank';anchor.rel='noopener';
+ const img=add('img',anchor,null);img.alt=alt;img.src=url;return anchor;
+}
+function draw(parent,arr,cls){
+ const [x,y,r,b]=arr;
+ const rect=add('i',parent,null,cls);
+ Object.assign(rect.style,{left:x*100+'%',top:y*100+'%',width:(r-x)*100+'%',height:(b-y)*100+'%'});
+}
+const names={miss:'لم يُحدَّد موضع صحيح',match:'مطابقة مكانية',clear:'خلفية بلا كشف',extra:'كشف على خلفية'};
+const cards=data.test.rows.map((row,index)=>{
+ const type=row.positive_images?(row.tp?'match':'miss'):(row.fp?'extra':'clear');
+ const card=add('article',q('cases'),null,type);
+ const picture=photo(card,row.url,'لقطة الاختبار '+(index+1));
+ for(const r of row.reference)draw(picture,r,'ref');
+ for(const p of row.predictions)draw(picture,p.box,'pred');
+ const body=add('div',card,null,'caption');
+ add('b',body,(index+1)+' · '+names[type]);
+ add('small',body,'مطابق '+row.tp+'  ·  فائت '+row.fn+'  ·  زائد '+row.fp);
+ return {type,card};
+});
+for(const [key,name] of Object.entries({all:'الكل',miss:'الفائتة',match:'فيها تطابق',clear:'الخلفيات',extra:'كشف زائد على خلفية'})){
+ const n=cards.filter(item=>key==='all'||item.type===key).length;
+ if(!n)continue;
+ const b=add('button',q('filters'),name+' ('+n+')');b.type='button';
+ b.setAttribute('aria-pressed',String(key==='all'));
+ b.onclick=()=>{
+  for(const btn of q('filters').children)btn.setAttribute('aria-pressed',String(b===btn));
+  for(const item of cards)item.card.hidden=key!=='all'&&item.type!==key;
+ };
+}
+for(const key of ['ref','pred'])q(key).onchange=()=>q('cases').classList.toggle('hide-'+key,!q(key).checked);
+q('archive').textContent='من أصل '+data.raw.all+' صورة خام، اختار الفحص '+data.raw.items.length+' لا تشبه بقوة أي صورة من صور التصدير الـ585. قارنا أنماط الإضاءة بحجم مصغّر مع مراعاة الانعكاس الأفقي. لا يثبت هذا اختلاف الحادث أو صحة الوسم. هذه الصور لم تدخل الجولة من الأرشيف الخام.';
+data.raw.items.forEach((row,i)=>{
+ const item=add('article',q('raw'),null);
+ photo(item,row.url,'صورة خام '+(i+1));
+ add('small',item,'مرشّح '+(i+1));
+});
+</script>
+</body>
+</html>

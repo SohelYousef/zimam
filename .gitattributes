@@ -1,0 +1,9 @@
+* text=auto
+*.pt binary
+*.npz binary
+*.png binary
+*.wav binary
+*.safetensors binary
+*.py text eol=lf
+*.md text eol=lf
+*.html text eol=lf

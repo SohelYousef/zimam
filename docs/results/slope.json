@@ -1,0 +1,11 @@
+{
+  "source": "https://huggingface.co/datasets/Kyoma001/IGNITE-fire-dataset/resolve/main/0003/raw/video.mp4",
+  "first_packet": 4500,
+  "bytes": [
+    1290376132,
+    1312069531
+  ],
+  "frames": 104,
+  "digest": "7a353dd067885c80d01fc2c9bb53e6e537f1d08aaecb939163770dbf62c12c46",
+  "video_sha": "d3d75abc4a1636d0f79cff6bd90c5fdd92de3534d3fa253b0d39bac93fa727e2"
+}

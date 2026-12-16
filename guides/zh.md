@@ -1,0 +1,94 @@
+[English](en.md) · [العربية](ar.md) · [简体中文](zh.md) · [Deutsch](de.md) · [Français](fr.md) · [Italiano](it.md) · [Español](es.md)
+
+# ZIMAM v2 · 用于森林火灾监测与水上救援的无人机视频分析
+
+ZIMAM 帮助林业团队、无人机操作员和水上救援研究人员审阅航拍视频。Sadeem 标记烟雾和火焰，Yamm 标记水中人员和可能的遇险迹象，供人工复核。
+
+[查看版本](https://github.com/SohelYousef/zimam/releases/tag/v2.0.0) · [洽谈试点](https://github.com/SohelYousef/zimam/issues/new?title=ZIMAM%20v2%20%7C%20) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/zh/)
+
+## Sadeem S13 · 烟雾与火焰跟踪
+
+在这一帧中，Sadeem S13 在较大的烟雾区域内单独框出了两处火焰。系统区分淡烟和雾，补偿相机运动，并将重复观测关联到同一事件。首次复核请求保留在日志中，后续相关更新不会重复鸣响。
+
+![烟雾与火焰跟踪](../docs/images/sadeem-zh.png)
+
+## Yamm V1 · 水上救援监测
+
+Yamm V1 标记水中及岸边人员和船只。录制的预览中出现了一名冲浪者和一个低分的疑似遇险标记。请结合前后画面判断。模型分数无法确认是否有人溺水。
+
+![水上救援监测](../docs/images/yamm-zh.png)
+
+## 从视频到人工复核
+
+选择本地录像、摄像头或经授权的 RTSP 视频流。程序启动时加载模型，在不同会话之间保留模型。可选择自动模式、CPU 或 CUDA。更换视频源时，跟踪记录将重新开始。
+
+播放与分析独立运行。对于每秒 30 帧的录像，通常每秒分析约 3 帧。在 Windows 上，新请求会发出一到四声提示音，分数越高，声音越响。静音或确认复核均保留日志。
+
+提示音示例　[25%](../docs/audio/alert-25.wav) · [55%](../docs/audio/alert-55.wav) · [78%](../docs/audio/alert-78.wav) · [95%](../docs/audio/alert-95.wav)
+
+## 13 个版本有哪些变化？
+
+我们利用早期版本保存的结果比较了 50 段视频的 4,689 个样本。S12 和 S13 都在相同的 35 段视频中提出了复核请求。合并重复事件后，请求从 73 次降至 42 次。8 段负样本视频中仍有 1 次误报。
+
+在一段 131 秒的录像中，首次请求仍出现在第 20.35 秒，请求总数从 8 次降至 1 次。在选取的 15 个参考框中，主要火焰有 11 个匹配成功，阈值为 IoU ≥ 0.50。测试电脑的播放速度为每秒 29.9 帧。
+
+> 档案包含用于训练和开发的素材，这些数字无法衡量现场准确率。蒸汽可能被识别为烟雾，邻近事件可能被合并，快速运动可能中断跟踪。每条提示都需专人复核。切勿仅凭本研究原型做出应急决策。
+
+|版本|阳性视频 / 10|误报次数|有请求的视频 / 50|请求总数|
+|---|---:|---:|---:|---:|
+|v1|7|4|29|97|
+|S02|7|3|28|80|
+|S03|8|6|33|96|
+|S04|8|6|34|100|
+|S05|8|2|31|87|
+|S06|8|2|29|78|
+|S07|8|3|31|73|
+|S08|8|1|26|54|
+|S09|9|1|27|56|
+|S10|10|1|31|69|
+|S11|10|1|31|69|
+|S12|10|1|35|73|
+|S13|10|1|35|42|
+
+[下载数据](../docs/results/all-versions.csv)
+
+## 发行说明
+
+- **v1** · 初始检测器与复核日志
+- **S02 → S03** · 微调与多种航拍素材
+- **S04** · 烟雾运动与方向
+- **S05** · 场景分类
+- **S06 → S07** · 区域框与云层
+- **S08** · 融合运动和空间特征
+- **S09** · 单独标记烟雾和蒸汽
+- **S10** · 相机运动时的跟踪
+- **S11** · 过滤检测框并加速处理
+- **S12** · 恢复对淡烟的灵敏度
+- **S13** · 独立火焰框、雾气检查和事件合并
+
+## 在 Windows 上试用
+
+请使用 Python 3.11 至 3.13，并安装版本匹配的 PyTorch 和 torchvision。在 PowerShell 中运行以下命令。安装程序会校验文件哈希，并一次性下载 DINOv2 Small（88 MB）。请自行选择录像。发行包不含训练视频或机队配置。
+
+~~~powershell
+git clone --branch v2.0.0 https://github.com/SohelYousef/zimam.git
+cd zimam
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install torch torchvision
+.\.venv\Scripts\python.exe -m pip install -r zimam-v2/requirements-display.txt
+.\.venv\Scripts\python.exe setup_models.py
+.\.venv\Scripts\python.exe zimam/ZIMAM_V2.pyw
+~~~
+
+## 项目所有者
+
+[Sohel Yousef](https://github.com/SohelYousef)
+
+## 贡献者
+
+- [Soliman Soliman](https://github.com/solimansolimanss) — 法律研究、人工智能伦理与合规负责人
+- [Eng. Yousef Soliman](https://github.com/drwatson99) — 参与研发、数据集收集与模型测试
+
+## [洽谈试点](https://github.com/SohelYousef/zimam/issues/new?title=ZIMAM%20v2%20%7C%20)
+
+如需开展试点或技术交流，请在 GitHub 公开议题中介绍使用场景、相机型号和运行条件。请勿公开录像、视频流地址、登录凭据或精确位置。

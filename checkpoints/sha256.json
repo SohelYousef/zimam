@@ -1,0 +1,11 @@
+{
+  "S12/selected/context.npz": "f235ea6914ae32d6a73fea9f878496090ea5b2050b4128e733deb492fdf84653",
+  "S12/selected/detector.pt": "c32cabf1ebeaab9897a8525b1215423d2b3daf903aa06e0dc99b1047ca1ea0a8",
+  "S12/selected/fusion.npz": "992a36d2a30b061bdb13c74c314b79f72424bfd78d46793609f4b81f25e716ab",
+  "S12/selected/light.pt": "5e63cbc286e9cc9e1d0500229e8b5bd71ef062e5e36704e5f20362a14300d26d",
+  "S12/selected/masks.pt": "328652c1bb9033d630fa095a4f7f0cd6c30560d56d412748e787a8abcf0e7d02",
+  "S12/selected/mist.pt": "c4f989d3bc56f8a055169a062b75b1205abd05f6f27ec2f05bf5afccfe057bbb",
+  "S12/selected/plumes.pt": "4c994d9bacc8d0f349e9d8f8fe932efc063c3255e0c76ac02179c0b65cf070f2",
+  "S12/selected/quality.npz": "0d3f451f9033b5ca4fa981946b82375f1434678b4d3e0e2f68785a74b4253a09",
+  "S13/regions.npz": "564badaeb506937fde014370f38935a17fa95bc79a825752bfa771bf2de00a13"
+}

@@ -1,0 +1,62 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--base:#0a100f;--panel:#121c19;--line:#30423a;--ink:#f2f6ec;--soft:#bfcbc1;--lime:#c0ef82;--water:#74dfcc}
+body{margin:0;color:var(--ink);background:var(--base);font:17px/1.65 "Segoe UI",system-ui,sans-serif}
+html{scroll-padding-top:18px}
+a{color:var(--lime);text-underline-offset:4px;text-decoration-thickness:1px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--water);outline-offset:4px}
+a:hover{color:white}
+main,header,footer{max-width:1280px;margin:auto;padding-inline:clamp(16px,4vw,60px)}
+header,.line,.actions,nav,.split,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,footer,.line{justify-content:space-between}
+header{padding-block:20px;gap:20px}
+.logo{display:inline-flex;align-items:center;gap:12px;color:var(--lime);font:700 23px/1.4 Consolas,monospace;letter-spacing:4px}
+nav a,.actions a,footer a{text-decoration:none}
+nav{gap:4px;font-size:15px}
+nav a{padding:5px 10px;color:var(--soft)}
+nav a[aria-current]{background:#253825;color:var(--lime);border-radius:8px}
+.hero,.unit,.two{display:grid;grid-template-columns:1fr 1.24fr;gap:clamp(22px,4vw,50px);align-items:center}
+.hero{padding-block:56px 66px;background:radial-gradient(ellipse at 70% 50%,#203426,transparent 58%)}
+h1,h2,h3,p{margin:0 0 16px}
+h1,h2,h3{line-height:1.16;letter-spacing:-.03em;text-wrap:balance;overflow-wrap:anywhere}
+h1{font-size:clamp(34px,3.8vw,56px)}
+h2{font-size:clamp(27px,3vw,39px)}
+h3{font-size:23px}
+[dir=rtl] :is(h1,h2,h3){letter-spacing:0;line-height:1.45}
+p,li{color:var(--soft);max-width:76ch}
+strong{color:var(--ink)}
+small,.tag{font-size:14px;color:var(--lime);font-weight:600;letter-spacing:.02em}
+.tag{display:block;margin-bottom:12px}
+.actions{margin-block:24px 12px}
+.actions a{padding:11px 16px;border:1px solid #536a54;border-radius:9px;font-weight:600;font-size:16px}
+.actions .main{background:var(--lime);color:#142015;border-color:var(--lime)}
+.actions a:hover{box-shadow:0 0 0 2px var(--water)}
+figure{margin:0;min-width:0}
+figure img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #405743;box-shadow:0 18px 44px #0005}
+figcaption{font-size:14px;margin-top:12px;color:var(--soft)}
+section{padding-block:48px;border-top:1px solid var(--line)}
+.two{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.unit{grid-template-columns:1.18fr 1fr}
+.water{color:var(--water)}
+.audio{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.audio a{font:600 16px monospace;border:1px solid #3c5742;padding:8px 13px;border-radius:8px;text-decoration:none}
+.chart,.owner,aside{padding:clamp(16px,3vw,32px);border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.chart p{margin:0 0 12px;color:var(--ink)}
+.bar{display:grid;grid-template-columns:42px 1fr 32px;gap:10px;align-items:center;margin-bottom:12px;font:18px/1.2 Consolas,monospace}
+.bar i{display:block;height:16px;background:#81998a;border-radius:3px}
+.bar:last-of-type i{background:var(--lime)}
+.chart b{font-size:34px;color:var(--lime);font-weight:650}
+aside{margin-block:16px;padding:17px 22px;color:var(--soft);border-inline-start:4px solid #ffbf78}
+.table{overflow:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:start}
+td{font-variant-numeric:tabular-nums}
+tbody tr:last-child{background:#203123;color:var(--lime);font-weight:700}
+thead{color:var(--soft);font-size:15px}
+summary{cursor:pointer;color:var(--lime);font-weight:600;padding-block:14px}
+details{margin-top:12px}
+li{margin-block:6px}
+pre{margin-top:0;background:#111b17;border:1px solid var(--line);padding:19px;border-radius:13px;font:14px/1.85 Consolas,monospace;overflow:auto;color:#daf4be}
+.owner a{display:block;font-size:22px;font-weight:650}
+.owner p{margin-top:5px}
+footer{padding-block:26px;font-size:15px;border-top:1px solid var(--line);color:var(--soft)}
+@media(max-width:930px){.hero,.unit,.two{grid-template-columns:minmax(0,1fr)}.hero{padding-block:26px 36px}.unit figure{order:2}section{padding-block:32px}.actions{gap:9px}header{gap:12px}nav a{padding:5px 8px}body{font-size:16px}th,td{font-size:14px;padding:7px}.line{gap:8px}h1{font-size:clamp(31px,6.8vw,47px)}}

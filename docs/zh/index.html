@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hans" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZIMAM v2 · 用于森林火灾监测与水上救援的无人机视频分析</title>
+<meta name="description" content="ZIMAM 帮助林业团队、无人机操作员和水上救援研究人员审阅航拍视频。Sadeem 标记烟雾和火焰，Yamm 标记水中人员和可能的遇险迹象，供人工复核。">
+<meta name="author" content="Sohel Yousef">
+<meta name="theme-color" content="#0a100f">
+<link rel="canonical" href="https://sohelyousef.github.io/zimam/zh/">
+<link rel="alternate" hreflang="en" href="https://sohelyousef.github.io/zimam/">
+<link rel="alternate" hreflang="ar" href="https://sohelyousef.github.io/zimam/ar/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sohelyousef.github.io/zimam/zh/">
+<link rel="alternate" hreflang="de" href="https://sohelyousef.github.io/zimam/de/">
+<link rel="alternate" hreflang="fr" href="https://sohelyousef.github.io/zimam/fr/">
+<link rel="alternate" hreflang="it" href="https://sohelyousef.github.io/zimam/it/">
+<link rel="alternate" hreflang="es" href="https://sohelyousef.github.io/zimam/es/">
+<link rel="alternate" hreflang="x-default" href="https://sohelyousef.github.io/zimam/">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ZIMAM">
+<meta property="og:title" content="ZIMAM v2 · 用于森林火灾监测与水上救援的无人机视频分析">
+<meta property="og:description" content="ZIMAM 帮助林业团队、无人机操作员和水上救援研究人员审阅航拍视频。Sadeem 标记烟雾和火焰，Yamm 标记水中人员和可能的遇险迹象，供人工复核。">
+<meta property="og:image" content="https://sohelyousef.github.io/zimam/images/sadeem-zh.png"><meta property="og:image:alt" content="Sadeem S13 · 烟雾与火焰跟踪">
+<meta property="og:url" content="https://sohelyousef.github.io/zimam/zh/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "ZIMAM", "version": "2.0.0", "url": "https://sohelyousef.github.io/zimam/zh/", "codeRepository": "https://github.com/SohelYousef/zimam", "description": "ZIMAM 帮助林业团队、无人机操作员和水上救援研究人员审阅航拍视频。Sadeem 标记烟雾和火焰，Yamm 标记水中人员和可能的遇险迹象，供人工复核。", "image": "https://sohelyousef.github.io/zimam/images/sadeem-zh.png", "inLanguage": "zh-Hans", "programmingLanguage": "Python", "author": {"@type": "Person", "name": "Sohel Yousef", "url": "https://github.com/SohelYousef"}, "contributor": [{"@type": "Person", "name": "Soliman Soliman", "url": "https://github.com/solimansolimanss"}, {"@type": "Person", "name": "Eng. Yousef Soliman", "url": "https://github.com/drwatson99"}]}</script>
+</head>
+<body>
+<header><div class="logo" dir="ltr"><img width="39" height="36" src="../mark.svg" alt=""> ZIMAM</div>
+<nav dir="ltr"><a lang="en" hreflang="en" href="../">English</a><a lang="ar" hreflang="ar" href="../ar/">العربية</a><a lang="zh-Hans" hreflang="zh-Hans" href="../zh/" aria-current="page">简体中文</a><a lang="de" hreflang="de" href="../de/">Deutsch</a><a lang="fr" hreflang="fr" href="../fr/">Français</a><a lang="it" hreflang="it" href="../it/">Italiano</a><a lang="es" hreflang="es" href="../es/">Español</a></nav></header>
+<main>
+<div class="hero"><div><span class="tag"><bdi>V2.0.0</bdi>　/　研究版</span>
+<h1>用于森林火灾监测与水上救援的无人机视频分析</h1><p>ZIMAM 帮助林业团队、无人机操作员和水上救援研究人员审阅航拍视频。Sadeem 标记烟雾和火焰，Yamm 标记水中人员和可能的遇险迹象，供人工复核。</p>
+<div class="actions"><a class="main" href="https://github.com/SohelYousef/zimam/releases/tag/v2.0.0">查看版本 ↗</a><a href="https://github.com/SohelYousef/zimam/issues/new?title=ZIMAM%20v2%20%7C%20">洽谈试点</a></div>
+<nav><a href="#install">安装</a><a href="#results">结果</a><a href="#team">团队</a></nav>
+</div><figure><a href="../images/sadeem-zh.png"><img width="1450" height="900" fetchpriority="high" src="../images/sadeem-zh.png" alt="Sadeem S13 · 烟雾与火焰跟踪"></a><figcaption class="line"><bdi>Sadeem S13 · 烟雾与火焰跟踪</bdi><a href="../images/sadeem-zh.png">查看原图 ↗</a></figcaption></figure></div>
+<section class="two"><div><span class="tag" dir="ltr">01　/　SADEEM S13</span><h2>烟雾与火焰跟踪</h2><p>在这一帧中，Sadeem S13 在较大的烟雾区域内单独框出了两处火焰。系统区分淡烟和雾，补偿相机运动，并将重复观测关联到同一事件。首次复核请求保留在日志中，后续相关更新不会重复鸣响。</p></div>
+<div><h3>从视频到人工复核</h3><p>选择本地录像、摄像头或经授权的 RTSP 视频流。程序启动时加载模型，在不同会话之间保留模型。可选择自动模式、CPU 或 CUDA。更换视频源时，跟踪记录将重新开始。</p><p>播放与分析独立运行。对于每秒 30 帧的录像，通常每秒分析约 3 帧。在 Windows 上，新请求会发出一到四声提示音，分数越高，声音越响。静音或确认复核均保留日志。</p><div class="audio"><strong>提示音示例</strong><a dir="ltr" href="../audio/alert-25.wav">▷ 25%</a><a dir="ltr" href="../audio/alert-55.wav">▷ 55%</a><a dir="ltr" href="../audio/alert-78.wav">▷ 78%</a><a dir="ltr" href="../audio/alert-95.wav">▷ 95%</a></div></div></section>
+<section class="unit"><figure><a href="../images/yamm-zh.png"><img width="1450" height="900" loading="lazy" src="../images/yamm-zh.png" alt="Yamm V1 · 水上救援监测"></a><figcaption class="line"><bdi>Yamm V1 · 水上救援监测</bdi><a href="../images/yamm-zh.png">查看原图 ↗</a></figcaption></figure><div><span class="tag water" dir="ltr">02　/　YAMM V1</span><h2>水上救援监测</h2><p>Yamm V1 标记水中及岸边人员和船只。录制的预览中出现了一名冲浪者和一个低分的疑似遇险标记。请结合前后画面判断。模型分数无法确认是否有人溺水。</p></div></section>
+<section id="results"><span class="tag" dir="ltr">03　/　V1 → S13</span>
+<div class="two"><div><h2>13 个版本有哪些变化？</h2><p>我们利用早期版本保存的结果比较了 50 段视频的 4,689 个样本。S12 和 S13 都在相同的 35 段视频中提出了复核请求。合并重复事件后，请求从 73 次降至 42 次。8 段负样本视频中仍有 1 次误报。</p><p>在一段 131 秒的录像中，首次请求仍出现在第 20.35 秒，请求总数从 8 次降至 1 次。在选取的 15 个参考框中，主要火焰有 11 个匹配成功，阈值为 IoU ≥ 0.50。测试电脑的播放速度为每秒 29.9 帧。</p></div>
+<div class="chart"><p>复核请求 · 50</p><div dir="ltr" class="bar">S12<i style="width:100%"></i>73</div><div dir="ltr" class="bar">S13<i style="width:57.53%"></i>42</div>
+<b dir="ltr">−42.5%</b><br><a href="../results/all-versions.csv" download>下载数据 · CSV</a></div></div>
+<aside>档案包含用于训练和开发的素材，这些数字无法衡量现场准确率。蒸汽可能被识别为烟雾，邻近事件可能被合并，快速运动可能中断跟踪。每条提示都需专人复核。切勿仅凭本研究原型做出应急决策。</aside>
+<div class="table"><table><thead><tr><th scope="col">版本</th><th scope="col">阳性视频 / 10</th><th scope="col">误报次数</th><th scope="col">有请求的视频 / 50</th><th scope="col">请求总数</th></tr></thead><tbody><tr><td>v1</td><td>7</td><td>4</td><td>29</td><td>97</td></tr><tr><td>S02</td><td>7</td><td>3</td><td>28</td><td>80</td></tr><tr><td>S03</td><td>8</td><td>6</td><td>33</td><td>96</td></tr><tr><td>S04</td><td>8</td><td>6</td><td>34</td><td>100</td></tr><tr><td>S05</td><td>8</td><td>2</td><td>31</td><td>87</td></tr><tr><td>S06</td><td>8</td><td>2</td><td>29</td><td>78</td></tr><tr><td>S07</td><td>8</td><td>3</td><td>31</td><td>73</td></tr><tr><td>S08</td><td>8</td><td>1</td><td>26</td><td>54</td></tr><tr><td>S09</td><td>9</td><td>1</td><td>27</td><td>56</td></tr><tr><td>S10</td><td>10</td><td>1</td><td>31</td><td>69</td></tr><tr><td>S11</td><td>10</td><td>1</td><td>31</td><td>69</td></tr><tr><td>S12</td><td>10</td><td>1</td><td>35</td><td>73</td></tr><tr><td>S13</td><td>10</td><td>1</td><td>35</td><td>42</td></tr></tbody></table></div>
+<details open><summary>发行说明</summary><ul><li><bdi><strong>v1</strong></bdi> · 初始检测器与复核日志</li><li><bdi><strong>S02 → S03</strong></bdi> · 微调与多种航拍素材</li><li><bdi><strong>S04</strong></bdi> · 烟雾运动与方向</li><li><bdi><strong>S05</strong></bdi> · 场景分类</li><li><bdi><strong>S06 → S07</strong></bdi> · 区域框与云层</li><li><bdi><strong>S08</strong></bdi> · 融合运动和空间特征</li><li><bdi><strong>S09</strong></bdi> · 单独标记烟雾和蒸汽</li><li><bdi><strong>S10</strong></bdi> · 相机运动时的跟踪</li><li><bdi><strong>S11</strong></bdi> · 过滤检测框并加速处理</li><li><bdi><strong>S12</strong></bdi> · 恢复对淡烟的灵敏度</li><li><bdi><strong>S13</strong></bdi> · 独立火焰框、雾气检查和事件合并</li></ul></details></section>
+<section class="two" id="install"><div><h2>在 Windows 上试用</h2><p>请使用 Python 3.11 至 3.13，并安装版本匹配的 PyTorch 和 torchvision。在 PowerShell 中运行以下命令。安装程序会校验文件哈希，并一次性下载 DINOv2 Small（88 MB）。请自行选择录像。发行包不含训练视频或机队配置。</p><a href="https://github.com/SohelYousef/zimam">源代码 · GitHub ↗</a></div>
+<pre dir="ltr"><code>git clone --branch v2.0.0 https://github.com/SohelYousef/zimam.git
+cd zimam
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install torch torchvision
+.\.venv\Scripts\python.exe -m pip install -r zimam-v2/requirements-display.txt
+.\.venv\Scripts\python.exe setup_models.py
+.\.venv\Scripts\python.exe zimam/ZIMAM_V2.pyw</code></pre></section>
+<section class="two" id="team"><div class="owner"><small>项目所有者</small><a dir="ltr" href="https://github.com/SohelYousef">Sohel Yousef</a><hr style="border:0;border-top:1px solid #30423a"><small>贡献者</small>
+<a dir="ltr" href="https://github.com/solimansolimanss">Soliman Soliman</a><p>法律研究、人工智能伦理与合规负责人</p><a dir="ltr" href="https://github.com/drwatson99">Eng. Yousef Soliman</a><p>参与研发、数据集收集与模型测试</p></div>
+<div><h2>洽谈试点</h2><p>如需开展试点或技术交流，请在 GitHub 公开议题中介绍使用场景、相机型号和运行条件。请勿公开录像、视频流地址、登录凭据或精确位置。</p><div class="actions"><a class="main" href="https://github.com/SohelYousef/zimam/issues/new?title=ZIMAM%20v2%20%7C%20">洽谈试点 ↗</a><a href="https://github.com/SohelYousef/zimam/blob/main/CONTRIBUTORS.md">团队</a></div></div></section>
+</main><footer><bdi>© 2026 Sohel Yousef · ZIMAM</bdi><a href="https://github.com/SohelYousef/zimam/releases/tag/v2.0.0">发行说明</a><a href="https://github.com/SohelYousef/zimam">GitHub ↗</a></footer>
+</body></html>

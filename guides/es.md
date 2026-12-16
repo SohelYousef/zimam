@@ -1,0 +1,94 @@
+[English](en.md) · [العربية](ar.md) · [简体中文](zh.md) · [Deutsch](de.md) · [Français](fr.md) · [Italiano](it.md) · [Español](es.md)
+
+# ZIMAM v2 · Análisis de vídeo con drones para detectar incendios forestales y apoyar el rescate acuático
+
+ZIMAM ayuda a equipos forestales, pilotos de drones e investigadores de rescate acuático a revisar imágenes aéreas. Sadeem señala humo y llamas. Yamm identifica personas en el agua y posibles señales de peligro que requieren revisión.
+
+[Ver la versión](https://github.com/SohelYousef/zimam/releases/tag/v2.0.0) · [Proponer una prueba](https://github.com/SohelYousef/zimam/issues/new?title=ZIMAM%20v2%20%7C%20) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/es/)
+
+## Sadeem S13 · Seguimiento del humo y las llamas
+
+En este fotograma, Sadeem S13 delimita dos llamas dentro de una zona de humo más amplia. Distingue el humo tenue de la niebla, compensa el movimiento de la cámara y agrupa observaciones del mismo incidente. La primera solicitud permanece en el registro. Las actualizaciones vinculadas no repiten el aviso sonoro.
+
+![Seguimiento del humo y las llamas](../docs/images/sadeem-es.png)
+
+## Yamm V1 · Vigilancia para el rescate acuático
+
+Yamm V1 localiza embarcaciones y personas dentro y fuera del agua. Esta vista previa grabada muestra a una persona en una tabla de surf y una señal débil de posible peligro. Revisa los fotogramas cercanos. Una puntuación no confirma un ahogamiento.
+
+![Vigilancia para el rescate acuático](../docs/images/yamm-es.png)
+
+## Del vídeo a la revisión
+
+Elige una grabación local, una cámara o una transmisión RTSP autorizada. Los modelos se cargan al inicio y se mantienen en memoria entre sesiones. Selecciona el modo automático, CPU o CUDA. El seguimiento empieza de nuevo con cada fuente.
+
+La reproducción y el análisis funcionan por separado. De una grabación de 30 fotogramas por segundo se suelen analizar unos tres por segundo. En Windows, cada solicitud nueva genera de uno a cuatro pitidos de volumen creciente según la puntuación. Puedes silenciar el sonido o marcar una solicitud como revisada sin borrar el registro.
+
+Muestras de sonido　[25%](../docs/audio/alert-25.wav) · [55%](../docs/audio/alert-55.wav) · [78%](../docs/audio/alert-78.wav) · [95%](../docs/audio/alert-95.wav)
+
+## ¿Qué cambió en 13 versiones?
+
+Comparamos 50 vídeos y 4.689 muestras con los resultados guardados de las versiones anteriores. S12 y S13 generaron solicitudes en los mismos 35 vídeos. La agrupación redujo las solicitudes de 73 a 42. Quedó una falsa alarma en ocho vídeos negativos.
+
+En una grabación de 131 segundos la primera solicitud se mantuvo en el segundo 20,35. Las solicitudes bajaron de ocho a una. La llama principal coincidió con 11 de los 15 recuadros de referencia elegidos con IoU ≥ 0,50. La reproducción alcanzó 29,9 fotogramas por segundo en el equipo de prueba.
+
+> El archivo incluye material de entrenamiento y desarrollo. Las cifras no miden la precisión en campo. El vapor puede parecer humo, dos incidentes cercanos pueden agruparse y el movimiento rápido puede interrumpir el seguimiento. Un especialista debe revisar cada aviso. Nunca tomes decisiones de emergencia basándote únicamente en este prototipo.
+
+|Versión|Vídeos positivos / 10|Falsas alarmas|Vídeos / 50|Solicitudes|
+|---|---:|---:|---:|---:|
+|v1|7|4|29|97|
+|S02|7|3|28|80|
+|S03|8|6|33|96|
+|S04|8|6|34|100|
+|S05|8|2|31|87|
+|S06|8|2|29|78|
+|S07|8|3|31|73|
+|S08|8|1|26|54|
+|S09|9|1|27|56|
+|S10|10|1|31|69|
+|S11|10|1|31|69|
+|S12|10|1|35|73|
+|S13|10|1|35|42|
+
+[Descargar datos](../docs/results/all-versions.csv)
+
+## Notas de la versión
+
+- **v1** · Detector inicial y registro
+- **S02 → S03** · Ajuste con distintas tomas aéreas
+- **S04** · Movimiento y dirección del humo
+- **S05** · Clasificación de escenas
+- **S06 → S07** · Regiones y nubes
+- **S08** · Movimiento y rasgos espaciales
+- **S09** · Regiones separadas de humo y vapor
+- **S10** · Seguimiento con cámara en movimiento
+- **S11** · Filtrado y mayor velocidad
+- **S12** · Sensibilidad al humo tenue
+- **S13** · Recuadros de llamas, niebla y agrupación
+
+## Probar en Windows
+
+Usa Python 3.11–3.13 y versiones compatibles de PyTorch y torchvision. Ejecuta los comandos en PowerShell. La instalación verifica las huellas de los archivos y descarga DINOv2 Small una sola vez (88 MB). Usa tus propias grabaciones. Se excluyen vídeos de entrenamiento y configuraciones de flota.
+
+~~~powershell
+git clone --branch v2.0.0 https://github.com/SohelYousef/zimam.git
+cd zimam
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install torch torchvision
+.\.venv\Scripts\python.exe -m pip install -r zimam-v2/requirements-display.txt
+.\.venv\Scripts\python.exe setup_models.py
+.\.venv\Scripts\python.exe zimam/ZIMAM_V2.pyw
+~~~
+
+## Propietario del proyecto
+
+[Sohel Yousef](https://github.com/SohelYousef)
+
+## Colaboradores
+
+- [Soliman Soliman](https://github.com/solimansolimanss) — Investigación jurídica y dirección de ética y cumplimiento en IA
+- [Eng. Yousef Soliman](https://github.com/drwatson99) — Investigación y desarrollo, recopilación de datos y pruebas de modelos
+
+## [Proponer una prueba](https://github.com/SohelYousef/zimam/issues/new?title=ZIMAM%20v2%20%7C%20)
+
+Para una prueba o consulta técnica, describe el caso de uso, la cámara y las condiciones en una incidencia pública de GitHub. Mantén en privado las grabaciones, direcciones de transmisión, credenciales y ubicaciones precisas.

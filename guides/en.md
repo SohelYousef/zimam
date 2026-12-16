@@ -1,0 +1,94 @@
+[English](en.md) · [العربية](ar.md) · [简体中文](zh.md) · [Deutsch](de.md) · [Français](fr.md) · [Italiano](it.md) · [Español](es.md)
+
+# ZIMAM v2 · Drone video analysis for wildfire detection and water rescue
+
+ZIMAM helps forestry teams, drone operators and water rescue researchers review aerial footage. Sadeem highlights smoke and flames. Yamm marks people in the water and possible distress for a human reviewer.
+
+[Explore the release](https://github.com/SohelYousef/zimam/releases/tag/v2.0.0) · [Propose a pilot](https://github.com/SohelYousef/zimam/issues/new?title=ZIMAM%20v2%20%7C%20) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/)
+
+## Sadeem S13 · Smoke and flame tracking
+
+In this frame, Sadeem S13 draws two flame boxes inside a larger smoke region. It checks light smoke against fog, compensates for camera motion and links repeated observations to an incident. The first request stays in the log while matching updates remain silent.
+
+![Smoke and flame tracking](../docs/images/sadeem-en.png)
+
+## Yamm V1 · Water rescue monitoring
+
+Yamm V1 highlights people in and around water and boats. In this recorded preview the model marks a surfer and a weak possible distress signal. Inspect the surrounding frames before acting. Model scores cannot establish whether a person is drowning.
+
+![Water rescue monitoring](../docs/images/yamm-en.png)
+
+## From recording to review
+
+Pick a local recording, camera or authorized RTSP stream. Models load at startup and stay in memory between sessions. Choose automatic processing, CPU or CUDA. Each source starts with a fresh tracking history.
+
+Playback and analysis run separately. A 30 fps recording normally yields about three analyzed samples per second. New requests trigger one to four pulses on Windows as the score rises. Mute audio or acknowledge a request without erasing the log.
+
+Alert samples　[25%](../docs/audio/alert-25.wav) · [55%](../docs/audio/alert-55.wav) · [78%](../docs/audio/alert-78.wav) · [95%](../docs/audio/alert-95.wav)
+
+## What changed across 13 versions?
+
+We compared 50 clips and 4,689 samples using stored results for earlier versions. S12 and S13 both raised requests in the same 35 clips. S13 reduced requests from 73 to 42 through grouping. One false request remained across eight negative clips.
+
+On one 131-second recording the first request stayed at 20.35 seconds. Requests fell from eight to one. The primary flame matched 11 of 15 selected reference boxes at IoU ≥ 0.50. Playback reached 29.9 fps on the test PC.
+
+> The archive includes development and training material. Counts do not measure field accuracy. Steam may resemble smoke, nearby incidents can merge and fast movement can break a track. A trained operator must check each alert. Never rely on this prototype alone for emergency decisions.
+
+|Version|Positive clips / 10|False requests|Clips / 50|Requests|
+|---|---:|---:|---:|---:|
+|v1|7|4|29|97|
+|S02|7|3|28|80|
+|S03|8|6|33|96|
+|S04|8|6|34|100|
+|S05|8|2|31|87|
+|S06|8|2|29|78|
+|S07|8|3|31|73|
+|S08|8|1|26|54|
+|S09|9|1|27|56|
+|S10|10|1|31|69|
+|S11|10|1|31|69|
+|S12|10|1|35|73|
+|S13|10|1|35|42|
+
+[Download data](../docs/results/all-versions.csv)
+
+## Release notes
+
+- **v1** · Original detector and review log
+- **S02 → S03** · Fine-tuning and varied aerial footage
+- **S04** · Motion and smoke direction
+- **S05** · Scene classification
+- **S06 → S07** · Regional boxes and clouds
+- **S08** · Motion and spatial features
+- **S09** · Separate smoke and steam regions
+- **S10** · Tracking during camera motion
+- **S11** · Box filtering and faster processing
+- **S12** · Light smoke recovery
+- **S13** · Flame boxes, fog checks and incident grouping
+
+## Try it on Windows
+
+Use Python 3.11–3.13 and a compatible PyTorch and torchvision pair. Run these commands in PowerShell. The setup checks hashes and downloads DINOv2 Small once (88 MB). Use your own footage. Training videos and fleet settings are excluded.
+
+~~~powershell
+git clone --branch v2.0.0 https://github.com/SohelYousef/zimam.git
+cd zimam
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install torch torchvision
+.\.venv\Scripts\python.exe -m pip install -r zimam-v2/requirements-display.txt
+.\.venv\Scripts\python.exe setup_models.py
+.\.venv\Scripts\python.exe zimam/ZIMAM_V2.pyw
+~~~
+
+## Project owner
+
+[Sohel Yousef](https://github.com/SohelYousef)
+
+## Contributors
+
+- [Soliman Soliman](https://github.com/solimansolimanss) — Legal research, AI ethics and compliance
+- [Eng. Yousef Soliman](https://github.com/drwatson99) — Research and development, dataset collection and model testing
+
+## [Propose a pilot](https://github.com/SohelYousef/zimam/issues/new?title=ZIMAM%20v2%20%7C%20)
+
+For a technical enquiry or evaluation, describe your use case, camera type and operating conditions in a public GitHub issue. Keep footage, stream addresses, credentials and precise locations private.

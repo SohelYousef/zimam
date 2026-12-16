@@ -1,0 +1,23 @@
+# ZIMAM v2.0.0 · Sadeem S13 and Yamm V1
+
+This research release brings wildfire smoke and flame detection and water rescue review into one Windows desktop application.
+
+- Inspect separate smoke and flame boxes, review fog and steam confusions, and follow tracks as the camera moves.
+- Keep the first review request visible while matching observations update the log silently. New requests use score-dependent sound and a mute control.
+- Switch between S13, S12 and Yamm V1. Reuse models across files, cameras and authorized RTSP streams.
+- Explore seven illustrated guides, the 13-version comparison, 650 clip/version records, tests and research scripts.
+
+**Archived results.** S12 and S13 both flagged 35 of 50 clips. Requests fell from 73 to 42 with grouping. One false request remained on eight negative clips. Training and development footage is included in this comparison. Human review remains essential.
+
+**Start here** · [Windows setup](https://github.com/SohelYousef/zimam#run-the-desktop-application) · [Research notes](https://github.com/SohelYousef/zimam/blob/main/RESEARCH.md) · [Pilot enquiries](https://github.com/SohelYousef/zimam/issues/new?template=pilot.yml)
+
+Use the source ZIP or the v2.0.0 tag for the desktop application. Run `setup_models.py` to verify the included weights and obtain DINOv2 Small. The separate historical checkpoint archives are optional. Private recordings and fleet settings are excluded.
+
+[العربية](https://sohelyousef.github.io/zimam/ar/) · [English](https://sohelyousef.github.io/zimam/) · [简体中文](https://sohelyousef.github.io/zimam/zh/) · [Deutsch](https://sohelyousef.github.io/zimam/de/) · [Français](https://sohelyousef.github.io/zimam/fr/) · [Italiano](https://sohelyousef.github.io/zimam/it/) · [Español](https://sohelyousef.github.io/zimam/es/)
+
+**Project owner** · [Sohel Yousef](https://github.com/SohelYousef)
+
+- [Soliman Soliman](https://github.com/solimansolimanss) — Legal Researcher & AI Ethics and Compliance Lead
+- [Eng. Yousef Soliman](https://github.com/drwatson99) — Research and Development Contributor | Dataset Collection & Model Testing
+
+![Sadeem S13 in ZIMAM](https://raw.githubusercontent.com/SohelYousef/zimam/v2.0.0/docs/images/sadeem-en.png)

@@ -1,0 +1,154 @@
+ZIMAM  •  زمام   ¦   المراقبة والإنقاذ|ZIMAM • Monitoring and rescue|ZIMAM • 监测与救援|ZIMAM • Überwachung und Rettung|ZIMAM • Surveillance et secours|ZIMAM • Monitoraggio e soccorso|ZIMAM • Vigilancia y rescate
+جارٍ تجهيز النموذج على المعالج المحدد…|Preparing the model on the selected device…|正在所选设备上准备模型…|Modell wird auf dem gewählten Gerät vorbereitet…|Préparation du modèle sur le processeur choisi…|Preparazione del modello sul dispositivo scelto…|Preparando el modelo en el dispositivo elegido…
+سديم|Sadeem|萨迪姆|Sadeem|Sadeem|Sadeem|Sadeem
+يم|Yamm|亚姆|Yamm|Yamm|Yamm|Yamm
+تعذّر تجهيز|Could not prepare|无法准备|Fehler beim Laden von|Chargement impossible|Caricamento non riuscito|Error de carga
+سديم ويم جاهزان. هذه معاينة مسجّلة. اضغط «بدء التحليل» لتشغيل النموذج.|Models ready. Recorded preview. Start analysis to run a model.|模型已就绪。当前为录制预览，点击“开始分析”运行模型。|Modelle bereit. Aufzeichnung. Analyse starten, um ein Modell zu nutzen.|Modèles prêts. Aperçu enregistré. Lancez l’analyse pour utiliser le modèle.|Modelli pronti. Anteprima registrata. Avvia l’analisi per usare il modello.|Modelos listos. Vista grabada. Inicia el análisis para usar el modelo.
+زمام|V2|智控|V2|V2|V2|V2
+التخطيط والتحكم|Planner|规划与控制|Planung|Planification|Pianificazione|Planificación
+فتح نافذة زمام الأصلية|Open the original ZIMAM window|打开原版窗口|Originalfenster öffnen|Ouvrir la fenêtre d’origine|Apri la finestra originale|Abrir la ventana original
+الأسطول|Fleet|机队|Flotte|Flotte|Flotta|Flota
+اختيار بث من وحدات زمام|Select a fleet stream|选择机队视频流|Stream aus der Flotte wählen|Choisir un flux de la flotte|Scegli un flusso della flotta|Elegir una emisión de la flota
+السجل|Log|日志|Protokoll|Journal|Registro|Registro
+كل أحداث الجلسة|Session events|会话事件|Sitzungsereignisse|Événements de session|Eventi di sessione|Eventos de la sesión
+المراقبة|Monitor|监测|Monitor|Écran|Monitor|Monitor
+العودة إلى شاشة العرض|Back to monitor|返回监控画面|Zurück zum Monitor|Retour à l’écran|Torna al monitor|Volver al monitor
+جاهز|Ready|就绪|Bereit|Prêt|Pronto|Listo
+شاشة المراقبة|Video monitor|监控画面|Videoansicht|Écran vidéo|Schermo video|Monitor de vídeo
+انقر مرتين لتوسيع العرض|Double-click for full screen|双击全屏|Doppelklick für Vollbild|Double-clic pour agrandir|Doppio clic per ingrandire|Doble clic para ampliar
+تشغيل المعاينة|Play preview|播放预览|Vorschau starten|Lire l’aperçu|Riproduci anteprima|Reproducir vista previa
+إيقاف التحليل|Stop analysis|停止分析|Analyse stoppen|Arrêter l’analyse|Ferma analisi|Detener análisis
+موضع المعاينة المسجّلة|Recorded preview position|录制预览位置|Position der Vorschau|Position de l’aperçu|Posizione anteprima|Posición de la vista previa
+إظهار مربعات الكشف وإخفاؤها|Show or hide boxes|显示或隐藏检测框|Rahmen ein-/ausblenden|Afficher ou masquer les cadres|Mostra o nascondi riquadri|Mostrar u ocultar recuadros
+حفظ لقطة مع المربعات   Ctrl+S|Save snapshot   Ctrl+S|保存截图   Ctrl+S|Bild speichern   Ctrl+S|Enregistrer une capture   Ctrl+S|Salva fotogramma   Ctrl+S|Guardar captura   Ctrl+S
+توسيع العرض   F11|Full screen   F11|全屏   F11|Vollbild   F11|Plein écran   F11|Schermo intero   F11|Pantalla completa   F11
+السجل الكامل|Full log|完整日志|Gesamtprotokoll|Journal complet|Registro completo|Registro completo
+طلبات المراجعة|Review requests|复核请求|Prüfanfragen|Demandes de contrôle|Richieste di verifica|Solicitudes de revisión
+تمّت المراجعة|Reviewed|已复核|Geprüft|Vérifié|Verificato|Revisado
+تسجيل الاطلاع على جميع الطلبات المعلّقة محليًا|Mark all pending requests as reviewed locally|在本地将所有待处理请求标记为已复核|Alle offenen Anfragen lokal als geprüft markieren|Marquer les demandes comme vérifiées localement|Segna le richieste come verificate in locale|Marcar todas las solicitudes como revisadas localmente
+وحدة التحليل|Model|分析模型|Modell|Modèle|Modello|Modelo
+مثال|Demo|示例|Demo|Démo|Esempio|Ejemplo
+معاينة آخر تشغيل محفوظ من المثال المحلي|Show the saved local example|显示保存的本地示例|Lokales Beispiel anzeigen|Voir l’exemple enregistré|Mostra esempio salvato|Ver ejemplo guardado
+مصدر الصورة|Video source|视频源|Videoquelle|Source vidéo|Sorgente|Fuente de vídeo
+بث|Stream|视频流|Stream|Flux|Flusso|Flujo
+كاميرا|Camera|相机|Kamera|Caméra|Camera|Cámara
+ملف|File|文件|Datei|Fichier|File|Archivo
+اختيار فيديو   Ctrl+O|Open video   Ctrl+O|打开视频   Ctrl+O|Video öffnen   Ctrl+O|Ouvrir la vidéo   Ctrl+O|Apri video   Ctrl+O|Abrir vídeo   Ctrl+O
+اختر ملف فيديو|Select video|选择视频|Video auswählen|Choisir une vidéo|Seleziona video|Elegir vídeo
+رقم كاميرا الجهاز|Camera index|摄像头编号|Kameranummer|Numéro de caméra|Numero telecamera|Número de cámara
+عنوان البث مخفي ولا يُكتب في السجل|Stream address hidden and excluded from logs|流地址已隐藏，不会写入日志|Adresse ausgeblendet und nicht protokolliert|Adresse masquée et exclue du journal|Indirizzo nascosto ed escluso dal registro|Dirección oculta y excluida del registro
+تلقائي|Auto|自动|Auto|Auto|Auto|Auto
+تلقائي يختار بطاقة CUDA المتاحة أو المعالج|Auto uses CUDA if available, otherwise CPU|自动选择可用的 CUDA 或 CPU|Automatisch CUDA oder CPU wählen|Sélection automatique de CUDA ou du CPU|Selezione automatica di CUDA o CPU|Selección automática de CUDA o CPU
+المعالج|Device|处理器|Gerät|Processeur|Dispositivo|Dispositivo
+بدء التحليل|Start analysis|开始分析|Analyse starten|Lancer l’analyse|Avvia analisi|Iniciar análisis
+تشغيل تحليل جديد للمصدر المحدد|Start a new analysis of this source|开始分析所选视频源|Neue Analyse der Quelle starten|Analyser la source choisie|Analizza la sorgente scelta|Analizar la fuente elegida
+الرصد الحالي|Detections|当前检测|Erkennungen|Détections|Rilevamenti|Detecciones
+تنبيه صوتي|Alert sound|提示音|Warnton|Alerte sonore|Avviso sonoro|Alerta sonora
+نغمة متدرجة حسب درجة الطلب الجديد|Louder, faster tones for higher review scores|复核分数越高，提示音越响越密集|Höherer Wert erzeugt lautere, schnellere Töne|Sons plus forts et rapides si le score augmente|Toni più forti e rapidi con punteggi maggiori|Tonos más fuertes y rápidos con mayor puntuación
+صامت|Muted|静音|Stumm|Muet|Muto|Silencio
+مفعّل|On|开启|Ein|Actif|Attivo|Activo
+النتائج للمراجعة البشرية ولا تؤكد وقوع حادث أو زوال الخطر.|For human review. Results cannot establish danger or safety.|结果需人工复核，不能确认事故或排除风险。|Menschliche Prüfung nötig. Kein Nachweis von Gefahr oder Sicherheit.|Contrôle humain requis. Ces résultats ne confirment ni danger ni sécurité.|Serve una verifica umana. I risultati non confermano pericolo o sicurezza.|Revisión humana necesaria. El resultado no confirma ni descarta el peligro.
+التحليل جارٍ|Analyzing|分析中|Analyse läuft|Analyse en cours|Analisi in corso|Analizando
+إيقاف مؤقت|Pause|暂停|Pause|Pause|Pausa|Pausa
+متابعة|Resume|继续|Fortsetzen|Reprendre|Riprendi|Reanudar
+تنقّل في المعاينة|Seek in preview|预览定位|Vorschau durchsuchen|Parcourir l’aperçu|Scorri anteprima|Recorrer vista previa
+تقدّم التحليل بالتسلسل|Analysis progress|分析进度|Analysefortschritt|Progression de l’analyse|Avanzamento analisi|Progreso del análisis
+مراجعة الكل|Review all|全部复核|Alle prüfen|Tout vérifier|Verifica tutto|Revisar todo
+اختر مصدر الصورة ثم ابدأ التحليل|Choose a source and start analysis|选择视频源并开始分析|Quelle wählen und Analyse starten|Choisissez la source et lancez l’analyse|Scegli la sorgente e avvia l’analisi|Elige la fuente e inicia el análisis
+بانتظار الصورة|Waiting for video|等待视频|Warte auf Bild|En attente de vidéo|Attesa video|Esperando vídeo
+لم يَرِد طلب مراجعة في هذه الجلسة.|No review requests this session.|本次会话暂无复核请求。|Keine Prüfanfragen in dieser Sitzung.|Aucune demande dans cette session.|Nessuna richiesta nella sessione.|No hay solicitudes en esta sesión.
+مراقبة الحرائق والدخان|Fire and smoke monitoring|火焰和烟雾监测|Feuer- und Rauchüberwachung|Surveillance des feux et fumées|Monitoraggio di incendi e fumo|Vigilancia de incendios y humo
+مراقبة حالات الإنقاذ المائي|Water rescue monitoring|水上救援监测|Wasserrettung|Secours aquatique|Soccorso in acqua|Rescate acuático
+المعاينة غير متوفرة. اختر فيديو محليًا لبدء التحليل.|No preview. Choose a local video.|没有预览，请选择本地视频。|Keine Vorschau. Lokales Video auswählen.|Aperçu indisponible. Choisissez une vidéo locale.|Anteprima assente. Scegli un video locale.|Sin vista previa. Elige un vídeo local.
+لا يوجد سجل معاينة مطابق للمثال المحلي.|No matching preview found.|未找到匹配的预览。|Keine passende Vorschau gefunden.|Aucun aperçu correspondant.|Nessuna anteprima corrispondente.|No hay vista previa coincidente.
+معاينة مسجّلة|Recorded preview|录制预览|Aufzeichnung|Aperçu enregistré|Anteprima registrata|Vista grabada
+معاينة من نتائج محفوظة. اضغط «بدء التحليل» لتشغيل النموذج على الملف.|Saved preview. Start analysis to run the model.|已保存的预览。点击“开始分析”运行模型。|Gespeicherte Vorschau. Analyse starten, um das Modell auszuführen.|Aperçu enregistré. Lancez l’analyse pour exécuter le modèle.|Anteprima salvata. Avvia l’analisi per eseguire il modello.|Vista guardada. Inicia el análisis para ejecutar el modelo.
+أوقف الجلسة الحالية قبل تغيير المصدر.|Stop the session before changing sources.|更改视频源前请停止当前会话。|Vor Quellenwechsel Sitzung stoppen.|Arrêtez la session avant de changer de source.|Arresta la sessione prima di cambiare sorgente.|Detén la sesión antes de cambiar de fuente.
+الملف جاهز. اضغط «بدء التحليل» لعرض النتائج.|File ready. Start analysis to view results.|文件已就绪。点击“开始分析”查看结果。|Datei bereit. Analyse starten für Ergebnisse.|Fichier prêt. Lancez l’analyse pour voir les résultats.|File pronto. Avvia l’analisi per vedere i risultati.|Archivo listo. Inicia el análisis para ver resultados.
+اختيار فيديو|Open video|打开视频|Video öffnen|Ouvrir une vidéo|Apri video|Abrir vídeo
+فتح المصدر|Opening|正在打开|Öffnen|Ouverture|Apertura|Abriendo
+جارٍ فتح المصدر ومعالجة أول لقطة…|Opening source and processing first frame…|正在打开视频源并处理首帧…|Quelle und erstes Bild werden geladen…|Ouverture de la source et analyse de la première image…|Apertura sorgente ed elaborazione del primo fotogramma…|Abriendo la fuente y procesando el primer fotograma…
+متوقف مؤقتًا|Paused|已暂停|Pausiert|En pause|In pausa|En pausa
+تحليل ملف|File analysis|文件分析|Dateianalyse|Analyse du fichier|Analisi file|Análisis de archivo
+بث مباشر|Live|实时|Live|Direct|In diretta|En directo
+لا توجد مربعات في هذه اللقطة|No detections in this frame|本帧无检测结果|Keine Erkennung im Bild|Aucune détection sur cette image|Nessun rilevamento nel fotogramma|Sin detecciones en esta imagen
+إشارة|Signal|信号|Signal|Signal|Segnale|Señal
+دخان خفيف|Light smoke|淡烟|Leichter Rauch|Fumée légère|Fumo leggero|Humo tenue
+طلب مسجّل|Recorded request|已记录请求|Gespeicherte Anfrage|Demande enregistrée|Richiesta registrata|Solicitud guardada
+طلب مراجعة|Review|复核请求|Prüfung|Contrôle|Verifica|Revisión
+درجة النموذج|Score|分数|Modellwert|Score|Punteggio|Puntuación
+طلبات تمت مراجعتها محليًا|Reviewed locally|已在本地复核|Lokal geprüft|Vérifié localement|Verificato in locale|Revisado localmente
+إيقاف|Stopping|正在停止|Wird gestoppt|Arrêt en cours|Arresto|Deteniendo
+تعذّر التشغيل|Start failed|启动失败|Startfehler|Échec|Errore di avvio|Error de inicio
+لا توجد صورة متاحة|No image|无画面|Kein Bild|Aucune image|Nessuna immagine|Sin imagen
+اكتمل التحليل|Complete|分析完成|Fertig|Terminé|Completata|Completado
+انتهى التسجيل. يظهر رقم إطار العرض بجانب رقم آخر إطار حلّله النموذج.|End of file. F is the display frame and AI is the last analyzed frame.|视频结束。F 为当前帧，AI 为最后分析的帧。|Ende. F zeigt das Bild, AI das zuletzt analysierte Bild.|Fin. F indique l’image affichée et AI la dernière image analysée.|Fine. F indica il fotogramma mostrato, AI l’ultimo analizzato.|Fin. F indica el fotograma mostrado y AI el último analizado.
+متوقف|Stopped|已停止|Gestoppt|Arrêté|Fermo|Detenido
+توقف العرض. يمكنك إعادة التشغيل أو تغيير المصدر.|Stopped. Restart or change source.|已停止。请重新启动或更改视频源。|Gestoppt. Neu starten oder Quelle ändern.|Arrêté. Redémarrez ou changez de source.|Arresto completato. Riavvia o cambia sorgente.|Detenido. Reinicia o cambia la fuente.
+تم إيقاف التحليل. تبقى الطلبات في السجل حتى بدء جلسة جديدة.|Stopped. The log is kept until the next session.|已停止。日志保留至下次会话。|Gestoppt. Protokoll bleibt bis zur nächsten Sitzung.|Arrêté. Journal conservé jusqu’à la prochaine session.|Analisi ferma. Registro conservato fino alla prossima sessione.|Análisis detenido. Se guarda el registro hasta la siguiente sesión.
+تم الحفظ في|Saved to|已保存至|Gespeichert unter|Enregistré dans|Salvato in|Guardado en
+حفظ لقطة|Save snapshot|保存截图|Bild speichern|Enregistrer la capture|Salva fotogramma|Guardar captura
+سجل المراجعة   /   ZIMAM|Review log   /   ZIMAM|复核日志   /   ZIMAM|Prüfprotokoll   /   ZIMAM|Journal de contrôle   /   ZIMAM|Registro verifiche   /   ZIMAM|Registro de revisión   /   ZIMAM
+جلسة التحليل|Analysis session|分析会话|Analysesitzung|Session d’analyse|Sessione di analisi|Sesión de análisis
+لقطة من آخر 2000 حدث حتى فتح السجل. التصدير محلي دون عناوين البث.|Last 2,000 events at opening. Local export excludes stream addresses.|打开日志时最近的 2000 个事件。导出文件不含视频流地址。|Letzte 2.000 Ereignisse beim Öffnen. Export ohne Stream-Adressen.|Les 2 000 derniers événements à l’ouverture. Export sans adresses de flux.|Ultimi 2000 eventi all’apertura. Esportazione senza indirizzi dei flussi.|Últimos 2000 eventos al abrir. Exportación sin direcciones de emisión.
+تحديث الحادثة|Incident update|事件更新|Aktualisierung|Mise à jour|Aggiornamento|Actualización
+انقطع التتبّع|Track lost|跟踪丢失|Spur verloren|Suivi perdu|Traccia persa|Rastro perdido
+فجوة زمنية|Time gap|时间间隔|Zeitlücke|Interruption|Intervallo|Intervalo
+نهاية التسجيل|End of source|视频结束|Quellenende|Fin de source|Fine sorgente|Fin de fuente
+خطأ في المصدر|Source error|视频源错误|Quellenfehler|Erreur de source|Errore sorgente|Error de fuente
+خطأ تشغيل|Run error|运行错误|Laufzeitfehler|Erreur d’exécution|Errore di esecuzione|Error de ejecución
+الدرجة|Score|分数|Wert|Score|Punteggio|Puntuación
+الوصف|Description|说明|Beschreibung|Description|Descrizione|Descripción
+الحدث|Event|事件|Ereignis|Événement|Evento|Evento
+زمن المصدر|Source time|视频时间|Quellzeit|Temps source|Tempo sorgente|Tiempo de fuente
+لم تُسجّل أي أحداث في هذه الجلسة.|No events recorded.|暂无事件记录。|Keine Ereignisse erfasst.|Aucun événement enregistré.|Nessun evento registrato.|No se registraron eventos.
+إغلاق|Close|关闭|Schließen|Fermer|Chiudi|Cerrar
+تصدير السجل|Export log|导出日志|Protokoll exportieren|Exporter le journal|Esporta registro|Exportar registro
+تصدير سجل الجلسة|Export session log|导出会话日志|Sitzungsprotokoll exportieren|Exporter le journal de session|Esporta registro sessione|Exportar registro de sesión
+مصادر الأسطول   /   ZIMAM|Fleet sources   /   ZIMAM|机队视频源   /   ZIMAM|Flottenquellen   /   ZIMAM|Sources de la flotte   /   ZIMAM|Sorgenti flotta   /   ZIMAM|Fuentes de la flota   /   ZIMAM
+وحدة|units|台|Einheiten|unités|unità|unidades
+اختر بثًا محفوظًا للعرض. الإعدادات من نافذة التخطيط والتحكم.|Choose a saved stream. Configure it in the planner.|选择已保存的视频流。在规划窗口中配置。|Stream wählen. Einstellungen in der Planung.|Choisissez un flux. Réglages dans la planification.|Scegli un flusso. Impostazioni nella pianificazione.|Elige una emisión. Ajustes en planificación.
+لا يوجد بث محفوظ. أدخل رابطًا في خانة البث على الشاشة الرئيسية.|No saved streams. Enter a stream address on the main screen.|暂无已保存的视频流。请在主界面输入地址。|Keine Streams. Adresse im Hauptfenster eingeben.|Aucun flux enregistré. Saisissez une adresse sur l’écran principal.|Nessun flusso salvato. Inserisci un indirizzo nella schermata principale.|No hay emisiones guardadas. Introduce una dirección en la pantalla principal.
+تعذّرت قراءة ملف الأسطول. ما زال إدخال البث يدويًا متاحًا.|Fleet data unavailable. Enter a stream manually.|无法读取机队数据。可手动输入视频流。|Flottendaten nicht verfügbar. Stream manuell eingeben.|Données indisponibles. Saisissez un flux manuellement.|Dati flotta non disponibili. Inserisci il flusso manualmente.|Datos no disponibles. Introduce una emisión manualmente.
+البحث باسم الوحدة|Find unit|搜索设备|Einheit suchen|Rechercher une unité|Cerca unità|Buscar unidad
+مصدر محفوظ|Saved|已保存|Gespeichert|Enregistré|Salvato|Guardado
+دون مصدر|No source|无视频源|Ohne Quelle|Sans source|Nessuna sorgente|Sin fuente
+اختيار المصدر|Select source|选择视频源|Quelle wählen|Choisir la source|Scegli sorgente|Elegir fuente
+تم اختيار مصدر الوحدة|Selected source|已选择视频源|Quelle gewählt|Source choisie|Sorgente scelta|Fuente elegida
+دون بدء الاتصال.|Connection not started.|尚未连接。|Noch nicht verbunden.|Connexion non établie.|Non connesso.|Sin conexión iniciada.
+تعذّر العثور على واجهة التخطيط الأصلية.|Original planner not found.|未找到原版规划窗口。|Originalplanung nicht gefunden.|Interface d’origine introuvable.|Pianificatore originale non trovato.|No se encontró el planificador original.
+طُلب فتح واجهة زمام الأصلية في نافذة مستقلة.|Opening original ZIMAM in a separate window.|正在独立窗口中打开原版 ZIMAM。|Originalversion wird separat geöffnet.|Ouverture de ZIMAM dans une autre fenêtre.|Apertura di ZIMAM originale in un’altra finestra.|Abriendo ZIMAM original en otra ventana.
+تعذّر فتح نافذة التخطيط. راجع متطلبات زمام القديمة.|Planner unavailable. Check original dependencies.|无法打开规划窗口。请检查原版本的依赖项。|Planung nicht verfügbar. Abhängigkeiten prüfen.|Planification indisponible. Vérifiez les dépendances.|Pianificazione non disponibile. Controlla le dipendenze.|Planificación no disponible. Revisa las dependencias.
+دخان|Smoke|烟雾|Rauch|Fumée|Fumo|Humo
+بخار|Steam|蒸汽|Dampf|Vapeur|Vapore|Vapor
+غبار|Dust|扬尘|Staub|Poussière|Polvere|Polvo
+ضباب|Fog|雾|Nebel|Brouillard|Nebbia|Niebla
+لهب|Flame|火焰|Flamme|Flamme|Fiamma|Llama
+غيوم|Clouds|云|Wolken|Nuages|Nuvole|Nubes
+اشتباه غرق|Possible drowning|疑似溺水|Ertrinkungsverdacht|Noyade possible|Possibile annegamento|Posible ahogamiento
+قارب|Boat|船只|Boot|Bateau|Barca|Barco
+شخص في الماء|Person in water|水中人员|Person im Wasser|Personne dans l’eau|Persona in acqua|Persona en el agua
+شخص خارج الماء|Person out of water|水外人员|Person an Land|Personne hors de l’eau|Persona fuori dall’acqua|Persona fuera del agua
+مؤشر حريق|Fire indication|火情迹象|Brandhinweis|Indice de feu|Segnale incendio|Indicio de fuego
+اختر ملف فيديو محليًا صالحًا، أو اسحب الملف إلى الشاشة.|Open or drop a valid local video.|请选择或拖入有效的本地视频。|Gültiges Video öffnen oder hineinziehen.|Ouvrez ou déposez une vidéo locale valide.|Apri o trascina un video locale valido.|Abre o arrastra un vídeo local válido.
+أدخل رقم الكاميرا، مثل 0 أو 1.|Enter camera index 0 or 1, for example.|输入摄像头编号，例如 0 或 1。|Kameranummer eingeben, z. B. 0 oder 1.|Indiquez le numéro de caméra, par exemple 0 ou 1.|Inserisci il numero della camera, ad esempio 0 o 1.|Indica el número de cámara, por ejemplo 0 o 1.
+تحقق من عنوان بث RTSP واسم المضيف ورقم المنفذ.|Check the RTSP address, host and port.|检查 RTSP 地址、主机和端口。|RTSP-Adresse, Host und Port prüfen.|Vérifiez l’adresse RTSP, l’hôte et le port.|Controlla indirizzo RTSP, host e porta.|Comprueba la dirección RTSP, el servidor y el puerto.
+لا يوجد بث محفوظ لهذه الوحدة. أدخل عنوان البث يدويًا.|Enter a stream address manually.|请手动输入视频流地址。|Stream-Adresse manuell eingeben.|Entrez une adresse de flux.|Inserisci l’indirizzo del flusso.|Introduce la dirección de emisión.
+تعذّر فتح المصدر. تحقق من الملف أو اتصال الكاميرا وأذونات استخدامها.|Cannot open source. Check file, camera or permissions.|无法打开视频源。请检查文件、摄像头或权限。|Quelle nicht verfügbar. Datei, Kamera und Rechte prüfen.|Source indisponible. Vérifiez le fichier, la caméra et les autorisations.|Sorgente non disponibile. Controlla file, camera e permessi.|No se pudo abrir la fuente. Revisa el archivo, la cámara y los permisos.
+تعذّرت قراءة الفيديو كاملًا. تحقق من سلامة الملف وترميزه.|Incomplete video. Check file and encoding.|无法完整读取视频。请检查文件和编码。|Video unvollständig. Datei und Kodierung prüfen.|Vidéo incomplète. Vérifiez le fichier et l’encodage.|Video incompleto. Controlla file e codifica.|Vídeo incompleto. Revisa el archivo y la codificación.
+انقطعت الصورة. تحقق من المصدر وأعد الاتصال.|Signal lost. Check source and reconnect.|信号丢失。检查视频源并重新连接。|Signal verloren. Quelle prüfen und neu verbinden.|Signal perdu. Vérifiez la source et reconnectez-vous.|Segnale perso. Controlla la sorgente e riconnetti.|Señal perdida. Revisa la fuente y vuelve a conectar.
+توقيت الفيديو غير صالح للتحليل. استخدم تسجيلًا بمعدل إطارات ثابت.|Invalid timing. Use constant frame rate video.|时间信息无效，请使用固定帧率视频。|Ungültige Zeitbasis. Konstante Bildrate verwenden.|Horodatage incorrect. Utilisez une cadence fixe.|Tempi non validi. Usa un video a frequenza costante.|Tiempo no válido. Usa una frecuencia de vídeo fija.
+ملفات النموذج ناقصة أو لم تتطابق بصمتها. راجع حزمة النموذج المحلية.|Model files missing or changed. Check the local bundle.|模型文件缺失或校验失败。请检查本地模型。|Modelldateien fehlen oder sind verändert. Paket prüfen.|Fichiers du modèle absents ou modifiés. Vérifiez le dossier local.|File del modello mancanti o modificati. Controlla il pacchetto locale.|Archivos del modelo ausentes o modificados. Revisa la carpeta local.
+مكتبات التحليل غير مكتملة. راجع ملف متطلبات الواجهة.|Missing analysis libraries. Check display requirements.|缺少分析库，请检查界面依赖项。|Bibliotheken fehlen. Anforderungen prüfen.|Bibliothèques absentes. Vérifiez les prérequis.|Librerie mancanti. Verifica i requisiti.|Faltan bibliotecas. Revisa los requisitos.
+تعذّر تشغيل المعالجة الرسومية. اختر CPU ثم أعد المحاولة.|GPU unavailable. Select CPU and retry.|GPU 不可用，请选择 CPU 重试。|GPU nicht verfügbar. CPU wählen und neu versuchen.|GPU indisponible. Choisissez CPU et réessayez.|GPU non disponibile. Seleziona CPU e riprova.|GPU no disponible. Elige CPU y reintenta.
+الذاكرة غير كافية. أغلق التطبيقات الثقيلة وأعد المحاولة.|Low memory. Close other apps and retry.|内存不足。请关闭其他应用后重试。|Zu wenig Speicher. Andere Anwendungen schließen.|Mémoire insuffisante. Fermez d’autres applications.|Memoria insufficiente. Chiudi altre app e riprova.|Memoria insuficiente. Cierra otras aplicaciones.
+توقفت الاستجابة. تحقق من المصدر والموارد ثم أعد المحاولة.|Timeout. Check the source and system resources.|响应超时。检查视频源和系统资源。|Zeitüberschreitung. Quelle und System prüfen.|Délai dépassé. Vérifiez la source et le système.|Tempo scaduto. Controlla sorgente e sistema.|Tiempo agotado. Comprueba la fuente y el sistema.
+توقفت المعالجة. تحقق من الملفات والتبعيات وجرّب المعالج CPU.|Analysis stopped. Check files and try CPU.|分析已停止。请检查文件并尝试 CPU。|Analyse gestoppt. Dateien prüfen und CPU versuchen.|Analyse interrompue. Vérifiez les fichiers et essayez le CPU.|Analisi interrotta. Controlla i file e prova la CPU.|Análisis interrumpido. Revisa los archivos y prueba CPU.
+وصلت بيانات عرض غير صالحة. أوقفنا الجلسة لتجنّب عرض نتائج خاطئة.|Invalid display data. Session stopped.|显示数据无效，已停止会话。|Ungültige Anzeigedaten. Sitzung beendet.|Données invalides. Session arrêtée.|Dati non validi. Sessione interrotta.|Datos no válidos. Sesión detenida.
+تعذّر حفظ الملف. تحقق من المساحة المتاحة وأذونات المجلد.|Cannot save. Check disk space and permissions.|无法保存。请检查空间和权限。|Speichern fehlgeschlagen. Speicherplatz und Rechte prüfen.|Échec de l’enregistrement. Vérifiez l’espace et les droits.|Salvataggio fallito. Controlla spazio e permessi.|No se pudo guardar. Revisa el espacio y los permisos.
+تعذّر بدء عملية التحليل. تحقق من تثبيت بايثون ومتطلبات العرض.|Cannot start analysis. Check Python and dependencies.|无法开始分析。检查 Python 和依赖项。|Analyse nicht gestartet. Python und Abhängigkeiten prüfen.|Démarrage impossible. Vérifiez Python et les dépendances.|Avvio non riuscito. Controlla Python e dipendenze.|No se pudo iniciar. Comprueba Python y dependencias.
+زمام   /   المراقبة والإنقاذ|Monitoring and rescue|监测与救援|Überwachung und Rettung|Surveillance et secours|Monitoraggio e soccorso|Vigilancia y rescate
+تُحمّل النماذج مرة واحدة وتبقى جاهزة للفيديوهات التالية.|Models load once and stay ready for the next video.|模型只加载一次，可重复使用。|Die Modelle bleiben für weitere Videos bereit.|Les modèles restent prêts pour les vidéos suivantes.|I modelli restano pronti per i prossimi video.|Los modelos quedan listos para los siguientes vídeos.
+تجهيز محرك التحليل|Starting analysis engine|正在启动分析引擎|Analyse wird vorbereitet|Préparation du moteur|Preparazione del motore|Preparando el motor
+تحميل سديم وفحص الأوزان|Loading and verifying Sadeem|正在加载并校验萨迪姆|Sadeem laden und prüfen|Chargement et contrôle de Sadeem|Caricamento e verifica di Sadeem|Carga y verificación de Sadeem
+تحميل يم وفحص الأوزان|Loading and verifying Yamm|正在加载并校验亚姆|Yamm laden und prüfen|Chargement et contrôle de Yamm|Caricamento e verifica di Yamm|Carga y verificación de Yamm
