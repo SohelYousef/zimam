@@ -4,21 +4,21 @@ from datetime import datetime
 from pathlib import Path
 import sys
 
-from PyQt5.QtCore import Qt, QTimer, QProcess, QSaveFile, QIODevice
+from PyQt5.QtCore import Qt, QTimer, QSaveFile, QIODevice
 from PyQt5.QtGui import QKeySequence, QPixmap, QColor
 from PyQt5.QtWidgets import (QApplication, QMainWindow, QWidget, QFileDialog, QComboBox,
     QLineEdit, QSpinBox, QStackedWidget, QScrollArea, QButtonGroup, QTableWidget, QHeaderView,
     QTableWidgetItem, QAbstractItemView, QShortcut, QDialog, QListWidget, QSlider, QSizePolicy)
 
-from .common import (EXAMPLES, LEGACY, MEDIA, NAMES, ERRORS, Problem,
-                     source, fleet, timecode)
-from .session import Session, example, interpreter
+from .common import (EXAMPLES, MEDIA, NAMES, ERRORS, Problem,
+                     source, timecode)
+from .session import Session, example
 from .startup import Startup
 from .alarm import Alarm
 from . import i18n
 from .i18n import tr
 from .skin import (button, label, pane, layout, icon, divider, Viewport, Readings,
-                   percent, description, LIME, SAGE, DARK, BRIGHT, GOLD, MUTED, DANGER, STYLE)
+                   percent, description, LIME, SAGE, DARK, BRIGHT, GOLD, MUTED, DANGER, STYLE, AQUA)
 
 
 def badge(text, color=LIME):
@@ -48,9 +48,10 @@ def title(text, symbol, size=16):
 
 
 class Window(QMainWindow):
-    def __init__(self):
+    def __init__(self, initial_module="sadeem"):
         super().__init__()
-        self.setWindowTitle(tr("ZIMAM  •  زمام   |   المراقبة والإنقاذ"))
+        self.feed_unit = None
+        self.setWindowTitle(tr("ZIMAM  •  زمام   |   المراقبة والإنقاذ")+"   2.1.0")
         self.setWindowIcon(icon("mark",size=48))
         self.setLayoutDirection(Qt.LeftToRight)
         self.setMinimumSize(930, 580)
@@ -87,12 +88,13 @@ class Window(QMainWindow):
         self.pages = QStackedWidget()
         self.pages.addWidget(base)
         self.boot = Startup()
-        self.pages.addWidget(self.boot)
+        self.boot.hide()
         self.setCentralWidget(self.pages)
         root = layout(base, vertical=True, gap=0)
         self.header = self.build_header()
         root.addWidget(self.header)
-        self.body = layout(gap=14,pad=(18,14,18,14))
+        root.addWidget(self.boot)
+        self.body = layout(gap=12,pad=(14,12,14,12))
         root.addLayout(self.body,1)
         self.main_column = layout(vertical=True,gap=12)
         self.body.addLayout(self.main_column,1)
@@ -100,18 +102,26 @@ class Window(QMainWindow):
         self.main_column.addWidget(self.build_log())
         self.sidebar = self.build_sidebar()
         self.body.addWidget(self.sidebar)
+        from .fleet import FleetPanel
+        self.fleet_panel=FleetPanel(self)
+        self.fleet_panel.hide()
+        self.body.addWidget(self.fleet_panel)
+        self.camera.valueChanged.connect(self.unlink_feed)
+        self.stream.textEdited.connect(self.unlink_feed)
         self.footer = self.build_footer()
         root.addWidget(self.footer)
         self.clock_tick()
-        self.pick_module("sadeem")
+        self.pick_module(initial_module)
+        self.adjust_columns()
         for keys, handler in [("Ctrl+O",self.browse),("F11",self.expand),
                               ("Escape",self.restore),("Ctrl+S",self.snapshot)]:
             QShortcut(QKeySequence(keys),self,activated=handler)
 
     def prepare(self):
-        self.pages.setCurrentWidget(self.boot)
+        self.boot.show()
         self.boot.start()
         self.runtime.warmup()
+        self.controls()
 
     def on_loading(self, module):
         if self.runtime.warming:
@@ -121,7 +131,8 @@ class Window(QMainWindow):
 
     def on_prepared(self, devices, errors):
         self.boot.timer.stop()
-        self.pages.setCurrentIndex(0)
+        self.boot.hide()
+        self.controls()
         if errors:
             names = {"sadeem":tr("سديم"), "yamm":tr("يم")}
             failed = " + ".join(names[key] for key in errors)
@@ -132,16 +143,34 @@ class Window(QMainWindow):
 
     def build_header(self):
         top = pane("top")
-        row = layout(top,pad=(20,9,20,9),gap=12)
-        row.addWidget(pictogram("mark",size=44))
+        row = layout(top,pad=(19,9,17,9),gap=11)
+        row.addWidget(pictogram("mark",size=40))
         word = label("ZIMAM", LIME, 25, True, True)
-        word.setStyleSheet("font: bold 26px 'Consolas';letter-spacing:3px;color:#c1ee79;")
+        word.setStyleSheet("font: bold 25px 'Consolas';letter-spacing:3px;color:#c1ee79;")
         row.addWidget(word)
-        row.addWidget(label(" / ", "#586c49",20,True))
-        row.addWidget(label(tr("زمام"),BRIGHT,21,True))
+        row.addWidget(label("2.1.0", SAGE, 13, True, True))
         row.addSpacing(15)
-        self.clock = label("",SAGE,16,True,True)
+        self.selector = QButtonGroup(self)
+        self.modes = {}
+        for key,text,sym,tone in [("yamm",tr(" يم"),"water","#69e3cb"),("sadeem",tr(" سديم"),"fire",GOLD)]:
+            btn = button(sym,text,style="mode",color=tone,size=20)
+            btn.setCheckable(True)
+            btn.setMinimumWidth(114)
+            btn.setStyleSheet("QPushButton#mode:checked{color:"+tone+";border:1px solid "+tone+
+                              ";background:"+("#122d2b" if key=="yamm" else "#30281a")+";}")
+            self.selector.addButton(btn)
+            btn.clicked.connect(lambda checked,k=key:self.pick_module(k))
+            self.modes[key] = btn
+            row.addWidget(btn)
+        row.addStretch()
+        self.clock = label("",SAGE,15,True,True)
         row.addWidget(self.clock)
+        row.addSpacing(6)
+        self.fleet_btn = button("map",tr("الخريطة والأسطول"),tr("الخريطة والأسطول"),style="normal",color=AQUA)
+        self.fleet_btn.setCheckable(True)
+        self.fleet_btn.setStyleSheet("QPushButton:checked{background:#16332f;color:#78ead0;border-color:#52897b;}")
+        self.fleet_btn.clicked.connect(self.show_fleet)
+        row.addWidget(self.fleet_btn)
         self.languages = QComboBox()
         self.languages.addItems(i18n.LANGUAGES)
         self.languages.setCurrentIndex(i18n.language)
@@ -153,22 +182,6 @@ class Window(QMainWindow):
         arrow.move(100,10)
         self.languages.currentIndexChanged.connect(lambda index:i18n.switch(self,index))
         row.addWidget(self.languages)
-        row.addStretch()
-        self.planner = button("map",tr("  التخطيط والتحكم"),tr("فتح نافذة زمام الأصلية"))
-        self.planner.setEnabled((LEGACY / "zimam.py").is_file())
-        self.planner.clicked.connect(self.open_planner)
-        row.addWidget(self.planner)
-        self.fleet_btn = button("fleet",tr("  الأسطول"),tr("اختيار بث من وحدات زمام"))
-        self.fleet_btn.clicked.connect(self.show_fleet)
-        row.addWidget(self.fleet_btn)
-        history = button("list",tr("  السجل"),tr("كل أحداث الجلسة"))
-        history.clicked.connect(self.history)
-        row.addWidget(history)
-        monitor = button("monitor",tr("  المراقبة"),tr("العودة إلى شاشة العرض"))
-        monitor.setCheckable(True)
-        monitor.setChecked(True)
-        monitor.clicked.connect(lambda: (monitor.setChecked(True),self.canvas.setFocus()))
-        row.addWidget(monitor)
         return top
 
     def build_screen(self):
@@ -181,7 +194,21 @@ class Window(QMainWindow):
         self.filename = label("—",MUTED,13,False,True,Qt.AlignLeft)
         self.filename.setSizePolicy(QSizePolicy.Ignored,QSizePolicy.Preferred)
         head.addWidget(self.filename,1)
-        head.addLayout(title(tr("شاشة المراقبة"),"monitor"))
+        self.role = label("",BRIGHT,15,True)
+        self.role.setSizePolicy(QSizePolicy.Preferred,QSizePolicy.Preferred)
+        head.addWidget(self.role)
+        self.water_version = badge("Y11","#69e3cb")
+        head.addWidget(self.water_version)
+        self.version = QComboBox()
+        self.version.addItems(["S13","S12"])
+        self.version.setFixedWidth(78)
+        self.version.setAccessibleName(tr("وحدة التحليل"))
+        arrow = pictogram("arrow",SAGE,16)
+        arrow.setParent(self.version)
+        arrow.setAttribute(Qt.WA_TransparentForMouseEvents)
+        arrow.move(53,10)
+        self.version.currentTextChanged.connect(self.pick_version)
+        head.addWidget(self.version)
         col.addLayout(head)
         self.canvas = Viewport()
         self.canvas.setToolTip(tr("انقر مرتين لتوسيع العرض"))
@@ -205,6 +232,18 @@ class Window(QMainWindow):
         row.addWidget(self.slider,1)
         self.duration = label("--:--",MUTED,14,False,True,Qt.AlignCenter)
         row.addWidget(self.duration)
+        self.speed = QComboBox()
+        for v in (1,1.5,2,4):
+            self.speed.addItem(f"{v}×",v)
+        self.speed.setFixedWidth(76)
+        self.speed.setToolTip(tr("سرعة عرض الملف"))
+        self.speed.setAccessibleName(self.speed.toolTip())
+        arrow = pictogram("arrow", SAGE, 14)
+        arrow.setParent(self.speed)
+        arrow.setAttribute(Qt.WA_TransparentForMouseEvents)
+        arrow.move(53,11)
+        self.speed.currentIndexChanged.connect(self.change_speed)
+        row.addWidget(self.speed)
         self.draw_btn = button("boxes",tip=tr("إظهار مربعات الكشف وإخفاؤها"),color=LIME)
         self.draw_btn.setCheckable(True)
         self.draw_btn.setChecked(True)
@@ -221,8 +260,8 @@ class Window(QMainWindow):
 
     def build_log(self):
         self.log_box = pane()
-        col = layout(self.log_box,True,6,(13,7,13,10))
-        head = layout()
+        col = layout(self.log_box,True,4,(13,7,13,9))
+        head = layout(gap=9)
         more = button("list",tr(" السجل الكامل"))
         more.clicked.connect(self.history)
         head.addWidget(more)
@@ -231,7 +270,7 @@ class Window(QMainWindow):
         head.addWidget(self.review_count)
         head.addLayout(title(tr("طلبات المراجعة"),"alarm",15))
         col.addLayout(head)
-        col.addWidget(divider())
+        self.log_box.setObjectName("review")
         self.last_event = label()
         self.last_event.setSizePolicy(QSizePolicy.Ignored,QSizePolicy.Preferred)
         self.last_event.setMinimumHeight(28)
@@ -248,35 +287,6 @@ class Window(QMainWindow):
     def build_sidebar(self):
         panel = pane()
         col = layout(panel,True,10,(15,13,15,12))
-        row = layout()
-        self.version = QComboBox()
-        self.version.addItems(["S13","S12"])
-        self.version.setFixedWidth(82)
-        arrow = pictogram("arrow",SAGE,16)
-        arrow.setParent(self.version)
-        arrow.setAttribute(Qt.WA_TransparentForMouseEvents)
-        arrow.move(56,10)
-        self.version.currentTextChanged.connect(self.pick_version)
-        row.addWidget(self.version)
-        self.water_version = badge("YAMM   V1")
-        row.addWidget(self.water_version)
-        row.addStretch()
-        row.addLayout(title(tr("وحدة التحليل"),"chip"))
-        col.addLayout(row)
-        self.selector = QButtonGroup(self)
-        self.modes = {}
-        row = layout()
-        for key,text,sym in [("yamm",tr(" يم"),"water"),("sadeem",tr(" سديم"),"fire")]:
-            btn = button(sym,text,style="mode",color=LIME,size=21)
-            btn.setCheckable(True)
-            self.selector.addButton(btn)
-            btn.clicked.connect(lambda checked, k=key: self.pick_module(k))
-            self.modes[key] = btn
-            row.addWidget(btn,1)
-        col.addLayout(row)
-        self.role = label("",SAGE,13)
-        col.addWidget(self.role)
-        col.addWidget(divider())
         row = layout()
         self.demo = button("restart",tr(" مثال"),tr("معاينة آخر تشغيل محفوظ من المثال المحلي"))
         self.demo.clicked.connect(self.reset_example)
@@ -298,12 +308,14 @@ class Window(QMainWindow):
         self.source_fields = QStackedWidget()
         self.source_fields.setFixedHeight(39)
         row = layout(gap=6)
-        self.open_file = button("folder",tip=tr("اختيار فيديو   Ctrl+O"),style="normal",color=LIME)
+        self.open_file = button("folder",tr(" فتح"),tip=tr("اختيار فيديو   Ctrl+O"),style="normal",color=LIME)
         self.open_file.clicked.connect(self.browse)
         row.addWidget(self.open_file)
         self.path = QLineEdit()
         self.path.setPlaceholderText(tr("اختر ملف فيديو"))
         self.path.setReadOnly(True)
+        self.path.setCursor(Qt.PointingHandCursor)
+        self.path.mouseReleaseEvent = lambda event: self.browse() if event.button()==Qt.LeftButton else None
         self.path.setMinimumWidth(30)
         self.path.setAlignment(Qt.AlignLeft)
         row.addWidget(self.path,1)
@@ -326,7 +338,7 @@ class Window(QMainWindow):
         self.device_menu.addItem(tr("تلقائي"), "auto")
         self.device_menu.addItem("CPU", "cpu")
         self.device_menu.addItem("CUDA", "cuda")
-        self.device_menu.setMinimumWidth(110)
+        self.device_menu.setFixedWidth(116)
         arrow = pictogram("arrow", SAGE, 16)
         arrow.setAttribute(Qt.WA_TransparentForMouseEvents)
         arrow.setParent(self.device_menu)
@@ -339,6 +351,7 @@ class Window(QMainWindow):
         col.addLayout(row)
         self.start = button("play",tr("  بدء التحليل"),tr("تشغيل تحليل جديد للمصدر المحدد"),"primary",DARK)
         self.start.clicked.connect(self.run)
+        self.start.setMinimumHeight(44)
         col.addWidget(self.start)
         col.addWidget(divider())
         row = layout()
@@ -353,7 +366,7 @@ class Window(QMainWindow):
         self.box_table.setFocusPolicy(Qt.NoFocus)
         self.box_table.setSelectionMode(QAbstractItemView.NoSelection)
         self.box_table.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
-        self.box_table.setMinimumHeight(48)
+        self.box_table.setMinimumHeight(55)
         self.box_table.setStyleSheet("QListWidget{background:#0d1510;border-radius:5px;}"
                                      "QListWidget::item{padding:0 6px;font-size:14px;}")
         self.box_table.setSizePolicy(QSizePolicy.Expanding,QSizePolicy.Ignored)
@@ -395,8 +408,10 @@ class Window(QMainWindow):
         self.notice.setStyleSheet(f"font-size:13px;color:{color}")
 
     def status(self, text, color=LIME):
-        self.state.setText(text)
-        decorate(self.state,color)
+        if getattr(self,"_status",None) != (text,color) or text!=self.state.text():
+            self.state.setText(text)
+            decorate(self.state,color)
+            self._status = text,color
 
     def toggle_sound(self, enabled):
         self.sound.setIcon(icon("sound" if enabled else "silent",LIME if enabled else SAGE))
@@ -407,11 +422,17 @@ class Window(QMainWindow):
         self.canvas.update()
 
     def controls(self):
+        if hasattr(self,"fleet_panel"):self.fleet_panel.refresh()
         active = self.session is not None
         for w in (*self.modes.values(),*self.source_btns.values(),self.source_fields,
-                  self.demo,self.fleet_btn,self.device_menu,self.version,self.start):
+                  self.demo,self.device_menu,self.version,self.start):
             w.setEnabled(not active)
+        self.demo.setVisible(EXAMPLES[self.module].is_file())
         self.start.setText(tr("  التحليل جارٍ") if active else tr("  بدء التحليل"))
+        if self.runtime.warming:
+            self.start.setText(tr("تجهيز محرك التحليل"))
+            self.start.setEnabled(False)
+        self.speed.setEnabled(getattr(self,"kind","file")=="file")
         self.stop_btn.setEnabled(active)
         self.play.setEnabled(self.archived or
                              (active and self.kind=="file" and self.last is not None))
@@ -422,6 +443,7 @@ class Window(QMainWindow):
         self.slider.setToolTip(tr("تنقّل في المعاينة") if self.archived else tr("تقدّم التحليل بالتسلسل"))
         self.snap.setEnabled(self.last is not None)
         self.ack.setEnabled(bool(self.pending))
+        self.ack.setVisible(bool(self.pending))
         self.ack.setText(tr(" مراجعة الكل") + f" ({self.pending})" if self.pending>1 else tr(" تمّت المراجعة"))
 
     def clear_view(self):
@@ -450,8 +472,14 @@ class Window(QMainWindow):
     def reset_log(self):
         self.last_event.setText(tr("لم يَرِد طلب مراجعة في هذه الجلسة."))
         self.review_count.setText("0")
+        self.review_highlight(False)
         self.event_at.setText("")
         self.ack.setEnabled(False)
+
+    def review_highlight(self,active):
+        decorate(self.review_count, DANGER if active else SAGE)
+        self.log_box.setStyleSheet("QFrame#review{background:#2b1d17;border:1px solid #bc6548;border-radius:9px;}"
+                                   if active else "QFrame#review{background:#111c19;border:1px solid #2a3c35;border-radius:9px;}")
 
     def pick_version(self):
         if self.session or self.module != "sadeem":
@@ -468,6 +496,8 @@ class Window(QMainWindow):
         self.module = module
         self.modes[module].setChecked(True)
         self.water_version.setVisible(module=="yamm")
+        self.start.setStyleSheet("QPushButton#primary:enabled{background:#6ce4ca;color:#08221b;}"
+                                 "QPushButton#primary:hover:enabled{background:#96efda;}" if module=="yamm" else "")
         self.version.setVisible(module=="sadeem")
         self.role.setText(tr("مراقبة الحرائق والدخان") if module=="sadeem" else tr("مراقبة حالات الإنقاذ المائي"))
         if not hasattr(self, "kind") or self.archived or (
@@ -481,14 +511,21 @@ class Window(QMainWindow):
         if self.session:
             return
         self.pick_source("file")
-        self.set_path(EXAMPLES[self.module])
         self.frames = example(self.module,self.version.currentText())
+        if not self.frames and not EXAMPLES[self.module].is_file():
+            self.video_file=""
+            self.path.clear()
+            self.set_source_label()
+            self.canvas.empty(tr("اختر مصدر الصورة ثم ابدأ التحليل"))
+            self.controls()
+            return
+        self.set_path(EXAMPLES[self.module])
         if not self.frames:
             self.canvas.empty(tr("المعاينة غير متوفرة. اختر فيديو محليًا لبدء التحليل."))
             self.info(tr("لا يوجد سجل معاينة مطابق للمثال المحلي."),GOLD)
             return
         self.archived = True
-        self.present_sample(min(8 if self.module=="sadeem" else 9, len(self.frames)-1))
+        self.present_sample(min(8 if self.module=="sadeem" else 19, len(self.frames)-1))
         self.status(tr("معاينة مسجّلة"),SAGE)
         self.info(tr("معاينة من نتائج محفوظة. اضغط «بدء التحليل» لتشغيل النموذج على الملف."))
         self.controls()
@@ -502,6 +539,7 @@ class Window(QMainWindow):
     def pick_source(self, key):
         if self.session:
             return
+        self.feed_unit=None
         self.kind = key
         self.source_btns[key].setChecked(True)
         self.source_fields.setCurrentIndex(["file","camera","rtsp"].index(key))
@@ -513,6 +551,8 @@ class Window(QMainWindow):
     def set_source_label(self):
         self.filename.setText(Path(self.video_file).name if self.kind=="file" else
                               "USB CAMERA" if self.kind=="camera" else "RTSP STREAM")
+        if self.feed_unit and self.kind!="file":
+            self.filename.setText(f"D-{self.feed_unit:02}   /   "+self.filename.text())
         self.filename.setToolTip(self.filename.text())
 
     def set_path(self, file):
@@ -532,12 +572,11 @@ class Window(QMainWindow):
             self.info(ERRORS[str(ex)],DANGER)
             return
         self.pick_source("file")
+        self.show_fleet(False)
         self.set_path(path)
         self.canvas.empty(tr("الملف جاهز. اضغط «بدء التحليل» لعرض النتائج."))
 
     def browse(self):
-        if self.runtime.warming:
-            return
         if self.session:
             self.info(tr("أوقف الجلسة الحالية قبل تغيير المصدر."),GOLD)
             return
@@ -580,7 +619,18 @@ class Window(QMainWindow):
         self.session = self.runtime
         self.controls()
         self.session.launch(dict(kind=self.kind,source=value,module=self.module,
-                                 device=self.device_menu.currentData(),version=self.version.currentText()))
+                                 device=self.device_menu.currentData(),version=self.model_version()))
+        self.change_speed()
+
+    def model_version(self):
+        return "Y11" if self.module=="yamm" else self.version.currentText()
+
+    def change_speed(self):
+        speed = self.speed.currentData()
+        if self.runtime.player:
+            self.runtime.player.set_speed(speed)
+        if self.preview_timer.isActive() and len(self.frames)>1:
+            self.preview_timer.setInterval(max(1,round(1000*(self.frames[1][0]["at"]-self.frames[0][0]["at"])/speed)))
 
     def on_status(self, state):
         self.device = state.upper()
@@ -604,7 +654,8 @@ class Window(QMainWindow):
                     tr("تحليل ملف") if self.kind=="file" else tr("بث مباشر"),
                     GOLD if self.session.paused else LIME)
         self.events(data["events"])
-        self.controls()
+        if not self.play.isEnabled() or data["events"]:
+            self.controls()
 
     def bar(self, value):
         self.slider.blockSignals(True)
@@ -615,7 +666,7 @@ class Window(QMainWindow):
         self.last = data
         self.last_timestamp = data["at"]
         w,h = data["shape"]
-        tag = ("SADEEM   /   "+self.version.currentText() if self.module=="sadeem" else "YAMM   /   V1")
+        tag = ("SADEEM   /   "+self.version.currentText() if self.module=="sadeem" else "YAMM   /   Y11")
         frame_id = data["frame"]
         caption = (f"F {frame_id:04d}    /    AI {frame_id:04d}" if self.runtime.player else
                    f"{w} x {h}    /    F {frame_id:04d}")
@@ -639,6 +690,7 @@ class Window(QMainWindow):
         for i,row in enumerate(data["boxes"]):
             self.box_table.addItem(f"{description(row)}   {percent(row['score'])}")
             self.box_table.item(i).setData(Qt.UserRole, row)
+            self.box_table.item(i).setToolTip(description(row))
 
     def events(self, events):
         for event in events:
@@ -647,6 +699,7 @@ class Window(QMainWindow):
                 self.count += 1
                 if not self.archived:
                     self.pending += 1
+                    self.review_highlight(True)
                 self.review_count.setText(str(self.count))
                 self.event_at.setText(timecode(event["time_s"]))
                 self.event_text(event)
@@ -655,6 +708,7 @@ class Window(QMainWindow):
         if len(self.records) > 2000:
             self.records = self.records[-2000:]
         self.ack.setEnabled(bool(self.pending))
+        self.ack.setVisible(bool(self.pending))
 
     def event_text(self, event):
         if event["event"] == "acknowledged":
@@ -673,6 +727,7 @@ class Window(QMainWindow):
         self.records = self.records[-2000:]
         self.event_text(self.records[-1])
         self.pending = 0
+        self.review_highlight(False)
         self.controls()
 
     def present_sample(self, i):
@@ -706,7 +761,7 @@ class Window(QMainWindow):
             else:
                 if self.position == len(self.frames)-1:
                     self.present_sample(0)
-                self.preview_timer.start(round(1000*(self.frames[1][0]["at"]-self.frames[0][0]["at"])))
+                self.preview_timer.start(max(1,round(1000*(self.frames[1][0]["at"]-self.frames[0][0]["at"])/self.speed.currentData())))
         elif self.session and self.kind == "file" and self.last:
             self.session.pause(not self.session.paused)
             self.status(tr("متوقف مؤقتًا") if self.session.paused else tr("تحليل ملف"),
@@ -760,21 +815,23 @@ class Window(QMainWindow):
     def adjust_columns(self):
         if hasattr(self,"sidebar"):
             self.clock.setVisible(self.width()>=1160)
+            if hasattr(self,"fleet_panel"):
+                self.fleet_panel.setFixedWidth(min(550,max(350,int(self.width()*.377))))
             compact = self.height() < 765
             self.sidebar.setFixedWidth((288 if i18n.language==0 else 305) if self.width()<1160 else 320 if self.width()<1370 else 340)
             short = self.height() < 686
             self.side_layout.setContentsMargins(*((13,7,13,7) if short else (15,13,15,12)))
             self.box_table.itemDelegate().compact = short
             self.box_table.doItemsLayout()
-            self.side_layout.setSpacing(3 if short else 6 if compact else 11)
+            self.side_layout.setSpacing(6 if short else 9 if compact else 12)
             self.main_column.setSpacing(8 if compact else 13)
             self.body.setSpacing(10 if compact else 15)
 
     def expand(self):
-        if self.runtime.warming:
-            return
         self.zoom = not self.zoom
-        for w in [self.sidebar,self.header,self.log_box,self.footer]:
+        self.sidebar.setVisible(not self.zoom and not self.fleet_btn.isChecked())
+        self.fleet_panel.setVisible(not self.zoom and self.fleet_btn.isChecked())
+        for w in [self.header,self.log_box,self.footer]:
             w.setVisible(not self.zoom)
         if self.zoom:
             self.original_state = self.windowState()
@@ -785,9 +842,13 @@ class Window(QMainWindow):
     def restore(self):
         if self.zoom:
             self.expand()
+        elif self.fleet_btn.isChecked():
+            if self.fleet_panel.deck.currentIndex():self.fleet_panel.cancel()
+            else:self.show_fleet(False)
 
     def closeEvent(self, event):
         self.preview_timer.stop()
+        self.fleet_panel.shutdown()
         self.runtime.shutdown()
         self.session = None
         event.accept()
@@ -801,7 +862,7 @@ class Window(QMainWindow):
         self.info(tr("تم الحفظ في ")+str(path), LIME)
 
     def snapshot(self):
-        if self.runtime.warming or not self.last:
+        if not self.last:
             return
         self.pause_preview()
         from PyQt5.QtCore import QByteArray, QBuffer
@@ -822,16 +883,17 @@ class Window(QMainWindow):
         self.pause_preview()
         dialog = QDialog(self)
         dialog.setWindowTitle(tr("سجل المراجعة   /   ZIMAM"))
-        dialog.resize(755,465)
+        dialog.resize(820,495)
         col = layout(dialog,True,12,16)
         kind = tr("معاينة مسجّلة") if self.archived else tr("جلسة التحليل")
-        col.addWidget(label(f"{kind}   /   {self.module.upper()}",LIME,18,True))
+        col.addWidget(label(f"{kind}   /   {self.module.upper()}   {self.model_version()}",LIME,18,True))
         col.addWidget(label(tr("لقطة من آخر 2000 حدث حتى فتح السجل. التصدير محلي دون عناوين البث."),SAGE,13))
         data = list(reversed(self.records))
         names = {"incident_update":tr("تحديث الحادثة"),"review_requested":tr("طلب مراجعة"),"evidence_lost":tr("انقطع التتبّع"),
                  "source_gap":tr("فجوة زمنية"),"source_ended":tr("نهاية التسجيل"),
                  "source_error":tr("خطأ في المصدر"),"acknowledged":tr("تمّت المراجعة"),"error":tr("خطأ تشغيل")}
         table = QTableWidget(len(data),4)
+        table.verticalHeader().setDefaultSectionSize(38)
         table.setHorizontalHeaderLabels([tr("الدرجة"),tr("الوصف"),tr("الحدث"),tr("زمن المصدر")])
         table.setEditTriggers(QAbstractItemView.NoEditTriggers)
         table.setShowGrid(False)
@@ -843,6 +905,8 @@ class Window(QMainWindow):
             title_text = tr("دخان خفيف") if event.get("route")=="light_motion" else NAMES.get(event.get("label"),"—")
             if "incident_id" in event:
                 title_text += "   /   "+event["incident_id"]
+            if "track_id" in event and self.module=="yamm":
+                title_text += f"  #{event['track_id']}"
             if typ=="error":
                 title_text = ERRORS.get(event["code"],"—")
             if typ=="acknowledged":
@@ -869,7 +933,7 @@ class Window(QMainWindow):
             file,_ = QFileDialog.getSaveFileName(dialog,tr("تصدير سجل الجلسة"),
                           f"ZIMAM-{self.module}-{datetime.now():%Y%m%d-%H%M%S}.json","JSON (*.json)")
             if file:
-                record = dict(module=self.module, version=self.version.currentText() if self.module=="sadeem" else "V1", archived=self.archived, events=data[::-1])
+                record = dict(module=self.module, version=self.model_version(), archived=self.archived, events=data[::-1])
                 self.save_bytes(file,json.dumps(record,ensure_ascii=False,indent=2).encode("utf-8"))
                 dialog.accept()
         download.clicked.connect(export)
@@ -877,84 +941,21 @@ class Window(QMainWindow):
         col.addLayout(row)
         dialog.exec_()
 
-    def show_fleet(self):
-        self.pause_preview()
-        dialog = QDialog(self)
-        dialog.setWindowTitle(tr("مصادر الأسطول   /   ZIMAM"))
-        dialog.resize(500,530)
-        col = layout(dialog,True,12,16)
-        units = fleet()
-        count = sum(bool(address) for _,address in units)
-        col.addWidget(label(tr("الأسطول") + f"   /   {len(units)} " + tr("وحدة"),LIME,18,True))
-        note = (tr("اختر بثًا محفوظًا للعرض. الإعدادات من نافذة التخطيط والتحكم.") if count else
-                tr("لا يوجد بث محفوظ. أدخل رابطًا في خانة البث على الشاشة الرئيسية.") if units else
-                tr("تعذّرت قراءة ملف الأسطول. ما زال إدخال البث يدويًا متاحًا."))
-        line = label(note,SAGE,14)
-        line.setWordWrap(True)
-        col.addWidget(line)
-        query = QLineEdit()
-        query.setPlaceholderText(tr("البحث باسم الوحدة"))
-        query.setAlignment(Qt.AlignRight)
-        col.addWidget(query)
-        feed = QListWidget()
-        for i,(name,address) in enumerate(units):
-            feed.addItem(f" {i+1:02d}    /    {name}       "+(tr("مصدر محفوظ") if address else tr("دون مصدر")))
-            feed.item(i).setForeground(QColor(LIME if address else MUTED))
-        col.addWidget(feed)
-        row = layout()
-        close = button("x",tr(" إغلاق"),style="normal")
-        close.clicked.connect(dialog.reject)
-        row.addWidget(close)
-        row.addStretch()
-        use = button("link",tr(" اختيار المصدر"),style="normal")
-        use.setEnabled(False)
-        row.addWidget(use)
-        col.addLayout(row)
-        def search(value):
-            for i,(name,_) in enumerate(units):
-                feed.item(i).setHidden(value.lower().strip() not in name.lower())
-            feed.setCurrentRow(-1)
-        def selected(i):
-            use.setEnabled(i>=0 and bool(units[i][1]))
-        def apply_feed():
-            i = feed.currentRow()
-            if i<0 or not units[i][1]:
-                return
-            name,raw = units[i]
-            key = "camera" if raw.isdecimal() else "rtsp"
-            try:
-                value = source(key, raw)
-            except Problem as ex:
-                line.setText(ERRORS[str(ex)])
-                return
-            self.pick_source(key)
-            if key == "camera":
-                self.camera.setValue(value)
-            else:
-                self.stream.setText(value)
-            self.info(tr("تم اختيار مصدر الوحدة ")+name+tr(" دون بدء الاتصال."),LIME)
-            dialog.accept()
-        query.textChanged.connect(search)
-        feed.currentRowChanged.connect(selected)
-        feed.itemDoubleClicked.connect(lambda *_:apply_feed())
-        use.clicked.connect(apply_feed)
-        dialog.exec_()
+    def show_fleet(self, checked=None):
+        if self.zoom:self.expand()
+        if checked is None:checked=self.fleet_panel.isHidden()
+        self.fleet_btn.setChecked(checked)
+        self.sidebar.setVisible(not checked)
+        self.fleet_panel.setVisible(checked)
+        if checked:
+            self.fleet_panel.refresh()
+            self.fleet_panel.query.setFocus()
+        self.adjust_columns()
 
-    def open_planner(self):
-        # The existing flight console is intentionally separate from the viewer.
-        self.pause_preview()
-        script = LEGACY / "zimam.py"
-        if not script.is_file():
-            self.info(tr("تعذّر العثور على واجهة التخطيط الأصلية."),DANGER)
-            return
-        exe = Path(interpreter())
-        if exe.with_name("pythonw.exe").is_file():
-            exe = exe.with_name("pythonw.exe")
-        result = QProcess.startDetached(str(exe), ["-B",str(script)],str(LEGACY))
-        ok = result[0] if isinstance(result,tuple) else result
-        self.info(tr("طُلب فتح واجهة زمام الأصلية في نافذة مستقلة.") if ok else
-                  tr("تعذّر فتح نافذة التخطيط. راجع متطلبات زمام القديمة."),LIME if ok else DANGER)
-
+    def unlink_feed(self,*_):
+        if self.feed_unit is not None:
+            self.feed_unit=None
+            self.set_source_label()
 
 def main():
     QApplication.setAttribute(Qt.AA_EnableHighDpiScaling,True)
@@ -964,9 +965,9 @@ def main():
     app.setApplicationName("ZIMAM")
     app.setStyle("Fusion")
     app.setStyleSheet(STYLE)
-    window = Window()
+    window = Window(initial_module="yamm")
     if len(sys.argv)>1:
         window.accept_file(sys.argv[1])
-    window.prepare()
     window.show()
+    window.prepare()
     return app.exec_()

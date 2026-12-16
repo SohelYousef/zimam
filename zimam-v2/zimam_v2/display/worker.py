@@ -28,7 +28,7 @@ class Pipeline:
         torch.set_num_threads(3)
         self.device = select_device(device)
         self.module = module
-        self.engine = ReviewEngine(module, "desktop", Policy(score=.20 if module == "yamm" else .35))
+        self.engine = ReviewEngine(module, "desktop", Policy(score=.25 if module == "yamm" else .35))
         if module == "sadeem":
             from ..sadeem_s08 import Fusion
             from ..sadeem_s09 import PlumeReplay
@@ -42,12 +42,66 @@ class Pipeline:
             self.review13 = None
             self.assisted = Assisted(self.engine)
         else:
-            self.model = load_model(module, LEGACY / "models/yamm.pt")
+            from ..yamm_temporal import BehaviorReview, Classifier
+            from ..yamm_verify import Verifier
+            self.model = load_model(module, LEGACY / "models/yamm-y03.pt", y03=True)
+            self.verifier = Verifier(LEGACY/"models/water-verifier.npz", S12/"selected/dino", self.device)
+            self.temporal = Classifier(LEGACY/"models/water-motion-y04.npz",self.verifier)
+            from ..yamm_y05 import Context
+            from ..yamm_y06 import Water06
+            from ..yamm_reach import Motion
+            from ..yamm_heat import Locator
+            self.context = Context(LEGACY/"models/water-context-y05.npz",self.temporal)
+            self.locator=Locator(LEGACY/"models/water-heat-y06.npz",self.device)
+            self.reach=Motion(LEGACY/"models/water-reach-y06.npz")
+            from ..yamm_y07 import Water07
+            from ..yamm_fast import Short
+            self.fast=Short(LEGACY/"models/water-fast-y07.npz")
+            from ..yamm_y08 import Water08
+            from ..yamm_angles import Angles
+            self.angles=Angles(LEGACY/"models/water-angles-y08.npz")
+            from ..yamm_y09 import Water09
+            from ..yamm_burst import Burst
+            self.burst=Burst(LEGACY/"models/water-burst-y09.npz")
+            from ..yamm_stroke import Stroke
+            from ..yamm_y10 import Water10
+            from ..yamm_y11 import Water11
+            self.stroke=Stroke(LEGACY/"models/water-stroke-y10.npz")
+            from ..yamm_recovery import Recovery
+            self.recovery=Recovery(LEGACY/"models/water-recovery-y11.npz")
+            self.water=Water11(self.context,self.reach,self.fast,self.angles,self.burst,self.stroke,self.recovery)
+            self.detail = self.device=="cuda" and os.environ.get("ZIMAM_Y11_DETAIL")=="1"
 
     def reset(self):
         """Keep verified networks, recreate every source-specific temporal state."""
         from ..core import ReviewEngine
         self.engine = ReviewEngine(self.module, "desktop", self.engine.policy)
+        if self.module == "yamm":
+            from ..yamm import WaterReview
+            from ..yamm_temporal import BehaviorReview
+            from ..yamm_y05 import Water05
+            from ..yamm_y06 import Water06
+            from ..yamm_y07 import Water07
+            from ..yamm_y08 import Water08
+            from ..yamm_y09 import Water09
+            from ..yamm_y10 import Water10
+            from ..yamm_y11 import Water11
+            if hasattr(self,"recovery"):
+                self.water=Water11(self.context,self.reach,self.fast,self.angles,self.burst,self.stroke,self.recovery)
+            elif hasattr(self,"stroke"):
+                self.water=Water10(self.context,self.reach,self.fast,self.angles,self.burst,self.stroke)
+            elif hasattr(self,"burst"):
+                self.water=Water09(self.context,self.reach,self.fast,self.angles,self.burst)
+            elif hasattr(self,"angles"):
+                self.water=Water08(self.context,self.reach,self.fast,self.angles)
+            elif hasattr(self,"fast"):
+                self.water=Water07(self.context,self.reach,self.fast)
+            elif hasattr(self,"reach"):
+                self.water=Water06(self.context,self.reach)
+            elif hasattr(self,"context"):
+                self.water = Water05(self.context)
+            else:
+                self.water = BehaviorReview(self.temporal) if hasattr(self, "temporal") else WaterReview()
         if self.module == "sadeem":
             from ..sadeem_s08 import Gate
             from ..sadeem_s11 import Camera, StableReview
@@ -74,8 +128,28 @@ class Pipeline:
         from ..sadeem_materials import regions
         threshold = self.engine.policy.score
         if self.module == "yamm":
-            det = predict(self.model, frame, threshold, device=self.device)
-            return regions(det, threshold), self.engine.step(stamp, det)
+            from ..yamm_verify import image_size
+            from ..yamm_y05 import LOW
+            det = predict(self.model, frame, LOW, size=image_size(frame), device=self.device)
+            props=self.context.candidates(frame,det)
+            if getattr(self,"detail",False) and frame.shape[1]>=1500:
+                import torch
+                try:
+                    extra=predict(self.model,frame,.09,size=1536,device=self.device)
+                    props.extend(self.context.detail(frame,extra))
+                except torch.cuda.OutOfMemoryError:
+                    # Optional zoom must not disable the primary detector.
+                    self.detail=False
+                    torch.cuda.empty_cache()
+            if hasattr(self,"locator"):
+                from ..yamm_y06 import additional
+                small=additional(self.locator,self.verifier,frame)
+                if hasattr(self,"burst"):
+                    from ..yamm_edge import edges
+                    boundary=edges(self.locator,self.verifier,frame)
+                    return self.water.step(stamp,props,frame,small,boundary)
+                return self.water.step(stamp,props,frame,small)
+            return self.water.step(stamp,props,frame)
         from ..sadeem_motion import WEAK, remap, crop
         full = predict(self.model, frame, min(WEAK, threshold), device=self.device)
         self.assisted.motion.update(frame, stamp)
@@ -93,7 +167,7 @@ class Pipeline:
 
     def finish(self):
         if self.module == "yamm":
-            return self.engine.finish()
+            return self.water.finish()
         return (self.moving.recovery.finish() + self.moving.review.finish()
                 + self.assisted.finish())
 
@@ -158,13 +232,13 @@ class Latest:
             yield (*self.take(), 0, 0., None)
 
 
-def frames(cv, cap, module):
+def frames(cv, cap, module, *, water_hz=3):
     rate = cap.get(cv.CAP_PROP_FPS)
     if not math.isfinite(rate) or not .67 <= rate <= 1000:
         raise Problem("fps")
     total = cap.get(cv.CAP_PROP_FRAME_COUNT)
     total = round(total) if math.isfinite(total) and total > 0 else 0
-    stride = max(1, round(rate/3)) if module == "sadeem" else min(10, max(1, round(rate/3)))
+    stride = max(1, round(rate/3)) if module == "sadeem" else min(10, max(1, round(rate/water_hz)))
     idx = 0
     while cap.grab():
         if idx % stride == 0:
@@ -222,7 +296,7 @@ def capture(cv, config, pipe):
     feed = None
     try:
         if kind == "file":
-            images = frames(cv, cap, pipe.module)
+            images = frames(cv, cap, pipe.module, water_hz=6)
             rate = cap.get(cv.CAP_PROP_FPS)
         else:
             feed = Latest(cap)
@@ -274,7 +348,7 @@ def main():
             return 0
         if op == "warmup":
             errors = {}
-            for module in ("sadeem", "yamm"):
+            for module in ("yamm", "sadeem"):
                 try:
                     models.acquire(module, "auto")
                 except Exception as ex:

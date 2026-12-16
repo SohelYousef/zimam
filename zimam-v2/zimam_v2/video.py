@@ -15,6 +15,8 @@ from .sadeem_materials import S06_SHA, S07_SHA, NAMES, S07_NAMES, fire_candidate
 
 
 # Compare before deserialization. Only use trusted original local checkpoints.
+Y03_SHA = "43c766b9ea587ada4cbcf90fe89a466891603c5348edacc0a3699eba117c7a8f"
+Y02_SHA = "e56d3b289285d589a1da8d8d3b511c19fc5eaf4e937d61fa95398e5a84a92e34"
 WEIGHTS = {
     "sadeem": "7a2657b184899233a7158cf1b840868d19d2266ee6a6f9a79442fc3978f74c3f",
     "yamm": "81712b51e2101ce8aa3d46f46ce18cc69a0be92ab80220c282e71e9b8ca03ea2",
@@ -70,6 +72,8 @@ def checkpoint_hash(module, pilot, s02=False, s03=False, s04=False, s05=False, s
 
 # Public checkpoints omit local training paths. Keys identify the source models.
 PUBLIC_CHECKPOINTS = {
+    "43c766b9ea587ada4cbcf90fe89a466891603c5348edacc0a3699eba117c7a8f": "1ef3186ed69e93efaa83f2d5f20963f42d5313311946476e4ec9aec43d856bf2",
+    "e56d3b289285d589a1da8d8d3b511c19fc5eaf4e937d61fa95398e5a84a92e34": "8b15cc289105fc2257ddfb5ebe90f87ab5d120ebc9a64394595aca92f091e12f",
     "dff8d449f11477bb6ed235e31a37439c6ab33a81bf278f1af87cffdd79bf7a87": "a003302c4e562b1bcf443f5c78ceb9bd4940564a71a94ef1de9a95feaa494c77",
     "ad9b1fd0c089ec48540d9a4a560fbf69e03e520527c362babdc8896cd0fa2143": "a8002e479c7ded6880c8ac345ccadabf12521f54fc13a982b17b5b7763595d1d",
     "335edb6faaf098add24de60b28546ebea000c92cff189f53559a586f677ece3f": "b8aa87361b3ab8efab21db928131272c443a3ceb91539dc2cd1686bc6b19d410",
@@ -81,12 +85,20 @@ PUBLIC_CHECKPOINTS = {
 
 
 def load_model(module: str, path: Path, *, pilot=False, s02=False, s03=False, s04=False,
-               s05=False, s06=False, s07=False):
+               s05=False, s06=False, s07=False, y02=False, y03=False):
     if path.suffix.lower() != ".pt" or not path.is_file():
         raise ValueError("A trusted local .pt checkpoint is required")
     with path.open("rb") as stream:
         fingerprint = hashlib.file_digest(stream, "sha256").hexdigest()
     expected = checkpoint_hash(module, pilot, s02, s03, s04, s05, s06, s07)
+    if y03:
+        if module!="yamm" or y02:
+            raise ValueError("Invalid Y03 module or duplicate selection")
+        expected = Y03_SHA
+    if y02:
+        if module != "yamm":
+            raise ValueError("Invalid Y02 module")
+        expected = Y02_SHA
     if fingerprint != expected and fingerprint != PUBLIC_CHECKPOINTS.get(expected):
         raise ValueError("Checkpoint differs from the audited model for this mode")
     os.environ["YOLO_OFFLINE"] = "true"

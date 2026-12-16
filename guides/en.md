@@ -4,7 +4,7 @@
 
 ZIMAM helps forestry teams, drone operators and water rescue researchers review aerial footage. Sadeem highlights smoke and flames. Yamm marks people in the water and possible distress for a human reviewer.
 
-[Explore the release](https://github.com/SohelYousef/zimam/releases/tag/v2.0.0) · [Propose a pilot](https://github.com/SohelYousef/zimam/issues/new?title=ZIMAM%20v2%20%7C%20) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/)
+[Explore the release](https://github.com/SohelYousef/zimam/releases/tag/v2.1.0) · [Propose a pilot](https://github.com/SohelYousef/zimam/issues/new?title=ZIMAM%20v2%20%7C%20) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/)
 
 ## Sadeem S13 · Smoke and flame tracking
 
@@ -12,11 +12,13 @@ In this frame, Sadeem S13 draws two flame boxes inside a larger smoke region. It
 
 ![Smoke and flame tracking](../docs/images/sadeem-en.png)
 
-## Yamm V1 · Water rescue monitoring
+## Yamm Y11 · Water rescue and fleet map
 
-Yamm V1 highlights people in and around water and boats. In this recorded preview the model marks a surfer and a weak possible distress signal. Inspect the surrounding frames before acting. Model scores cannot establish whether a person is drowning.
+Yamm Y11 recovered the same tracking ID after 20 of 37 gaps, up from 11 with Y10. The archive includes training footage. A score cannot confirm drowning. Open Map and fleet beside the video to inspect up to 50 units. The positions shown here are simulated. The optional Streets layer shares the visible map area with OpenStreetMap.
 
-![Water rescue monitoring](../docs/images/yamm-en.png)
+[Yamm V1 → Y11 · CSV](../docs/results/yamm-y11.csv)
+
+![Water rescue and fleet map](../docs/images/yamm-en.png)
 
 ## From recording to review
 
@@ -68,10 +70,10 @@ On one 131-second recording the first request stayed at 20.35 seconds. Requests 
 
 ## Try it on Windows
 
-Use Python 3.11–3.13 and a compatible PyTorch and torchvision pair. Run these commands in PowerShell. The setup checks hashes and downloads DINOv2 Small once (88 MB). Use your own footage. Training videos and fleet settings are excluded.
+Use Python 3.11–3.13 and a compatible PyTorch and torchvision pair. Run these commands in PowerShell. The setup checks hashes and downloads DINOv2 Small once (88 MB). Use your own footage. Training videos and fleet settings are excluded. On Windows you can also extract the release ZIP, run Install-ZIMAM.cmd once and open ZIMAM.cmd.
 
 ~~~powershell
-git clone --branch v2.0.0 https://github.com/SohelYousef/zimam.git
+git clone --branch v2.1.0 https://github.com/SohelYousef/zimam.git
 cd zimam
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install torch torchvision

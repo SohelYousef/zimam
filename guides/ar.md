@@ -4,7 +4,7 @@
 
 يساعد زمام فرق الغابات ومشغّلي الطائرات المسيّرة وباحثي الإنقاذ على مراجعة الفيديو الجوي. يحدّد سديم مواضع الدخان واللهب، ويرصد يم أشخاصًا في الماء ومؤشرات استغاثة محتملة ليراجعها المشغّل.
 
-[تصفّح الإصدار](https://github.com/SohelYousef/zimam/releases/tag/v2.0.0) · [اقترح تجربة ميدانية](https://github.com/SohelYousef/zimam/issues/new?title=ZIMAM%20v2%20%7C%20) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/ar/)
+[تصفّح الإصدار](https://github.com/SohelYousef/zimam/releases/tag/v2.1.0) · [اقترح تجربة ميدانية](https://github.com/SohelYousef/zimam/issues/new?title=ZIMAM%20v2%20%7C%20) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/ar/)
 
 ## Sadeem S13 · تتبّع الدخان واللهب
 
@@ -12,11 +12,13 @@
 
 ![تتبّع الدخان واللهب](../docs/images/sadeem-ar.png)
 
-## Yamm V1 · مراقبة مشاهد الإنقاذ المائي
+## Yamm Y11 · الإنقاذ المائي وخريطة الأسطول
 
-يحدّد يم V1 أشخاصًا في الماء وحوله وقوارب. في هذه المعاينة المسجّلة رصد شخصًا على لوح تزلّج وأشار بدرجة منخفضة إلى احتمال وجود حالة استغاثة. راجع اللقطات السابقة واللاحقة، فدرجة النموذج لا تؤكد الغرق.
+استعاد يم Y11 رقم التتبّع نفسه بعد 20 من 37 انقطاعًا، مقابل 11 في Y10. تشمل المقارنة مقاطع تدريب، ودرجة النموذج لا تؤكد الغرق. افتح «الخريطة والأسطول» بجانب الفيديو لمراجعة ما يصل إلى 50 وحدة. مواقع الطائرات في الصورة تجريبية. عند تشغيل «شوارع» يتلقى OpenStreetMap نطاق الخريطة الظاهر.
 
-![مراقبة مشاهد الإنقاذ المائي](../docs/images/yamm-ar.png)
+[Yamm V1 → Y11 · CSV](../docs/results/yamm-y11.csv)
+
+![الإنقاذ المائي وخريطة الأسطول](../docs/images/yamm-ar.png)
 
 ## من الفيديو إلى المراجعة
 
@@ -68,10 +70,10 @@
 
 ## جرّب زمام على ويندوز
 
-استخدم بايثون من 3.11 إلى 3.13 مع إصدارين متوافقين من PyTorch وtorchvision. نفّذ الأوامر في PowerShell. يتحقق التثبيت من بصمات الملفات ويحمّل DINOv2 Small مرة واحدة بحجم 88 ميغابايت. اختر فيديو من جهازك. لا تشمل الحزمة فيديوهات التدريب أو إعدادات الأسطول.
+استخدم بايثون من 3.11 إلى 3.13 مع إصدارين متوافقين من PyTorch وtorchvision. نفّذ الأوامر في PowerShell. يتحقق التثبيت من بصمات الملفات ويحمّل DINOv2 Small مرة واحدة بحجم 88 ميغابايت. اختر فيديو من جهازك. لا تشمل الحزمة فيديوهات التدريب أو إعدادات الأسطول. على ويندوز يمكنك أيضًا فك ضغط حزمة الإصدار وتشغيل Install-ZIMAM.cmd مرة واحدة ثم فتح ZIMAM.cmd.
 
 ~~~powershell
-git clone --branch v2.0.0 https://github.com/SohelYousef/zimam.git
+git clone --branch v2.1.0 https://github.com/SohelYousef/zimam.git
 cd zimam
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install torch torchvision

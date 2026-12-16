@@ -152,3 +152,41 @@ ZIMAM  •  زمام   ¦   المراقبة والإنقاذ|ZIMAM • Monitori
 تجهيز محرك التحليل|Starting analysis engine|正在启动分析引擎|Analyse wird vorbereitet|Préparation du moteur|Preparazione del motore|Preparando el motor
 تحميل سديم وفحص الأوزان|Loading and verifying Sadeem|正在加载并校验萨迪姆|Sadeem laden und prüfen|Chargement et contrôle de Sadeem|Caricamento e verifica di Sadeem|Carga y verificación de Sadeem
 تحميل يم وفحص الأوزان|Loading and verifying Yamm|正在加载并校验亚姆|Yamm laden und prüfen|Chargement et contrôle de Yamm|Caricamento e verifica di Yamm|Carga y verificación de Yamm
+سرعة عرض الملف|Playback speed|播放速度|Wiedergabetempo|Vitesse de lecture|Velocità di riproduzione|Velocidad de reproducción
+فتح|Open|打开|Öffnen|Ouvrir|Apri|Abrir
+اختر مصدرًا ثم اضغط بدء التحليل للاتصال.|Select a source, then start analysis to connect.|选择视频源，然后点击开始分析进行连接。|Quelle wählen und zum Verbinden die Analyse starten.|Choisissez une source, puis lancez l’analyse pour vous connecter.|Scegli una sorgente e avvia l’analisi per connetterti.|Elige una fuente e inicia el análisis para conectarte.
+افتح ملف الأسطول أو أدخل عنوان البث يدويًا.|Open a fleet file or enter a stream address manually.|打开机队文件或手动输入视频流地址。|Flottendatei öffnen oder Stream-Adresse eingeben.|Ouvrez un fichier de flotte ou saisissez l’adresse du flux.|Apri un file della flotta o inserisci l’indirizzo del flusso.|Abre un archivo de flota o introduce la dirección de la emisión.
+رفع ذراع متكرر|Repeated arm raises|反复举臂|Wiederholtes Armheben|Bras levés à répétition|Braccia alzate più volte|Brazos alzados repetidamente
+حركة محدودة|Low movement|动作很少|Wenig Bewegung|Peu de mouvement|Movimento ridotto|Poco movimiento
+حركة سباحة محتملة|Possible swim stroke|疑似游泳动作|Möglicher Schwimmzug|Nage possible|Possibile bracciata|Posible brazada
+عاد التتبّع|Track resumed|恢复跟踪|Spur wiedererkannt|Suivi repris|Traccia ripresa|Seguimiento recuperado
+الخريطة والأسطول|Map and fleet|地图与机队|Karte und Flotte|Carte et flotte|Mappa e flotta|Mapa y flota
+خريطة محلية|Offline map|离线地图|Offlinekarte|Carte hors ligne|Mappa offline|Mapa sin conexión
+شبكة إحداثيات|Coordinate grid|坐标网格|Koordinatengitter|Grille de coordonnées|Griglia coordinate|Cuadrícula
+بانتظار البيانات|Waiting for data|等待数据|Warte auf Daten|En attente de données|In attesa di dati|Esperando datos
+بيانات قديمة|Stale data|数据已过期|Veraltet|Données anciennes|Dati obsoleti|Datos antiguos
+بانتظار الموقع|Awaiting position|等待定位|Warte auf Position|Position en attente|Posizione in attesa|Esperando posición
+متصل|Online|在线|Online|En ligne|In linea|En línea
+غير متصل|Offline|离线|Offline|Hors ligne|Non in linea|Sin conexión
+تعذّر الاتصال|Link failed|连接失败|Verbindung fehlgeschlagen|Échec de connexion|Connessione fallita|Error de conexión
+شوارع|Streets|街道|Straßen|Rues|Strade|Calles
+يرسل نطاق الخريطة الظاهر إلى OpenStreetMap عند التفعيل|Shares the visible map area with OpenStreetMap when enabled|启用后将可见地图范围发送至 OpenStreetMap|Sendet den Kartenausschnitt an OpenStreetMap|Partage la zone affichée avec OpenStreetMap|Invia l’area visibile a OpenStreetMap|Comparte la zona visible con OpenStreetMap
+تصغير|Zoom out|缩小|Verkleinern|Zoom arrière|Riduci|Alejar
+تكبير|Zoom in|放大|Vergrößern|Zoom avant|Ingrandisci|Acercar
+توسيط على الدرون|Center on drone|定位无人机|Drohne zentrieren|Centrer sur le drone|Centra sul drone|Centrar dron
+تعذّرت قراءة الإعدادات|Cannot read settings|无法读取设置|Einstellungen nicht lesbar|Paramètres illisibles|Impostazioni illeggibili|Configuración ilegible
+فتح ملف الأسطول|Open fleet file|打开机队文件|Flotte öffnen|Ouvrir la flotte|Apri flotta|Abrir flota
+تصدير إعدادات الأسطول|Export fleet settings|导出机队设置|Flotte exportieren|Exporter la flotte|Esporta flotta|Exportar flota
+تعديل الوحدة|Edit unit|编辑无人机|Einheit bearbeiten|Modifier l’unité|Modifica unità|Editar unidad
+اتصال|Connect|连接|Verbinden|Connecter|Connetti|Conectar
+قطع الاتصال|Disconnect|断开|Trennen|Déconnecter|Disconnetti|Desconectar
+اسم الوحدة|Unit name|无人机名称|Einheit|Unité|Unità|Unidad
+تُحفظ العناوين محلياً دون تشفير|Addresses are saved locally without encryption|地址将以明文保存在本机|Adressen werden lokal unverschlüsselt gespeichert|Adresses enregistrées localement sans chiffrement|Indirizzi salvati in locale senza cifratura|Direcciones guardadas localmente sin cifrado
+إلغاء|Cancel|取消|Abbrechen|Annuler|Annulla|Cancelar
+حفظ|Save|保存|Speichern|Enregistrer|Salva|Guardar
+لا توجد نتائج|No matches|无匹配结果|Keine Treffer|Aucun résultat|Nessun risultato|Sin resultados
+اختر وحدة للاتصال|Choose a unit to connect|选择要连接的无人机|Einheit auswählen|Sélectionnez une unité|Seleziona un’unità|Elige una unidad
+تحقّق من العنوان وإمكانية الحفظ|Check address and write access|检查地址和写入权限|Adresse und Schreibzugriff prüfen|Vérifiez l’adresse et les droits|Verifica indirizzo e permessi|Comprueba dirección y permisos
+تم الحفظ|Saved|已保存|Gespeichert|Enregistré|Salvato|Guardado
+تم الاستيراد لهذه الجلسة|Imported for this session|已导入本次会话|Für diese Sitzung importiert|Importé pour cette session|Importato per la sessione|Importado para esta sesión
+تحقّق من منفذ الاتصال|Check connection port|检查连接端口|Anschluss prüfen|Vérifiez le port|Controlla la porta|Comprueba el puerto

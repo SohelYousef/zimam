@@ -17,6 +17,7 @@ NAMES = {
     "cloud": "غيوم", "Person drowning": "اشتباه غرق", "Boat": "قارب",
     "Person in water": "شخص في الماء", "Person out of water": "شخص خارج الماء",
     "Fire-Smoke": "مؤشر حريق",
+    "Repeated reach": "رفع ذراع متكرر", "Low movement": "حركة محدودة",
 }
 ERRORS = {
     "source": "اختر ملف فيديو محليًا صالحًا، أو اسحب الملف إلى الشاشة.",

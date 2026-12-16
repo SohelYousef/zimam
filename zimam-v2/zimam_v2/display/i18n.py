@@ -56,7 +56,7 @@ def switch(w, index):
             if text.strip() == row[old]:
                 return text.replace(row[old],row[index])
         return text
-    w.setWindowTitle(tr("ZIMAM  •  زمام   |   المراقبة والإنقاذ"))
+    w.setWindowTitle(tr("ZIMAM  •  زمام   |   المراقبة والإنقاذ")+"   2.1.0")
     for widget in w.findChildren(QWidget):
         if isinstance(widget,(QLabel,QAbstractButton)) and widget.text() and widget is not w.filename:
             widget.setText(change(widget.text()))
@@ -76,4 +76,5 @@ def switch(w, index):
             w.event_text(e)
             break
     w.controls()
+    w.fleet_panel.refresh()
     w.adjust_columns()

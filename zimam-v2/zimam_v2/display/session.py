@@ -24,6 +24,8 @@ def example(module, version="S12"):
     path = CACHE / ("s13" if module=="sadeem" and version=="S13" else module)
     try:
         doc = json.loads((path/"preview.json").read_bytes())
+        if module=="yamm" and doc.get("version")!="Y11":
+            return []
         if module=="sadeem" and doc.get("version","S12")!=version:
             return []
         if (doc["module"] != module or not isinstance(doc["samples"], list)

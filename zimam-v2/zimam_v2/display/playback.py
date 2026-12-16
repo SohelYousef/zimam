@@ -71,6 +71,7 @@ class Playback(QObject):
         self.next_sample = 0
         self.paused = self.complete = False
         self.deadline = self.clock_start = None
+        self.speed = 1.
         self.display_fps = 0.
         self.count = 0
         self.timer = QTimer(self)
@@ -95,6 +96,13 @@ class Playback(QObject):
         self.samples.append(item)
         if not self.timer.isActive() and not self.paused:
             self.timer.start(0)
+
+    def set_speed(self, speed):
+        if speed not in (1,1.5,2,4):
+            raise ValueError("Invalid playback rate")
+        self.speed = speed
+        self.deadline = self.clock_start = None
+        self.count = 0
 
     def pause(self, value):
         self.paused = value
@@ -146,7 +154,7 @@ class Playback(QObject):
             self.clock_start, self.count = now, 0
         self.count += 1
         self.next_index += 1
-        self.deadline += 1/self.rate
+        self.deadline += 1/(self.rate*self.speed)
         pix = QPixmap.fromImage(image)
         if boundary:
             data = self.samples.popleft()

@@ -53,8 +53,13 @@ def main():
         install(ROOT / "checkpoints" / relative, MODELS / relative, value)
     for model, value in V1.items():
         install(ROOT / f"{model}.pt", ROOT / "zimam/models" / f"{model}.pt", value)
+    water = ROOT / "checkpoints/Y11"
+    for name,value in json.loads((water / "sha256.json").read_bytes()).items():
+        if Path(name).name != name or Path(name).suffix not in (".pt",".npz") or ":" in name or "\\" in name:
+            raise ValueError("Invalid Y11 checkpoint")
+        install(water / name, ROOT / "zimam/models" / name, value)
     install(args.dino, MODELS / "S12/selected/dino/model.safetensors", DINO_SHA)
-    print("ZIMAM v2 | Sadeem S13, S12 and Yamm V1 verified")
+    print("ZIMAM v2 | Sadeem S13, S12 and Yamm Y11 verified")
 
 
 if __name__ == "__main__":

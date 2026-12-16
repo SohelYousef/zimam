@@ -1,3 +1,10 @@
+# ZIMAM v2.1.0 · Yamm Y11 and integrated fleet map
+
+- Review video and the map in one desktop window. The earlier launcher opens the same application.
+- Search, edit and export up to 50 units. Connect manually for read-only MAVLink positions, route and battery. Offline map by default, optional street tiles.
+- Yamm Y11 links tracks across short gaps. Same-ID returns rose from 11 to 20 in 37 archived gaps. Arm-raise requests stayed at 24/27. See [evaluation limits](RESEARCH.md).
+- Keep Sadeem S13 and S12, resident models and seven interface languages. Add Windows setup and launch scripts, illustrated guides and an [11-version comparison](docs/results/yamm-y11.csv).
+
 # ZIMAM v2.0.0 · Sadeem S13 and Yamm V1
 
 This research release brings wildfire smoke and flame detection and water rescue review into one Windows desktop application.

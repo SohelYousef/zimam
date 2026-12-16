@@ -36,6 +36,29 @@ class Desktop(unittest.TestCase):
         self.app.processEvents()
         self.addCleanup(self.w.close)
 
+
+    def test_select_during_warmup_and_speed(self):
+        w=self.w
+        with patch.object(w.runtime,"warmup",side_effect=lambda:setattr(w.runtime,"warming",True)):
+            w.prepare()
+            self.assertTrue(w.boot.isVisible())
+            self.assertTrue(w.open_file.isEnabled())
+            self.assertFalse(w.start.isEnabled())
+            w.modes["yamm"].click()
+            self.assertEqual(w.model_version(),"Y11")
+            w.runtime.warming=False
+            w.on_prepared({"yamm":"cpu","sadeem":"cpu"},{})
+        self.assertTrue(w.start.isEnabled())
+        self.assertFalse(w.boot.isVisible())
+        p=Playback(w)
+        p.set_speed(4)
+        self.assertEqual(p.speed,4)
+        with self.assertRaises(ValueError):
+            p.set_speed(-1)
+        w.source_btns["camera"].click()
+        self.assertFalse(w.speed.isEnabled())
+        p.close()
+
     def test_archive_has_no_operational_alert(self):
         w = self.w
         self.assertTrue(w.archived)
@@ -90,9 +113,11 @@ class Desktop(unittest.TestCase):
             doc = json.loads(log.read_bytes())
             self.assertTrue(doc["archived"])
             self.assertEqual(doc["events"],[event()])
-        with patch.object(window,"fleet",return_value=[]):
-            QTimer.singleShot(0,lambda: self.app.activeModalWidget().reject())
-            w.show_fleet()
+        w.show_fleet()
+        self.assertFalse(w.fleet_panel.isHidden())
+        self.assertIsNone(self.app.activeModalWidget())
+        w.show_fleet(False)
+        self.assertTrue(w.fleet_panel.isHidden())
 
     def test_damaged_archive(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(session,"CACHE",Path(tmp)):

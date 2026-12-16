@@ -4,7 +4,7 @@
 
 ZIMAM ayuda a equipos forestales, pilotos de drones e investigadores de rescate acuático a revisar imágenes aéreas. Sadeem señala humo y llamas. Yamm identifica personas en el agua y posibles señales de peligro que requieren revisión.
 
-[Ver la versión](https://github.com/SohelYousef/zimam/releases/tag/v2.0.0) · [Proponer una prueba](https://github.com/SohelYousef/zimam/issues/new?title=ZIMAM%20v2%20%7C%20) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/es/)
+[Ver la versión](https://github.com/SohelYousef/zimam/releases/tag/v2.1.0) · [Proponer una prueba](https://github.com/SohelYousef/zimam/issues/new?title=ZIMAM%20v2%20%7C%20) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/es/)
 
 ## Sadeem S13 · Seguimiento del humo y las llamas
 
@@ -12,11 +12,13 @@ En este fotograma, Sadeem S13 delimita dos llamas dentro de una zona de humo má
 
 ![Seguimiento del humo y las llamas](../docs/images/sadeem-es.png)
 
-## Yamm V1 · Vigilancia para el rescate acuático
+## Yamm Y11 · Rescate acuático y mapa de la flota
 
-Yamm V1 localiza embarcaciones y personas dentro y fuera del agua. Esta vista previa grabada muestra a una persona en una tabla de surf y una señal débil de posible peligro. Revisa los fotogramas cercanos. Una puntuación no confirma un ahogamiento.
+Yamm Y11 recuperó el mismo identificador tras 20 de 37 interrupciones, frente a 11 con Y10. La comparación incluye vídeos de entrenamiento. Una puntuación no confirma un ahogamiento. Abre «Mapa y flota» junto al vídeo para consultar hasta 50 drones. Las posiciones de la imagen son simuladas. La capa opcional de calles comunica a OpenStreetMap la zona visible.
 
-![Vigilancia para el rescate acuático](../docs/images/yamm-es.png)
+[Yamm V1 → Y11 · CSV](../docs/results/yamm-y11.csv)
+
+![Rescate acuático y mapa de la flota](../docs/images/yamm-es.png)
 
 ## Del vídeo a la revisión
 
@@ -68,10 +70,10 @@ En una grabación de 131 segundos la primera solicitud se mantuvo en el segundo 
 
 ## Probar en Windows
 
-Usa Python 3.11–3.13 y versiones compatibles de PyTorch y torchvision. Ejecuta los comandos en PowerShell. La instalación verifica las huellas de los archivos y descarga DINOv2 Small una sola vez (88 MB). Usa tus propias grabaciones. Se excluyen vídeos de entrenamiento y configuraciones de flota.
+Usa Python 3.11–3.13 y versiones compatibles de PyTorch y torchvision. Ejecuta los comandos en PowerShell. La instalación verifica las huellas de los archivos y descarga DINOv2 Small una sola vez (88 MB). Usa tus propias grabaciones. Se excluyen vídeos de entrenamiento y configuraciones de flota. En Windows también puedes extraer el ZIP de la versión, ejecutar Install-ZIMAM.cmd una vez y abrir ZIMAM.cmd.
 
 ~~~powershell
-git clone --branch v2.0.0 https://github.com/SohelYousef/zimam.git
+git clone --branch v2.1.0 https://github.com/SohelYousef/zimam.git
 cd zimam
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install torch torchvision

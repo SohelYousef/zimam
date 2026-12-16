@@ -55,6 +55,9 @@ PATHS = {
 }
 
 
+from functools import lru_cache
+
+@lru_cache(maxsize=96)
 def icon(key, color=SAGE, size=20):
     if key == "mark":
         content = ('<path fill="#c1ee79" d="M0 2L22 7L25 11L28 7L50 2L44 10L30 13L25 21L20 13L6 10Z"/>'
@@ -79,9 +82,9 @@ def icon(key, color=SAGE, size=20):
 
 STYLE = """
 QWidget {background:transparent;color:#e3ecdf;font-family:'Segoe UI','Microsoft YaHei',Tahoma;font-size:14px;}
-QMainWindow,QDialog,#base {background:#0b100e}
-QFrame#top {background:#101812;border-bottom:1px solid #364533}
-QFrame#panel {background:#121b16;border:1px solid #304032;border-radius:9px}
+QMainWindow,QDialog,#base {background:#090f0e}
+QFrame#top {background:#101b18;border-bottom:1px solid #364533}
+QFrame#panel {background:#101b18;border:1px solid #2c4038;border-radius:10px}
 QFrame#inset {background:#0e1611;border:1px solid #2e3b2e;border-radius:6px}
 QFrame#line {background:#2b392d}
 QPushButton, QComboBox, QLineEdit, QSpinBox {border:1px solid #394937;border-radius:6px;
@@ -95,7 +98,7 @@ QComboBox QAbstractItemView {background:#17251b;border:1px solid #3c523d;selecti
 QPushButton#flat {border:1px solid transparent;background:transparent;color:#b9c9b9;padding:0 6px;}
 QPushButton#flat:hover {background:#263527;color:#dcf6c0;}
 QPushButton#flat:checked,QPushButton#mode:checked {background:#26381d;border:1px solid #799d47;color:#d0f998;}
-QPushButton#mode {min-height:44px;font-weight:700;font-size:16px;border:1px solid #334333;background:#131e17;}
+QPushButton#mode {min-height:36px;font-weight:700;font-size:16px;border:1px solid #334333;background:#131e17;}
 QPushButton#mode:hover {background:#223423;}
 QPushButton#primary {background:#b4df70;color:#13200c;border:none;
    font-size:16px;font-weight:bold;min-height:39px;}
@@ -169,6 +172,8 @@ def button(name, text="", tip="", style="flat", color=SAGE, size=18):
 
 
 def description(row):
+    if row["label"]=="Person in water" and row.get("swim_motion"):
+        return tr("حركة سباحة محتملة")
     if row["label"] == "smoke" and row.get("origin") == "light":
         return tr("دخان خفيف")
     return NAMES[row["label"]]
@@ -180,6 +185,10 @@ def percent(score):
 
 
 def tint(row):
+    if row["label"] in ("Repeated reach", "Low movement"):
+        return GOLD
+    if row["label"]=="Person drowning" and row.get("confirmed") is False:
+        return GOLD
     if row["label"] in ("Person drowning", "flame", "Fire-Smoke"):
         return DANGER
     if row["label"] == "smoke":
@@ -206,7 +215,13 @@ class Readings(QStyledItemDelegate):
         font.setPixelSize(14)
         font.setBold(True)
         p.setFont(font)
-        p.drawText(rect, Qt.AlignRight | Qt.AlignVCenter | Qt.AlignAbsolute, description(row))
+        available = rect.width()-(102 if row.get("track_id") is not None else 54)
+        text = description(row)
+        if QFontMetrics(font).horizontalAdvance(text)>available:
+            font.setPixelSize(12)
+            p.setFont(font)
+        p.drawText(rect, Qt.AlignRight | Qt.AlignVCenter | Qt.AlignAbsolute,
+                   QFontMetrics(font).elidedText(text,Qt.ElideRight,max(24,available)))
         font.setFamily("Consolas")
         p.setFont(font)
         p.drawText(rect, Qt.AlignLeft | Qt.AlignVCenter, f"{row['score']:.0%}")
@@ -316,6 +331,8 @@ class Viewport(QWidget):
                         p.drawLine(QPointF(ax,ay), QPointF(ax,ay+dy*side))
                 track = item.get("track_id")
                 tag = f"  \u200e#{track}\u200e" if track is not None else ""
+                if item.get("reacquired"):
+                    tag += "  ·  "+tr("عاد التتبّع")
                 txt = f"{description(item)}{tag}   {percent(item['score'])}"
                 tw = min(QFontMetrics(f).horizontalAdvance(txt)+18,iw-4)
                 left = min(x,l+iw-tw-1)

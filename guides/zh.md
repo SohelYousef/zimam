@@ -4,7 +4,7 @@
 
 ZIMAM 帮助林业团队、无人机操作员和水上救援研究人员审阅航拍视频。Sadeem 标记烟雾和火焰，Yamm 标记水中人员和可能的遇险迹象，供人工复核。
 
-[查看版本](https://github.com/SohelYousef/zimam/releases/tag/v2.0.0) · [洽谈试点](https://github.com/SohelYousef/zimam/issues/new?title=ZIMAM%20v2%20%7C%20) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/zh/)
+[查看版本](https://github.com/SohelYousef/zimam/releases/tag/v2.1.0) · [洽谈试点](https://github.com/SohelYousef/zimam/issues/new?title=ZIMAM%20v2%20%7C%20) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/zh/)
 
 ## Sadeem S13 · 烟雾与火焰跟踪
 
@@ -12,11 +12,13 @@ ZIMAM 帮助林业团队、无人机操作员和水上救援研究人员审阅�
 
 ![烟雾与火焰跟踪](../docs/images/sadeem-zh.png)
 
-## Yamm V1 · 水上救援监测
+## Yamm Y11 · 水上救援与机队地图
 
-Yamm V1 标记水中及岸边人员和船只。录制的预览中出现了一名冲浪者和一个低分的疑似遇险标记。请结合前后画面判断。模型分数无法确认是否有人溺水。
+在 37 次跟踪中断后，Yamm Y11 有 20 次恢复了原跟踪编号，Y10 为 11 次。对比包含训练视频，模型分数无法确认溺水。打开视频旁的“地图与机队”可查看最多 50 架无人机。图中位置为模拟数据。启用“街道”图层会将可见地图范围发送给 OpenStreetMap。
 
-![水上救援监测](../docs/images/yamm-zh.png)
+[Yamm V1 → Y11 · CSV](../docs/results/yamm-y11.csv)
+
+![水上救援与机队地图](../docs/images/yamm-zh.png)
 
 ## 从视频到人工复核
 
@@ -68,10 +70,10 @@ Yamm V1 标记水中及岸边人员和船只。录制的预览中出现了一名
 
 ## 在 Windows 上试用
 
-请使用 Python 3.11 至 3.13，并安装版本匹配的 PyTorch 和 torchvision。在 PowerShell 中运行以下命令。安装程序会校验文件哈希，并一次性下载 DINOv2 Small（88 MB）。请自行选择录像。发行包不含训练视频或机队配置。
+请使用 Python 3.11 至 3.13，并安装版本匹配的 PyTorch 和 torchvision。在 PowerShell 中运行以下命令。安装程序会校验文件哈希，并一次性下载 DINOv2 Small（88 MB）。请自行选择录像。发行包不含训练视频或机队配置。 在 Windows 上也可解压发行包，运行一次 Install-ZIMAM.cmd，然后打开 ZIMAM.cmd。
 
 ~~~powershell
-git clone --branch v2.0.0 https://github.com/SohelYousef/zimam.git
+git clone --branch v2.1.0 https://github.com/SohelYousef/zimam.git
 cd zimam
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install torch torchvision
