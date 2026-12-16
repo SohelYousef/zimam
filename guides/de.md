@@ -82,12 +82,19 @@ python -m venv .venv
 
 ## Projektinhaber
 
-[Sohel Yousef](https://github.com/SohelYousef)
+**[Sohel Yousef](https://github.com/SohelYousef)**<br>
+Gründer und technischer Leiter von ZIMAM<br>
+Leitender Softwareentwickler und leitender Forscher<br>
+Angewandte künstliche Intelligenz, Computer Vision und intelligente Systeme
 
 ## Mitwirkende
 
-- [Soliman Soliman](https://github.com/solimansolimanss) — Rechtsforschung und Leitung für KI-Ethik und Compliance
-- [Eng. Yousef Soliman](https://github.com/drwatson99) — Forschung und Entwicklung, Datensammlung und Modelltests
+**[Soliman Soliman](https://github.com/solimansolimanss)**<br>
+Rechtswissenschaftler und Leiter für KI-Ethik und Compliance<br>
+Mitwirkender in Forschung und Entwicklung | Erhebung von Datensätzen und Modelltests
+
+**[Eng. Yosef Soliman](https://github.com/drwatson99)**<br>
+Mitwirkender in Forschung und Entwicklung | Erhebung von Datensätzen und Modelltests
 
 ## [Pilotversuch anfragen](https://github.com/SohelYousef/zimam/issues/new?title=ZIMAM%20v2%20%7C%20)
 

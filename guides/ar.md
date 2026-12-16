@@ -82,12 +82,19 @@ python -m venv .venv
 
 ## صاحب المشروع
 
-[Sohel Yousef](https://github.com/SohelYousef)
+**[Sohel Yousef](https://github.com/SohelYousef)**<br>
+مؤسس زمام وقائده التقني<br>
+المطوّر الرئيسي للبرمجيات والباحث الرئيسي<br>
+الذكاء الاصطناعي التطبيقي والرؤية الحاسوبية والأنظمة الذكية
 
 ## المساهمون
 
-- [Soliman Soliman](https://github.com/solimansolimanss) — البحث القانوني وقيادة أخلاقيات الذكاء الاصطناعي والامتثال
-- [Eng. Yousef Soliman](https://github.com/drwatson99) — المساهمة في البحث والتطوير وجمع بيانات التدريب واختبار النماذج
+**[Soliman Soliman](https://github.com/solimansolimanss)**<br>
+باحث قانوني ومسؤول أخلاقيات الذكاء الاصطناعي والامتثال<br>
+مساهم في البحث والتطوير | جمع مجموعات البيانات واختبار النماذج
+
+**[Eng. Yosef Soliman](https://github.com/drwatson99)**<br>
+مساهم في البحث والتطوير | جمع مجموعات البيانات واختبار النماذج
 
 ## [اقترح تجربة ميدانية](https://github.com/SohelYousef/zimam/issues/new?title=ZIMAM%20v2%20%7C%20)
 

@@ -2,14 +2,19 @@
 
 ## Project owner
 
-**[Sohel Yousef](https://github.com/SohelYousef)** — Founder, project owner and maintainer of ZIMAM.
+**[Sohel Yousef](https://github.com/SohelYousef)**<br>
+Founder & Technical Lead of ZIMAM<br>
+Principal Software Developer & Principal Researcher<br>
+Applied Artificial Intelligence, Computer Vision & Intelligent Systems
 
 ## Contributors
 
-| Contributor | Role |
-|---|---|
-| [Soliman Soliman](https://github.com/solimansolimanss) | Legal Researcher & AI Ethics and Compliance Lead |
-| [Eng. Yousef Soliman](https://github.com/drwatson99) | Research and Development Contributor \| Dataset Collection & Model Testing |
+**[Soliman Soliman](https://github.com/solimansolimanss)**<br>
+Legal Researcher & AI Ethics and Compliance Lead<br>
+Research and Development Contributor | Dataset Collection & Model Testing
+
+**[Eng. Yosef Soliman](https://github.com/drwatson99)**<br>
+Research and Development Contributor | Dataset Collection & Model Testing
 
 These acknowledgments describe each person's contribution to ZIMAM. Sohel Yousef retains project ownership and responsibility for releases.
 

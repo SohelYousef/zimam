@@ -2,7 +2,7 @@
 
 **Drone video analysis for wildfire smoke, flame detection and water rescue**
 
-[Sohel Yousef](https://github.com/SohelYousef) · Project owner and maintainer　／　**v2.0.0** · Research release
+[Sohel Yousef](https://github.com/SohelYousef) · Founder & Technical Lead of ZIMAM　／　**v2.0.0** · Research release
 
 [العربية](guides/ar.md)　·　[English](guides/en.md)　·　[简体中文](guides/zh.md)　·　[Deutsch](guides/de.md)　·　[Français](guides/fr.md)　·　[Italiano](guides/it.md)　·　[Español](guides/es.md)
 
@@ -61,12 +61,21 @@ The desktop defaults to Sadeem S13. S12 is selectable. The command-line replay r
 
 For an evaluation, [open a pilot enquiry](https://github.com/SohelYousef/zimam/issues/new?template=pilot.yml) with the operating environment, camera and the metric you want to test. GitHub issues are public. Keep personal information, footage, locations and credentials private.
 
-**Project owner** · [Sohel Yousef](https://github.com/SohelYousef)
+**Project owner**
 
-| Contributor | Role |
-|---|---|
-| [Soliman Soliman](https://github.com/solimansolimanss) | Legal Researcher & AI Ethics and Compliance Lead |
-| [Eng. Yousef Soliman](https://github.com/drwatson99) | Research and Development Contributor \| Dataset Collection & Model Testing |
+**[Sohel Yousef](https://github.com/SohelYousef)**<br>
+Founder & Technical Lead of ZIMAM<br>
+Principal Software Developer & Principal Researcher<br>
+Applied Artificial Intelligence, Computer Vision & Intelligent Systems
+
+**Contributors**
+
+**[Soliman Soliman](https://github.com/solimansolimanss)**<br>
+Legal Researcher & AI Ethics and Compliance Lead<br>
+Research and Development Contributor | Dataset Collection & Model Testing
+
+**[Eng. Yosef Soliman](https://github.com/drwatson99)**<br>
+Research and Development Contributor | Dataset Collection & Model Testing
 
 [Credits](CONTRIBUTORS.md) · [Release history](CHANGELOG.md) · [Project documentation](zimam-v2/README.md) · [Dependency and dataset notices](RESEARCH.md)
 

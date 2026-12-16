@@ -21,7 +21,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe setup_models.py
 .\.venv\Scripts\python.exe zimam/ZIMAM_V2.pyw"""
 milestones = ['v1','S02 → S03','S04','S05','S06 → S07','S08','S09','S10','S11','S12','S13']
-members = [('Sohel Yousef','SohelYousef'),('Soliman Soliman','solimansolimanss'),('Eng. Yousef Soliman','drwatson99')]
+members = [('Sohel Yousef','SohelYousef'),('Soliman Soliman','solimansolimanss'),('Eng. Yosef Soliman','drwatson99')]
 def path(k):
     return '' if k == 'en' else k + '/'
 def lang(k):
@@ -29,9 +29,31 @@ def lang(k):
 def put(f,text):
     f.parent.mkdir(exist_ok=True,parents=True)
     f.write_text(text.rstrip()+'\n',encoding='utf-8',newline='\n')
-def profile(i):
-    n,h=members[i]
-    return f'<a dir="ltr" href="https://github.com/{h}">{n}</a>'
+def profiles(lines):
+    founder, principal, fields = lines[26:29]
+    legal, research = lines[21:23]
+    return [(founder, principal, fields), (legal, research), (research,)]
+
+
+def profile(i, roles, *, markdown=False):
+    name, handle = members[i]
+    url = f'https://github.com/{handle}'
+    if markdown:
+        return '<br>\n'.join([f'**[{name}]({url})**', *roles[i]])
+    details = '<br>'.join(escape(role) for role in roles[i])
+    return f'<a href="{url}"><bdi>{name}</bdi></a><p>{details}</p>'
+
+
+def person(i, roles):
+    name, handle = members[i]
+    titles = roles[i][:2] if i == 0 else roles[i]
+    data = {'@type': 'Person', 'name': name, 'url': 'https://github.com/' + handle,
+            'jobTitle': list(titles)}
+    if i == 0:
+        data['knowsAbout'] = roles[i][2]
+    return data
+
+
 def fig(model,caption):
     file = prefix + 'images/' + model + '-' + key + '.png'
     title = 'Sadeem S13' if model=='sadeem' else 'Yamm V1'
@@ -41,7 +63,7 @@ alternates='\n'.join(f'<link rel="alternate" hreflang="{lang(k)}" href="{web}{pa
 for key,source in locales.items():
     raw=source.splitlines()
     t=[escape(line) for line in raw]
-    assert len(t)==26
+    assert len(t)==29
     u=t[24].split('|')
     names=t[16].split('|')
     prefix='../' if key!='en' else './'
@@ -55,7 +77,8 @@ for key,source in locales.items():
     headers=''.join(f'<th scope="col">{h}</th>' for h in names)
     sounds=''.join(f'<a dir="ltr" href="{prefix}audio/alert-{n}.wav">▷ {n}%</a>' for n in (25,55,78,95))
     photo=web+'images/sadeem-'+key+'.png'
-    schema={'@context':'https://schema.org','@type':'SoftwareSourceCode','name':'ZIMAM','version':'2.0.0','url':canonical,'codeRepository':repo,'description':raw[2],'image':photo,'inLanguage':lang(key),'programmingLanguage':'Python','author':{'@type':'Person','name':members[0][0],'url':'https://github.com/'+members[0][1]},'contributor':[{'@type':'Person','name':n,'url':'https://github.com/'+h} for n,h in members[1:]]}
+    roles = profiles(raw)
+    schema={'@context':'https://schema.org','@type':'SoftwareSourceCode','name':'ZIMAM','version':'2.0.0','url':canonical,'codeRepository':repo,'description':raw[2],'image':photo,'inLanguage':lang(key),'programmingLanguage':'Python','author':person(0, roles),'contributor':[person(i, roles) for i in (1, 2)]}
     page=f"""<!doctype html>
 <html lang="{lang(key)}" dir="{direction}">
 <head>
@@ -98,8 +121,8 @@ for key,source in locales.items():
 <details open><summary>{u[10]}</summary><ul>{story}</ul></details></section>
 <section class="two" id="install"><div><h2>{t[17]}</h2><p>{t[18]}</p><a href="{repo}">{u[3]} · GitHub ↗</a></div>
 <pre dir="ltr"><code>{escape(setup)}</code></pre></section>
-<section class="two" id="team"><div class="owner"><small>{t[19]}</small>{profile(0)}<hr style="border:0;border-top:1px solid #30423a"><small>{t[20]}</small>
-{profile(1)}<p>{t[21]}</p>{profile(2)}<p>{t[22]}</p></div>
+<section class="two" id="team"><div class="owner"><small>{t[19]}</small>{profile(0, roles)}<hr style="border:0;border-top:1px solid #30423a"><small>{t[20]}</small>
+{profile(1, roles)}{profile(2, roles)}</div>
 <div><h2>{t[4]}</h2><p>{t[23]}</p><div class="actions"><a class="main" href="{issues}">{t[4]} ↗</a><a href="{repo}/blob/main/CONTRIBUTORS.md">{u[9]}</a></div></div></section>
 </main><footer><bdi>© 2026 Sohel Yousef · ZIMAM</bdi><a href="{release}">{u[10]}</a><a href="{repo}">GitHub ↗</a></footer>
 </body></html>"""
@@ -112,8 +135,8 @@ for key,source in locales.items():
         '## '+t[12],t[13],t[14],'> '+t[15],
         '|'+t[16]+'|\n|---|---:|---:|---:|---:|\n'+'\n'.join('|'+'|'.join(row)+'|' for row in data),
         f'[{u[1]}](../docs/results/all-versions.csv)','## '+u[10],'\n'.join(f'- **{a}** · {b}' for a,b in steps),
-        '## '+t[17],t[18],'~~~powershell\n'+setup+'\n~~~','## '+t[19],'[Sohel Yousef](https://github.com/SohelYousef)',
-        '## '+t[20],f'- [Soliman Soliman](https://github.com/solimansolimanss) — {t[21]}\n- [Eng. Yousef Soliman](https://github.com/drwatson99) — {t[22]}',
+        '## '+t[17],t[18],'~~~powershell\n'+setup+'\n~~~','## '+t[19],profile(0, roles, markdown=True),
+        '## '+t[20],profile(1, roles, markdown=True),profile(2, roles, markdown=True),
         f'## [{t[4]}]({issues})',t[23]]
     put(root/'guides'/f'{key}.md','\n\n'.join(md))
 put(site/'sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{web}{path(code)}</loc></url>\n' for code in locales)+'</urlset>')

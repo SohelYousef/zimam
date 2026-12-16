@@ -15,9 +15,20 @@ Use the source ZIP or the v2.0.0 tag for the desktop application. Run `setup_mod
 
 [العربية](https://sohelyousef.github.io/zimam/ar/) · [English](https://sohelyousef.github.io/zimam/) · [简体中文](https://sohelyousef.github.io/zimam/zh/) · [Deutsch](https://sohelyousef.github.io/zimam/de/) · [Français](https://sohelyousef.github.io/zimam/fr/) · [Italiano](https://sohelyousef.github.io/zimam/it/) · [Español](https://sohelyousef.github.io/zimam/es/)
 
-**Project owner** · [Sohel Yousef](https://github.com/SohelYousef)
+**Project owner**
 
-- [Soliman Soliman](https://github.com/solimansolimanss) — Legal Researcher & AI Ethics and Compliance Lead
-- [Eng. Yousef Soliman](https://github.com/drwatson99) — Research and Development Contributor | Dataset Collection & Model Testing
+**[Sohel Yousef](https://github.com/SohelYousef)**<br>
+Founder & Technical Lead of ZIMAM<br>
+Principal Software Developer & Principal Researcher<br>
+Applied Artificial Intelligence, Computer Vision & Intelligent Systems
+
+**Contributors**
+
+**[Soliman Soliman](https://github.com/solimansolimanss)**<br>
+Legal Researcher & AI Ethics and Compliance Lead<br>
+Research and Development Contributor | Dataset Collection & Model Testing
+
+**[Eng. Yosef Soliman](https://github.com/drwatson99)**<br>
+Research and Development Contributor | Dataset Collection & Model Testing
 
 ![Sadeem S13 in ZIMAM](https://raw.githubusercontent.com/SohelYousef/zimam/v2.0.0/docs/images/sadeem-en.png)
