@@ -1,10 +1,12 @@
 [English](en.md) · [العربية](ar.md) · [简体中文](zh.md) · [Deutsch](de.md) · [Français](fr.md) · [Italiano](it.md) · [Español](es.md)
 
-# ZIMAM v2 · Análisis de vídeo con drones para detectar incendios forestales y apoyar el rescate acuático
+# ZIMAM v2 · Drones e IA para detectar incendios forestales y apoyar el rescate acuático
 
-ZIMAM ayuda a equipos forestales, pilotos de drones e investigadores de rescate acuático a revisar imágenes aéreas. Sadeem señala humo y llamas. Yamm identifica personas en el agua y posibles señales de peligro que requieren revisión.
+ZIMAM ayuda a empresas de drones y equipos de rescate a revisar humo, llamas y posibles signos de ahogamiento. Consulta los resultados y prepara una prueba local.
 
-[Ver la versión](https://github.com/SohelYousef/zimam/releases/tag/v2.1.0) · [Proponer una prueba](https://github.com/SohelYousef/zimam/issues/new?title=ZIMAM%20v2%20%7C%20) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/es/)
+[Ver la versión](https://github.com/SohelYousef/zimam/releases/tag/v2.1.0) · [Proponer una prueba](https://github.com/SohelYousef/zimam/issues/new?template=pilot.yml) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/es/)
+
+[Detección de humo y llamas en el bosque](https://sohelyousef.github.io/zimam/es/incendios-forestales/) · [Seguimiento de bañistas y señales de ahogamiento](https://sohelyousef.github.io/zimam/es/rescate-acuatico/)
 
 ## Sadeem S13 · Seguimiento del humo y las llamas
 
@@ -24,7 +26,7 @@ Yamm Y11 recuperó el mismo identificador tras 20 de 37 interrupciones, frente a
 
 Elige una grabación local, una cámara o una transmisión RTSP autorizada. Los modelos se cargan al inicio y se mantienen en memoria entre sesiones. Selecciona el modo automático, CPU o CUDA. El seguimiento empieza de nuevo con cada fuente.
 
-La reproducción y el análisis funcionan por separado. De una grabación de 30 fotogramas por segundo se suelen analizar unos tres por segundo. En Windows, cada solicitud nueva genera de uno a cuatro pitidos de volumen creciente según la puntuación. Puedes silenciar el sonido o marcar una solicitud como revisada sin borrar el registro.
+La reproducción y el análisis funcionan por separado. Cada aviso nuevo emite de uno a cuatro pulsos según la puntuación. Silenciar el sonido conserva el registro.
 
 Muestras de sonido　[25%](../docs/audio/alert-25.wav) · [55%](../docs/audio/alert-55.wav) · [78%](../docs/audio/alert-78.wav) · [95%](../docs/audio/alert-95.wav)
 
@@ -98,6 +100,6 @@ Colaborador de investigación y desarrollo | Recopilación de conjuntos de datos
 **[Eng. Yosef Soliman](https://github.com/drwatson99)**<br>
 Colaborador de investigación y desarrollo | Recopilación de conjuntos de datos y pruebas de modelos
 
-## [Proponer una prueba](https://github.com/SohelYousef/zimam/issues/new?title=ZIMAM%20v2%20%7C%20)
+## [Proponer una prueba](https://github.com/SohelYousef/zimam/issues/new?template=pilot.yml)
 
 Para una prueba o consulta técnica, describe el caso de uso, la cámara y las condiciones en una incidencia pública de GitHub. Mantén en privado las grabaciones, direcciones de transmisión, credenciales y ubicaciones precisas.

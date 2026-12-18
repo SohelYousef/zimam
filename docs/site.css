@@ -60,3 +60,46 @@ pre{margin-top:0;background:#111b17;border:1px solid var(--line);padding:19px;bo
 .owner p{margin-top:5px}
 footer{padding-block:26px;font-size:15px;border-top:1px solid var(--line);color:var(--soft)}
 @media(max-width:930px){.hero,.unit,.two{grid-template-columns:minmax(0,1fr)}.hero{padding-block:26px 36px}.unit figure{order:2}section{padding-block:32px}.actions{gap:9px}header{gap:12px}nav a{padding:5px 8px}body{font-size:16px}th,td{font-size:14px;padding:7px}.line{gap:8px}h1{font-size:clamp(31px,6.8vw,47px)}}
+
+/* Navigation between the project and the two evaluation guides */
+.logo{text-decoration:none}
+.topic-menu,.topic-link,.links,.crumb{display:flex;align-items:center}
+.topic-menu{flex-direction:column;align-items:stretch;gap:8px;margin-block:22px}
+.topic-link{justify-content:space-between;gap:16px;border-block-end:1px solid var(--line);padding:12px 0;color:var(--lime);font-weight:600;line-height:1.4;text-decoration:none}
+.topic-link.water,.topic.water .tag{color:var(--water)}
+.topic-link:hover{color:white;border-color:currentColor}
+.topic-link span:last-child{font:22px/1 system-ui}
+[dir=rtl] .topic-link span:last-child{transform:scaleX(-1)}
+.crumb{gap:12px;padding-block:12px;border-block-start:1px solid var(--line);font-size:15px;color:var(--soft)}
+.crumb a{direction:ltr}
+.topic{color:var(--ink);--accent:var(--lime)}
+.topic.water{--accent:var(--water)}
+.topic.water .hero{background:radial-gradient(ellipse at 68% 50%,#143b37,transparent 58%)}
+.topic .actions .main{background:var(--accent);border-color:var(--accent)}
+.topic .chart h2,.pilot h2{font-size:clamp(22px,2.1vw,30px);margin-bottom:24px}
+.topic .chart .bar:nth-of-type(2) i{background:var(--accent)}
+.topic .chart .bar:first-of-type i{background:#80998a}
+.topic .chart p{color:var(--soft);margin-top:22px}
+.topic .chart .bar{grid-template-columns:46px minmax(0,1fr) 32px}
+.links{gap:8px 18px;flex-wrap:wrap;font-size:15px}
+.pilot{border-inline-start:2px solid var(--accent);padding-inline-start:clamp(18px,3vw,34px)}
+.pilot .topic-link{margin-block-start:28px}
+.topic ol{padding-inline-start:1.6em}
+.topic li{padding-inline-start:.35em;margin-block:14px}
+.topic li::marker{font-weight:bold;color:var(--accent)}
+.hero>div,.two>div,.unit>div,.actions a{min-width:0;overflow-wrap:anywhere}
+.lang-home .hero{padding-block:32px 48px}
+.lang-home .hero h1{font-size:clamp(32px,3.3vw,49px)}
+.lang-home .topic-menu{margin-block:12px 16px}
+.lang-home .topic-link{padding-block:9px}
+.lang-home .hero .actions{margin-top:18px}
+@media(max-width:930px){
+ .hero,.lang-home .hero{padding-block:24px 34px}
+ .topic-menu{gap:4px}
+ .pilot{border-inline-start:none;padding-inline-start:0;padding-top:24px;border-top:1px solid var(--line)}
+}
+.topic aside + h3{margin-block:28px 12px}
+.topic .hero>div>a{display:inline-block}
+@media(min-width:931px){.topic #evidence .chart{align-self:center}}
+.topic .scale{background:#273732;border-radius:4px;overflow:hidden}
+.topic .scale i{display:block}

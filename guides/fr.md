@@ -1,10 +1,12 @@
 [English](en.md) · [العربية](ar.md) · [简体中文](zh.md) · [Deutsch](de.md) · [Français](fr.md) · [Italiano](it.md) · [Español](es.md)
 
-# ZIMAM v2 · Analyse vidéo par drone pour la détection des feux de forêt et le secours aquatique
+# ZIMAM v2 · Drones et IA pour la détection des feux de forêt et le secours aquatique
 
-ZIMAM aide les équipes forestières, les télépilotes et les chercheurs en sauvetage aquatique à examiner les vidéos aériennes. Sadeem localise la fumée et les flammes. Yamm signale les personnes dans l’eau et les signes possibles de détresse à vérifier.
+ZIMAM aide les opérateurs de drones à repérer les fumées, les flammes et les signes possibles de noyade. Consultez les résultats et préparez un essai local.
 
-[Découvrir la version](https://github.com/SohelYousef/zimam/releases/tag/v2.1.0) · [Proposer un essai](https://github.com/SohelYousef/zimam/issues/new?title=ZIMAM%20v2%20%7C%20) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/fr/)
+[Découvrir la version](https://github.com/SohelYousef/zimam/releases/tag/v2.1.0) · [Proposer un essai](https://github.com/SohelYousef/zimam/issues/new?template=pilot.yml) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/fr/)
+
+[Détection de fumée et de flammes en forêt](https://sohelyousef.github.io/zimam/fr/detection-feux-foret/) · [Suivi des baigneurs et signes de noyade](https://sohelyousef.github.io/zimam/fr/sauvetage-aquatique/)
 
 ## Sadeem S13 · Suivi de la fumée et des flammes
 
@@ -24,7 +26,7 @@ Yamm Y11 a retrouvé le même identifiant après 20 interruptions sur 37, contre
 
 Choisissez un enregistrement local, une caméra ou un flux RTSP autorisé. Les modèles se chargent au démarrage et restent en mémoire. Choisissez le mode automatique, CPU ou CUDA. Le suivi repart de zéro pour chaque source.
 
-La lecture et l’analyse sont séparées. Pour une vidéo à 30 images par seconde, environ trois images par seconde sont analysées. Sous Windows, chaque nouvelle demande produit un à quatre bips dont le volume augmente avec le score. Vous pouvez couper le son ou valider la demande sans effacer le journal.
+La lecture et l’analyse sont indépendantes. Une à quatre impulsions sonores accompagnent chaque nouvelle demande selon le score. Le mode silencieux conserve le journal.
 
 Extraits sonores　[25%](../docs/audio/alert-25.wav) · [55%](../docs/audio/alert-55.wav) · [78%](../docs/audio/alert-78.wav) · [95%](../docs/audio/alert-95.wav)
 
@@ -98,6 +100,6 @@ Contributeur en recherche et développement | Collecte de jeux de données et te
 **[Eng. Yosef Soliman](https://github.com/drwatson99)**<br>
 Contributeur en recherche et développement | Collecte de jeux de données et tests des modèles
 
-## [Proposer un essai](https://github.com/SohelYousef/zimam/issues/new?title=ZIMAM%20v2%20%7C%20)
+## [Proposer un essai](https://github.com/SohelYousef/zimam/issues/new?template=pilot.yml)
 
 Pour proposer un essai ou poser une question technique, décrivez le besoin, le type de caméra et les conditions dans un ticket GitHub public. Gardez confidentiels les vidéos, les adresses de flux, les identifiants et les lieux précis.

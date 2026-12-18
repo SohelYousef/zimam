@@ -5,3 +5,17 @@ https://sohelyousef.github.io/zimam/de/
 https://sohelyousef.github.io/zimam/fr/
 https://sohelyousef.github.io/zimam/it/
 https://sohelyousef.github.io/zimam/es/
+https://sohelyousef.github.io/zimam/wildfire-detection/
+https://sohelyousef.github.io/zimam/ar/wildfire-detection/
+https://sohelyousef.github.io/zimam/zh/wildfire-detection/
+https://sohelyousef.github.io/zimam/de/waldbranderkennung/
+https://sohelyousef.github.io/zimam/fr/detection-feux-foret/
+https://sohelyousef.github.io/zimam/it/incendi-boschivi/
+https://sohelyousef.github.io/zimam/es/incendios-forestales/
+https://sohelyousef.github.io/zimam/water-rescue/
+https://sohelyousef.github.io/zimam/ar/water-rescue/
+https://sohelyousef.github.io/zimam/zh/water-rescue/
+https://sohelyousef.github.io/zimam/de/wasserrettung/
+https://sohelyousef.github.io/zimam/fr/sauvetage-aquatique/
+https://sohelyousef.github.io/zimam/it/soccorso-acquatico/
+https://sohelyousef.github.io/zimam/es/rescate-acuatico/

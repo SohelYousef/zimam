@@ -1,10 +1,12 @@
 [English](en.md) · [العربية](ar.md) · [简体中文](zh.md) · [Deutsch](de.md) · [Français](fr.md) · [Italiano](it.md) · [Español](es.md)
 
-# ZIMAM v2 · Drohnenvideos zur Waldbranderkennung und Wasserrettung auswerten
+# ZIMAM v2 · KI für Waldbrandfrüherkennung und Wasserrettung mit Drohnen
 
-ZIMAM unterstützt Forstbetriebe, Drohnenteams und Forschungsgruppen bei der Sichtung von Luftaufnahmen. Sadeem markiert Rauch und Flammen. Yamm kennzeichnet Personen im Wasser und mögliche Anzeichen einer Notlage zur Prüfung durch Fachkräfte.
+ZIMAM hilft Drohnenteams, Rauch, Flammen und Anzeichen für Ertrinken zu erkennen. Prüfen Sie die Ergebnisse und testen Sie eigene Aufnahmen.
 
-[Zur Veröffentlichung](https://github.com/SohelYousef/zimam/releases/tag/v2.1.0) · [Pilotversuch anfragen](https://github.com/SohelYousef/zimam/issues/new?title=ZIMAM%20v2%20%7C%20) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/de/)
+[Zur Veröffentlichung](https://github.com/SohelYousef/zimam/releases/tag/v2.1.0) · [Pilotversuch anfragen](https://github.com/SohelYousef/zimam/issues/new?template=pilot.yml) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/de/)
+
+[Rauch und Flammen im Wald erkennen](https://sohelyousef.github.io/zimam/de/waldbranderkennung/) · [Schwimmer verfolgen und Anzeichen für Ertrinken prüfen](https://sohelyousef.github.io/zimam/de/wasserrettung/)
 
 ## Sadeem S13 · Rauch und Flammen verfolgen
 
@@ -24,7 +26,7 @@ Yamm Y11 stellte nach 20 von 37 Unterbrechungen dieselbe Spur-ID wieder her, Y10
 
 Wählen Sie eine lokale Datei, eine Kamera oder einen autorisierten RTSP-Stream. Die Modelle werden beim Start geladen und bleiben im Speicher. Zur Auswahl stehen Automatik, CPU und CUDA. Die Objektverfolgung beginnt für jede Quelle neu.
 
-Wiedergabe und Analyse laufen getrennt. Bei 30 Bildern pro Sekunde werden üblicherweise etwa drei Bilder pro Sekunde ausgewertet. Unter Windows erzeugt eine neue Meldung je nach Modellwert ein bis vier zunehmend lautere Signaltöne. Stummschalten und Bestätigen erhalten den Verlauf.
+Wiedergabe und Analyse laufen getrennt. Je nach Bewertung ertönen ein bis vier Signale. Beim Stummschalten bleiben die Einträge im Protokoll erhalten.
 
 Hörproben　[25%](../docs/audio/alert-25.wav) · [55%](../docs/audio/alert-55.wav) · [78%](../docs/audio/alert-78.wav) · [95%](../docs/audio/alert-95.wav)
 
@@ -98,6 +100,6 @@ Mitwirkender in Forschung und Entwicklung | Erhebung von Datensätzen und Modell
 **[Eng. Yosef Soliman](https://github.com/drwatson99)**<br>
 Mitwirkender in Forschung und Entwicklung | Erhebung von Datensätzen und Modelltests
 
-## [Pilotversuch anfragen](https://github.com/SohelYousef/zimam/issues/new?title=ZIMAM%20v2%20%7C%20)
+## [Pilotversuch anfragen](https://github.com/SohelYousef/zimam/issues/new?template=pilot.yml)
 
 Beschreiben Sie für einen Pilotversuch oder eine technische Anfrage den Einsatzbereich, Kameratyp und die Bedingungen in einem öffentlichen GitHub-Issue. Halten Sie Aufnahmen, Stream-Adressen, Zugangsdaten und genaue Standorte vertraulich.

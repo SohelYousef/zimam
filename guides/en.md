@@ -1,10 +1,12 @@
 [English](en.md) · [العربية](ar.md) · [简体中文](zh.md) · [Deutsch](de.md) · [Français](fr.md) · [Italiano](it.md) · [Español](es.md)
 
-# ZIMAM v2 · Drone video analysis for wildfire detection and water rescue
+# ZIMAM v2 · AI for wildfire detection and water rescue by drone
 
-ZIMAM helps forestry teams, drone operators and water rescue researchers review aerial footage. Sadeem highlights smoke and flames. Yamm marks people in the water and possible distress for a human reviewer.
+ZIMAM helps drone operators review smoke, flames and possible signs of drowning in aerial video. Compare results and plan a trial with your rescue team.
 
-[Explore the release](https://github.com/SohelYousef/zimam/releases/tag/v2.1.0) · [Propose a pilot](https://github.com/SohelYousef/zimam/issues/new?title=ZIMAM%20v2%20%7C%20) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/)
+[Explore the release](https://github.com/SohelYousef/zimam/releases/tag/v2.1.0) · [Propose a pilot](https://github.com/SohelYousef/zimam/issues/new?template=pilot.yml) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/)
+
+[Wildfire smoke and flame detection](https://sohelyousef.github.io/zimam/wildfire-detection/) · [Signs of drowning and swimmer tracking](https://sohelyousef.github.io/zimam/water-rescue/)
 
 ## Sadeem S13 · Smoke and flame tracking
 
@@ -24,7 +26,7 @@ Yamm Y11 recovered the same tracking ID after 20 of 37 gaps, up from 11 with Y10
 
 Pick a local recording, camera or authorized RTSP stream. Models load at startup and stay in memory between sessions. Choose automatic processing, CPU or CUDA. Each source starts with a fresh tracking history.
 
-Playback and analysis run separately. A 30 fps recording normally yields about three analyzed samples per second. New requests trigger one to four pulses on Windows as the score rises. Mute audio or acknowledge a request without erasing the log.
+Playback and analysis run separately. New alerts sound one to four pulses according to the score. Muting the sound keeps the review log intact.
 
 Alert samples　[25%](../docs/audio/alert-25.wav) · [55%](../docs/audio/alert-55.wav) · [78%](../docs/audio/alert-78.wav) · [95%](../docs/audio/alert-95.wav)
 
@@ -98,6 +100,6 @@ Research and Development Contributor | Dataset Collection & Model Testing
 **[Eng. Yosef Soliman](https://github.com/drwatson99)**<br>
 Research and Development Contributor | Dataset Collection & Model Testing
 
-## [Propose a pilot](https://github.com/SohelYousef/zimam/issues/new?title=ZIMAM%20v2%20%7C%20)
+## [Propose a pilot](https://github.com/SohelYousef/zimam/issues/new?template=pilot.yml)
 
 For a technical enquiry or evaluation, describe your use case, camera type and operating conditions in a public GitHub issue. Keep footage, stream addresses, credentials and precise locations private.

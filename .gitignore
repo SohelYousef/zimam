@@ -61,5 +61,6 @@ smart_data/
 .idea/
 !docs/images/*.png
 !docs/results/*.csv
+!docs/**/trial.csv
 !checkpoints/Y11/*.pt
 !checkpoints/Y11/*.npz

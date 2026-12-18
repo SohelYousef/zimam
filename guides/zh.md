@@ -1,10 +1,12 @@
 [English](en.md) · [العربية](ar.md) · [简体中文](zh.md) · [Deutsch](de.md) · [Français](fr.md) · [Italiano](it.md) · [Español](es.md)
 
-# ZIMAM v2 · 用于森林火灾监测与水上救援的无人机视频分析
+# ZIMAM v2 · 用无人机与人工智能识别森林火情和水中遇险迹象
 
-ZIMAM 帮助林业团队、无人机操作员和水上救援研究人员审阅航拍视频。Sadeem 标记烟雾和火焰，Yamm 标记水中人员和可能的遇险迹象，供人工复核。
+ZIMAM 帮助无人机服务商、林业巡护队和水域救援人员在本地分析航拍视频，标记烟雾、火焰和疑似溺水迹象。查看测试结果并设计试点。
 
-[查看版本](https://github.com/SohelYousef/zimam/releases/tag/v2.1.0) · [洽谈试点](https://github.com/SohelYousef/zimam/issues/new?title=ZIMAM%20v2%20%7C%20) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/zh/)
+[查看版本](https://github.com/SohelYousef/zimam/releases/tag/v2.1.0) · [洽谈试点](https://github.com/SohelYousef/zimam/issues/new?template=pilot.yml) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/zh/)
+
+[森林火灾烟雾与火焰识别](https://sohelyousef.github.io/zimam/zh/wildfire-detection/) · [疑似溺水识别与游泳者跟踪](https://sohelyousef.github.io/zimam/zh/water-rescue/)
 
 ## Sadeem S13 · 烟雾与火焰跟踪
 
@@ -24,7 +26,7 @@ ZIMAM 帮助林业团队、无人机操作员和水上救援研究人员审阅�
 
 选择本地录像、摄像头或经授权的 RTSP 视频流。程序启动时加载模型，在不同会话之间保留模型。可选择自动模式、CPU 或 CUDA。更换视频源时，跟踪记录将重新开始。
 
-播放与分析独立运行。对于每秒 30 帧的录像，通常每秒分析约 3 帧。在 Windows 上，新请求会发出一到四声提示音，分数越高，声音越响。静音或确认复核均保留日志。
+视频播放与分析独立运行。系统根据评分发出一至四声提示音。静音后仍可查阅复核记录。
 
 提示音示例　[25%](../docs/audio/alert-25.wav) · [55%](../docs/audio/alert-55.wav) · [78%](../docs/audio/alert-78.wav) · [95%](../docs/audio/alert-95.wav)
 
@@ -98,6 +100,6 @@ ZIMAM 创始人兼技术负责人<br>
 **[Eng. Yosef Soliman](https://github.com/drwatson99)**<br>
 研发贡献者 | 数据集收集与模型测试
 
-## [洽谈试点](https://github.com/SohelYousef/zimam/issues/new?title=ZIMAM%20v2%20%7C%20)
+## [洽谈试点](https://github.com/SohelYousef/zimam/issues/new?template=pilot.yml)
 
 如需开展试点或技术交流，请在 GitHub 公开议题中介绍使用场景、相机型号和运行条件。请勿公开录像、视频流地址、登录凭据或精确位置。

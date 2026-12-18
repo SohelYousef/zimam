@@ -1,10 +1,12 @@
 [English](en.md) · [العربية](ar.md) · [简体中文](zh.md) · [Deutsch](de.md) · [Français](fr.md) · [Italiano](it.md) · [Español](es.md)
 
-# ZIMAM v2 · Analisi video da drone per rilevare incendi boschivi e supportare il soccorso in acqua
+# ZIMAM v2 · Analisi video con droni e IA per gli incendi boschivi e il soccorso in acqua
 
-ZIMAM aiuta squadre forestali, piloti di droni e ricercatori nel soccorso acquatico a esaminare le riprese aeree. Sadeem evidenzia fumo e fiamme. Yamm segnala persone in acqua e possibili situazioni di difficoltà da verificare.
+ZIMAM aiuta gli operatori di droni a individuare fumo, fiamme e possibili segnali di annegamento. Consulta i risultati e prepara una prova con i tuoi filmati.
 
-[Esplora la versione](https://github.com/SohelYousef/zimam/releases/tag/v2.1.0) · [Proponi una prova](https://github.com/SohelYousef/zimam/issues/new?title=ZIMAM%20v2%20%7C%20) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/it/)
+[Esplora la versione](https://github.com/SohelYousef/zimam/releases/tag/v2.1.0) · [Proponi una prova](https://github.com/SohelYousef/zimam/issues/new?template=pilot.yml) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/it/)
+
+[Rilevamento di fumo e fiamme nei boschi](https://sohelyousef.github.io/zimam/it/incendi-boschivi/) · [Tracciamento dei bagnanti e segnali di annegamento](https://sohelyousef.github.io/zimam/it/soccorso-acquatico/)
 
 ## Sadeem S13 · Tracciamento di fumo e fiamme
 
@@ -24,7 +26,7 @@ Yamm Y11 ha recuperato lo stesso identificativo dopo 20 interruzioni su 37, risp
 
 Scegli una registrazione locale, una telecamera o un flusso RTSP autorizzato. I modelli si caricano all’avvio e restano in memoria tra le sessioni. Seleziona la modalità automatica, CPU o CUDA. Il tracciamento riparte per ogni sorgente.
 
-Riproduzione e analisi sono separate. Con un video a 30 fotogrammi al secondo, il programma ne analizza in genere circa tre al secondo. Su Windows le nuove richieste producono da uno a quattro segnali acustici di volume crescente in base al punteggio. Puoi disattivare il suono o confermare una richiesta mantenendo il registro.
+Riproduzione e analisi procedono separatamente. Ogni nuovo avviso emette da uno a quattro impulsi in base al punteggio. Il registro resta disponibile anche senza audio.
 
 Esempi audio　[25%](../docs/audio/alert-25.wav) · [55%](../docs/audio/alert-55.wav) · [78%](../docs/audio/alert-78.wav) · [95%](../docs/audio/alert-95.wav)
 
@@ -98,6 +100,6 @@ Collaboratore alla ricerca e sviluppo | Raccolta di set di dati e test dei model
 **[Eng. Yosef Soliman](https://github.com/drwatson99)**<br>
 Collaboratore alla ricerca e sviluppo | Raccolta di set di dati e test dei modelli
 
-## [Proponi una prova](https://github.com/SohelYousef/zimam/issues/new?title=ZIMAM%20v2%20%7C%20)
+## [Proponi una prova](https://github.com/SohelYousef/zimam/issues/new?template=pilot.yml)
 
 Per una prova o una domanda tecnica descrivi il caso d’uso, la telecamera e le condizioni operative in una segnalazione pubblica su GitHub. Mantieni privati video, indirizzi dei flussi, credenziali e posizioni precise.

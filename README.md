@@ -14,6 +14,14 @@ ZIMAM helps drone operators, forestry teams and water rescue researchers review 
 
 [![Sadeem S13 marks two flames separately from a smoke plume in a moving drone recording](docs/images/sadeem-en.png)](https://sohelyousef.github.io/zimam/)
 
+## Evaluate drone video with your team
+
+- [Early wildfire detection with drones and AI](https://sohelyousef.github.io/zimam/wildfire-detection/) · Compare repeat requests and time from first visible smoke to the first alert.
+- [Water rescue and signs of drowning](https://sohelyousef.github.io/zimam/water-rescue/) · Check how glare affects swimmer tracking and missed gestures.
+- [كشف حرائق الغابات](https://sohelyousef.github.io/zimam/ar/wildfire-detection/) · [رصد مؤشرات الغرق](https://sohelyousef.github.io/zimam/ar/water-rescue/)
+
+Each guide includes a downloadable trial worksheet in seven languages. Keep operational footage and personal details private.
+
 ## Sadeem S13 · Wildfire monitoring
 
 In this frame the operator can inspect two flame regions inside a larger smoke track. S13 reuses S12's camera motion compensation and light smoke recovery. It adds a flame classifier, a smoke versus fog check and spatial grouping of repeat requests. New requests produce one to four short pulses on Windows. The score controls loudness and cadence. Related updates stay in the log without sounding again.
