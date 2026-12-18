@@ -139,5 +139,9 @@ for key,source in locales.items():
         '## '+t[20],profile(1, roles, markdown=True),profile(2, roles, markdown=True),
         f'## [{t[4]}]({issues})',t[23]]
     put(root/'guides'/f'{key}.md','\n\n'.join(md))
-put(site/'sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{web}{path(code)}</loc></url>\n' for code in locales)+'</urlset>')
+urls = [web + path(code) for code in locales]
+put(site / 'sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + ''.join(f'<url><loc>{escape(url)}</loc></url>\n' for url in urls) + '</urlset>')
+put(site / 'sitemap.txt', '\n'.join(urls))
 put(site/'.nojekyll','')
