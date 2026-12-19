@@ -128,7 +128,7 @@ class FleetPanel(QWidget):
             row.addWidget(field,1)
             col.addLayout(row)
         col.addWidget(self.baud)
-        self.warning=label(tr("تُحفظ العناوين محلياً دون تشفير"),GOLD,12)
+        self.warning=label(tr("يحمي Windows روابط البث محلياً. تُستبعد من التصدير."),GOLD,12)
         self.warning.setWordWrap(True)
         col.addWidget(self.warning)
         row=layout()
@@ -215,7 +215,7 @@ class FleetPanel(QWidget):
         x=self.units[self.n]
         self.name.setText(x["name"]);self.link.setText(x["connection"])
         self.baud.setValue(x["baud"]);self.feed.setText(x["rtsp"])
-        self.warning.setText(tr("تُحفظ العناوين محلياً دون تشفير"))
+        self.warning.setText(tr("يحمي Windows روابط البث محلياً. تُستبعد من التصدير."))
         self.deck.setCurrentIndex(1)
 
     def cancel(self):
@@ -256,10 +256,13 @@ class FleetPanel(QWidget):
         self.tell("تم الاستيراد لهذه الجلسة",LIME)
 
     def export_config(self):
-        name,_=QFileDialog.getSaveFileName(self,tr("تُحفظ العناوين محلياً دون تشفير"),"zimam_fleet_config.json","JSON (*.json)")
+        name,_=QFileDialog.getSaveFileName(self,tr("يحمي Windows روابط البث محلياً. تُستبعد من التصدير."),"zimam_fleet_config.json","JSON (*.json)")
         if not name:return
-        try:write_config(Path(name),self.units)
-        except OSError:self.tell("تحقّق من العنوان وإمكانية الحفظ",DANGER);return
+        try:
+            if Path(name).resolve() == self.file.resolve():
+                raise ValueError("Choose a separate export file")
+            write_config(Path(name),self.units,export=True)
+        except (OSError,ValueError,Problem):self.tell("تحقّق من العنوان وإمكانية الحفظ",DANGER);return
         self.tell("تم الحفظ",LIME)
 
     def toggle(self):

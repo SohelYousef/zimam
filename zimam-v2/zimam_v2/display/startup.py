@@ -37,9 +37,10 @@ class Startup(QFrame):
 
     def loading(self,module):
         stage,text = {
-            "init": ("01 / 03     ENGINE",tr("تجهيز محرك التحليل")),
-            "yamm": ("02 / 03     YAMM   Y11",tr("تحميل يم وفحص الأوزان")),
-            "sadeem": ("03 / 03     SADEEM   S13",tr("تحميل سديم وفحص الأوزان")),
+            "init": ("01 / 04     ENGINE",tr("تجهيز محرك التحليل")),
+            "yamm": ("02 / 04     YAMM   Y11",tr("تحميل يم وفحص الأوزان")),
+            "sadeem": ("03 / 04     SADEEM   S13",tr("تحميل سديم وفحص الأوزان")),
+            "athar": ("04 / 04     ATHAR   A02",tr("تحميل أثر وفحص الأوزان")),
         }[module]
         self.stage.setText(stage)
         self.title.setText(text)

@@ -111,7 +111,7 @@ class Chart(QWidget):
             if key in self.tiles or key in self.waiting or self.retry.get(key,0)>time.monotonic():continue
             z,a,b=key
             req=QNetworkRequest(QUrl(f"https://tile.openstreetmap.org/{z}/{a}/{b}.png"))
-            req.setRawHeader(b"User-Agent",b"ZIMAM-Desktop/2.1.0 (+https://github.com/SohelYousef/zimam)")
+            req.setRawHeader(b"User-Agent",b"ZIMAM-Desktop/2.2.0 (+https://github.com/SohelYousef/zimam)")
             req.setTransferTimeout(9000)
             reply=self.net.get(req)
             self.waiting[key]=reply

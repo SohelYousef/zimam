@@ -8,17 +8,18 @@ root = Path(__file__).resolve().parents[1]
 site = root / 'docs'
 web = 'https://sohelyousef.github.io/zimam/'
 repo = 'https://github.com/SohelYousef/zimam'
-release = repo + '/releases/tag/v2.1.0'
+release = repo + '/releases/tag/v2.2.0'
 issues = repo + '/issues/new?template=pilot.yml'
 topics = json.loads((root / 'tools/topics.json').read_text('utf-8'))
+athar = json.loads((root / 'tools/athar.json').read_text('utf-8'))
 locales = json.loads((root / 'tools/locales.json').read_text('utf-8'))
 rows = list(csv.DictReader((site / 'results/summary.csv').open(encoding='utf-8-sig')))
 assert len(rows) == 13
-setup = r"""git clone --branch v2.1.0 https://github.com/SohelYousef/zimam.git
+setup = r"""git clone --branch v2.2.0 https://github.com/SohelYousef/zimam.git
 cd zimam
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install torch torchvision
-.\.venv\Scripts\python.exe -m pip install -r zimam-v2/requirements-display.txt
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: torch==2.14.1 torchvision==0.29.1
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: -r zimam-v2/requirements-display.txt
 .\.venv\Scripts\python.exe setup_models.py
 .\.venv\Scripts\python.exe zimam/ZIMAM_V2.pyw"""
 milestones = ['v1','S02 → S03','S04','S05','S06 → S07','S08','S09','S10','S11','S12','S13']
@@ -205,6 +206,7 @@ counts = {
 
 for key,source in locales.items():
     raw=source.splitlines()
+    land=[escape(v) for v in athar[key]]
     t=[escape(line) for line in raw]
     assert len(t)==29
     u=t[24].split('|')
@@ -222,11 +224,11 @@ for key,source in locales.items():
     sounds=''.join(f'<a dir="ltr" href="{prefix}audio/alert-{n}.wav">▷ {n}%</a>' for n in (25,55,78,95))
     photo=web+'images/sadeem-'+key+'.png'
     roles = profiles(raw)
-    schema={'@context':'https://schema.org','@type':'SoftwareSourceCode','name':'ZIMAM','version':'2.1.0','url':canonical,'codeRepository':repo,'description':raw[2],'image':photo,'inLanguage':lang(key),'programmingLanguage':'Python','author':person(0, roles),'contributor':[person(i, roles) for i in (1, 2)]}
+    schema={'@context':'https://schema.org','@type':'SoftwareSourceCode','name':'ZIMAM','version':'2.2.0','url':canonical,'codeRepository':repo,'description':raw[2],'image':photo,'inLanguage':lang(key),'programmingLanguage':'Python','author':person(0, roles),'contributor':[person(i, roles) for i in (1, 2)]}
     page = start_page(key, None, choices['title'], raw[2], photo, choices['fire']['alt'], schema)
     page += f"""
 <main class="lang-home">
-<div class="hero"><div><span class="tag"><bdi>V2.1.0</bdi>　/　{u[4]}</span>
+<div class="hero"><div><span class="tag"><bdi>V2.2.0</bdi>　/　{u[4]}</span>
 <h1>{t[1]}</h1><p>{t[2]}</p>
 <div class="topic-menu">{fire_link}{water_link}</div>
 <div class="actions"><a class="main" href="{release}">{t[3]} ↗</a><a href="{issues}">{t[4]}</a></div>
@@ -235,7 +237,9 @@ for key,source in locales.items():
 <section class="two"><div><span class="tag" dir="ltr">01　/　SADEEM S13</span><h2>{t[5]}</h2><p>{t[6]}</p>{fire_link}</div>
 <div><h3>{t[9]}</h3><p>{t[10]}</p><p>{t[11]}</p><div class="audio"><strong>{u[2]}</strong>{sounds}</div></div></section>
 <section class="unit">{fig('yamm',t[7],'water')}<div><span class="tag water" dir="ltr">02　/　YAMM Y11</span><h2>{t[7]}</h2><p>{t[8]}</p><a dir="ltr" href="{prefix}results/yamm-y11.csv" download>Yamm V1 → Y11 · CSV</a>{water_link}</div></section>
-<section id="results"><span class="tag" dir="ltr">03　/　V1 → S13</span>
+<section class="unit" id="athar"><figure><a href="{prefix}images/athar-{key}.png"><img width="1380" height="820" loading="lazy" src="{prefix}images/athar-{key}.png" alt="{land[4]}"></a><figcaption>{land[4]}</figcaption></figure>
+<div><span class="tag" dir="ltr">03　/　ATHAR A02</span><h2>{land[0]}</h2><p>{land[1]}</p><p>{land[2]}</p><a href="{prefix}results/athar-a02.csv" download>{land[6]} · CSV</a><p>{land[3]}</p><a href="{repo}/blob/v2.2.0/SECURITY.md">{land[5]}</a></div></section>
+<section id="results"><span class="tag" dir="ltr">04　/　V1 → S13</span>
 <div class="two"><div><h2>{t[12]}</h2><p>{t[13]}</p><p>{t[14]}</p></div>
 <div class="chart"><p>{u[5]} · 50</p><div dir="ltr" class="bar">S12<i style="width:100%"></i>73</div><div dir="ltr" class="bar">S13<i style="width:57.53%"></i>42</div>
 <b dir="ltr">−42.5%</b><br><a href="{prefix}results/all-versions.csv" download>{u[1]} · CSV</a></div></div>
@@ -257,6 +261,8 @@ for key,source in locales.items():
         f"[{choices['fire']['link']}]({url(key, 'fire')}) · [{choices['water']['link']}]({url(key, 'water')})",
         '## Sadeem S13 · '+t[5],t[6],f'![{t[5]}](../docs/images/sadeem-{key}.png)',
         '## Yamm Y11 · '+t[7],t[8],'[Yamm V1 → Y11 · CSV](../docs/results/yamm-y11.csv)',f'![{t[7]}](../docs/images/yamm-{key}.png)',
+        '## Athar A02 · '+land[0],land[1],land[2],f'![{land[4]}](../docs/images/athar-{key}.png)',
+        f'[{land[6]} · CSV](../docs/results/athar-a02.csv)',land[3],f'[{land[5]}](../SECURITY.md)',
         '## '+t[9],t[10],t[11],u[2]+'　'+' · '.join(f'[{n}%](../docs/audio/alert-{n}.wav)' for n in (25,55,78,95)),
         '## '+t[12],t[13],t[14],'> '+t[15],
         '|'+t[16]+'|\n|---|---:|---:|---:|---:|\n'+'\n'.join('|'+'|'.join(row)+'|' for row in data),

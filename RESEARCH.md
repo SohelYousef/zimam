@@ -26,11 +26,15 @@ Y10 and Y11 shared box positions and review timing. Arm raises are a simulated d
 
 The public Y11 bundle includes Y02 and Y03 checkpoints with local training paths removed and unchanged tensor storage. The Y11 application uses the Y03 detector, temporal and regional components and a track recovery layer. The [checksum manifest](checkpoints/Y11/sha256.json) covers all twelve files.
 
+## Land search and rescue
+
+See [Athar A01 and A02](ATHAR.md) for training, limitations, credits, checkpoint details and timing.
+
 ## Data and software credits
 
 S13 used resized excerpts of UAV videos 0003 and 0004 from [IGNITE by Wang et al.](https://huggingface.co/datasets/Kyoma001/IGNITE-fire-dataset) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Research project](https://github.com/Ding-Research-Lab/IGNITE). The [public metadata](docs/results/) records source locations, ranges and digests for ridge, slope, front, burn and the held-out brush window from the same flight. Raw footage is excluded. Historical data sources and experimental limitations are recorded in the Arabic notes for [S03](zimam-v2/S03.ar.md), [S04](zimam-v2/S04.ar.md), [S05](zimam-v2/S05.ar.md), [S06](zimam-v2/S06.ar.md), [S07](zimam-v2/S07.ar.md), [S08](zimam-v2/S08.ar.md), [S09](zimam-v2/S09.ar.md), [S10](zimam-v2/S10.ar.md), [S11](zimam-v2/S11.ar.md), [S12](zimam-v2/S12.ar.md) and [S13](zimam-v2/S13.ar.md).
 
-Review the applicable terms for each component and intended use, including [Ultralytics](https://www.ultralytics.com/license), [PyQt5](https://www.riverbankcomputing.com/software/pyqt/), [DINOv2 Small](https://huggingface.co/facebook/dinov2-small), [PyTorch](https://pytorch.org/), [Transformers](https://github.com/huggingface/transformers), and [OpenCV](https://opencv.org/). This release does not grant a separate commercial license to third-party material.
+Review the applicable terms for each component and intended use, including [Ultralytics](https://www.ultralytics.com/license), [PyQt5](https://www.riverbankcomputing.com/software/pyqt/), [DINOv2 Small](https://huggingface.co/facebook/dinov2-small), [PyTorch](https://pytorch.org/), [Transformers](https://github.com/huggingface/transformers) for historical experiments, and [OpenCV](https://opencv.org/). This release does not grant a separate commercial license to third-party material.
 
 The offline map uses simplified [Natural Earth 1:50m land polygons](https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/) in the [public domain](https://www.naturalearthdata.com/about/terms-of-use/). The optional street layer uses map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) and follows the [tile usage policy](https://operations.osmfoundation.org/policies/tiles/). Telemetry uses [pymavlink](https://github.com/ArduPilot/pymavlink). Map positions in the screenshots are simulated.
 

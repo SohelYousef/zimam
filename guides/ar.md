@@ -4,7 +4,7 @@
 
 يساعد زمام شركات الطائرات المسيّرة وفرق الإنقاذ على رصد دخان حرائق الغابات ومؤشرات الغرق في الفيديو الجوي. اطّلع على النتائج وخطوات اختبار النظام محليًا.
 
-[تصفّح الإصدار](https://github.com/SohelYousef/zimam/releases/tag/v2.1.0) · [اقترح تجربة ميدانية](https://github.com/SohelYousef/zimam/issues/new?template=pilot.yml) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/ar/)
+[تصفّح الإصدار](https://github.com/SohelYousef/zimam/releases/tag/v2.2.0) · [اقترح تجربة ميدانية](https://github.com/SohelYousef/zimam/issues/new?template=pilot.yml) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/ar/)
 
 [كشف دخان حرائق الغابات واللهب](https://sohelyousef.github.io/zimam/ar/wildfire-detection/) · [رصد مؤشرات الغرق وتتبّع السباحين](https://sohelyousef.github.io/zimam/ar/water-rescue/)
 
@@ -21,6 +21,20 @@
 [Yamm V1 → Y11 · CSV](../docs/results/yamm-y11.csv)
 
 ![الإنقاذ المائي وخريطة الأسطول](../docs/images/yamm-ar.png)
+
+## Athar A02 · البحث والإنقاذ البري بالدرونات
+
+يرصد أثر أشخاصاً محتملين في الغابات والجبال. يعوّض حركة الدرون ويقارن حركة المنطقة داخل المربع بمحيطها. يجب مراجعة الفيديو كاملاً، بما فيه الإطارات بلا مربعات.
+
+طابق أثر A02 المربع المرجعي في 92 من 234 إطار غابة مقابل 31 لـ A01 عند تداخل لا يقل عن 50٪. عند ظهور أقل من خُمس الشخص نجح في 3 من 34 فقط. استُخدمت بعض المقاطع في التطوير. في الاختبار الزمني الأخير طابق A02 خمسة عشر إطاراً من 63 مقابل صفر لـ A01.
+
+![واجهة أثر A02 خلال عرض تسجيل تمرين إنقاذ في قبرص](../docs/images/athar-ar.png)
+
+[نتائج المقارنة · CSV](../docs/results/athar-a02.csv)
+
+يحمي Windows روابط البث المحفوظة لحساب المستخدم الحالي. تُستبعد الروابط من تصدير الأسطول. قد تحتوي الملفات القديمة على بيانات دخول، فاحتفظ بها بشكل خاص.
+
+[الأمان والتحديث](../SECURITY.md)
 
 ## من الفيديو إلى المراجعة
 
@@ -75,11 +89,11 @@
 استخدم بايثون من 3.11 إلى 3.13 مع إصدارين متوافقين من PyTorch وtorchvision. نفّذ الأوامر في PowerShell. يتحقق التثبيت من بصمات الملفات ويحمّل DINOv2 Small مرة واحدة بحجم 88 ميغابايت. اختر فيديو من جهازك. لا تشمل الحزمة فيديوهات التدريب أو إعدادات الأسطول. على ويندوز يمكنك أيضًا فك ضغط حزمة الإصدار وتشغيل Install-ZIMAM.cmd مرة واحدة ثم فتح ZIMAM.cmd.
 
 ~~~powershell
-git clone --branch v2.1.0 https://github.com/SohelYousef/zimam.git
+git clone --branch v2.2.0 https://github.com/SohelYousef/zimam.git
 cd zimam
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install torch torchvision
-.\.venv\Scripts\python.exe -m pip install -r zimam-v2/requirements-display.txt
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: torch==2.14.1 torchvision==0.29.1
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: -r zimam-v2/requirements-display.txt
 .\.venv\Scripts\python.exe setup_models.py
 .\.venv\Scripts\python.exe zimam/ZIMAM_V2.pyw
 ~~~

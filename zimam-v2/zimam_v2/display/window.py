@@ -51,7 +51,7 @@ class Window(QMainWindow):
     def __init__(self, initial_module="sadeem"):
         super().__init__()
         self.feed_unit = None
-        self.setWindowTitle(tr("ZIMAM  •  زمام   |   المراقبة والإنقاذ")+"   2.1.0")
+        self.setWindowTitle(tr("ZIMAM  •  زمام   |   المراقبة والإنقاذ")+"   2.2.0")
         self.setWindowIcon(icon("mark",size=48))
         self.setLayoutDirection(Qt.LeftToRight)
         self.setMinimumSize(930, 580)
@@ -134,12 +134,12 @@ class Window(QMainWindow):
         self.boot.hide()
         self.controls()
         if errors:
-            names = {"sadeem":tr("سديم"), "yamm":tr("يم")}
+            names = {"sadeem":tr("سديم"), "yamm":tr("يم"), "athar":tr("أثر")}
             failed = " + ".join(names[key] for key in errors)
             reason = ERRORS.get(next(iter(errors.values())), ERRORS["analysis"])
             self.info(tr("تعذّر تجهيز") + f" {failed}. {reason}", DANGER)
         elif self.archived:
-            self.info(tr("سديم ويم جاهزان. هذه معاينة مسجّلة. اضغط «بدء التحليل» لتشغيل النموذج."), SAGE)
+            self.info(tr("العقول الثلاثة جاهزة. هذه معاينة مسجّلة. اضغط «بدء التحليل» لتشغيل النموذج."), SAGE)
 
     def build_header(self):
         top = pane("top")
@@ -148,16 +148,16 @@ class Window(QMainWindow):
         word = label("ZIMAM", LIME, 25, True, True)
         word.setStyleSheet("font: bold 25px 'Consolas';letter-spacing:3px;color:#c1ee79;")
         row.addWidget(word)
-        row.addWidget(label("2.1.0", SAGE, 13, True, True))
+        row.addWidget(label("2.2.0", SAGE, 13, True, True))
         row.addSpacing(15)
         self.selector = QButtonGroup(self)
         self.modes = {}
-        for key,text,sym,tone in [("yamm",tr(" يم"),"water","#69e3cb"),("sadeem",tr(" سديم"),"fire",GOLD)]:
+        for key,text,sym,tone in [("yamm",tr(" يم"),"water","#69e3cb"),("sadeem",tr(" سديم"),"fire",GOLD),("athar",tr(" أثر"),"search",LIME)]:
             btn = button(sym,text,style="mode",color=tone,size=20)
             btn.setCheckable(True)
-            btn.setMinimumWidth(114)
+            btn.setMinimumWidth(94)
             btn.setStyleSheet("QPushButton#mode:checked{color:"+tone+";border:1px solid "+tone+
-                              ";background:"+("#122d2b" if key=="yamm" else "#30281a")+";}")
+                              ";background:"+("#122d2b" if key=="yamm" else "#23331b" if key=="athar" else "#30281a")+";}")
             self.selector.addButton(btn)
             btn.clicked.connect(lambda checked,k=key:self.pick_module(k))
             self.modes[key] = btn
@@ -199,6 +199,8 @@ class Window(QMainWindow):
         head.addWidget(self.role)
         self.water_version = badge("Y11","#69e3cb")
         head.addWidget(self.water_version)
+        self.land_version = badge("A02",LIME)
+        head.addWidget(self.land_version)
         self.version = QComboBox()
         self.version.addItems(["S13","S12"])
         self.version.setFixedWidth(78)
@@ -495,11 +497,12 @@ class Window(QMainWindow):
             return
         self.module = module
         self.modes[module].setChecked(True)
+        self.land_version.setVisible(module=="athar")
         self.water_version.setVisible(module=="yamm")
         self.start.setStyleSheet("QPushButton#primary:enabled{background:#6ce4ca;color:#08221b;}"
                                  "QPushButton#primary:hover:enabled{background:#96efda;}" if module=="yamm" else "")
         self.version.setVisible(module=="sadeem")
-        self.role.setText(tr("مراقبة الحرائق والدخان") if module=="sadeem" else tr("مراقبة حالات الإنقاذ المائي"))
+        self.role.setText(tr("مراقبة الحرائق والدخان") if module=="sadeem" else tr("البحث البري عن المفقودين") if module=="athar" else tr("مراقبة حالات الإنقاذ المائي"))
         if not hasattr(self, "kind") or self.archived or (
                 self.kind == "file" and self.video_file in [str(f) for f in EXAMPLES.values()]):
             self.reset_example()
@@ -623,7 +626,7 @@ class Window(QMainWindow):
         self.change_speed()
 
     def model_version(self):
-        return "Y11" if self.module=="yamm" else self.version.currentText()
+        return {"yamm":"Y11","athar":"A02"}.get(self.module,self.version.currentText())
 
     def change_speed(self):
         speed = self.speed.currentData()
@@ -666,7 +669,7 @@ class Window(QMainWindow):
         self.last = data
         self.last_timestamp = data["at"]
         w,h = data["shape"]
-        tag = ("SADEEM   /   "+self.version.currentText() if self.module=="sadeem" else "YAMM   /   Y11")
+        tag = ("SADEEM   /   "+self.version.currentText() if self.module=="sadeem" else "ATHAR   /   A02" if self.module=="athar" else "YAMM   /   Y11")
         frame_id = data["frame"]
         caption = (f"F {frame_id:04d}    /    AI {frame_id:04d}" if self.runtime.player else
                    f"{w} x {h}    /    F {frame_id:04d}")
@@ -814,7 +817,8 @@ class Window(QMainWindow):
 
     def adjust_columns(self):
         if hasattr(self,"sidebar"):
-            self.clock.setVisible(self.width()>=1160)
+            self.clock.setVisible(self.width()>=1210)
+            self.fleet_btn.setText(tr("الخريطة والأسطول") if self.width()>=1070 else "")
             if hasattr(self,"fleet_panel"):
                 self.fleet_panel.setFixedWidth(min(550,max(350,int(self.width()*.377))))
             compact = self.height() < 765
@@ -905,7 +909,7 @@ class Window(QMainWindow):
             title_text = tr("دخان خفيف") if event.get("route")=="light_motion" else NAMES.get(event.get("label"),"—")
             if "incident_id" in event:
                 title_text += "   /   "+event["incident_id"]
-            if "track_id" in event and self.module=="yamm":
+            if "track_id" in event and self.module in ("yamm","athar"):
                 title_text += f"  #{event['track_id']}"
             if typ=="error":
                 title_text = ERRORS.get(event["code"],"—")
@@ -965,7 +969,7 @@ def main():
     app.setApplicationName("ZIMAM")
     app.setStyle("Fusion")
     app.setStyleSheet(STYLE)
-    window = Window(initial_module="yamm")
+    window = Window(initial_module="athar")
     if len(sys.argv)>1:
         window.accept_file(sys.argv[1])
     window.show()

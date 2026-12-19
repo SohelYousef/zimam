@@ -1,4 +1,3 @@
 # Optional S07 material proposals. Install alongside the project's matched torch and torchvision.
 -r requirements-video.txt
-transformers==4.56.2
 safetensors==0.6.2

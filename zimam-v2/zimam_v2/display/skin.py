@@ -24,6 +24,7 @@ AQUA = "#68e5c1"
 PATHS = {
     "monitor": "M3 4H21V17H3ZM7 21H17M12 17V21M6 11H9L11 7L14 14L16 10H18",
     "fleet": "M3 9V4H8M16 4H21V9M21 15V20H16M8 20H3V15M7 8L17 16M17 8L7 16M10 10H14V14H10Z",
+    "search": "M17 10a7 7 0 1 1-14 0a7 7 0 1 1 14 0M15 15L22 22M10 7V13M7 10H13",
     "map": "M3 5L9 3L15 6L21 4V19L15 21L9 18L3 20ZM9 3V18M15 6V21",
     "fire": "M12 2C14 9 5 9 5 15C5 19 8 22 12 22S20 19 20 14C20 11 19 8 16 6Q16 10 14 11Q16 6 12 2ZM12 14Q6 21 12 22Q18 20 12 14Z",
     "water": "M2 7Q5 4 8 7T14 7T20 7L22 7M2 12Q5 9 8 12T14 12T20 12L22 12M2 17Q5 14 8 17T14 17T20 17L22 17",
@@ -185,6 +186,10 @@ def percent(score):
 
 
 def tint(row):
+    if row["label"] == "SAR animal":
+        return SAGE
+    if row["label"] == "SAR person":
+        return LIME if row.get("confirmed") else GOLD
     if row["label"] in ("Repeated reach", "Low movement"):
         return GOLD
     if row["label"]=="Person drowning" and row.get("confirmed") is False:
@@ -314,6 +319,12 @@ class Viewport(QWidget):
             f.setPixelSize(14)
             f.setBold(True)
             p.setFont(f)
+            # Keep compact callouts clear of nearby search targets.
+            sar_boxes = []
+            for item in self.rows:
+                if item["label"] == "SAR person":
+                    a,b,c,d = item["box_xyxy"]
+                    sar_boxes.append(QRectF(l+a*iw-3,t+b*ih-3,(c-a)*iw+6,(d-b)*ih+6))
             for item in self.rows:
                 a,b,c,d = item["box_xyxy"]
                 x,y,r,u = l+a*iw,t+b*ih,l+c*iw,t+d*ih
@@ -334,6 +345,9 @@ class Viewport(QWidget):
                 if item.get("reacquired"):
                     tag += "  ·  "+tr("عاد التتبّع")
                 txt = f"{description(item)}{tag}   {percent(item['score'])}"
+                short = item["label"] == "SAR person" and len(sar_boxes)>=3 and track is not None
+                if short:
+                    txt = f"‎#{track}"
                 tw = min(QFontMetrics(f).horizontalAdvance(txt)+18,iw-4)
                 left = min(x,l+iw-tw-1)
                 # Steam, smoke and flame can share an edge. Try all sides before
@@ -341,10 +355,25 @@ class Viewport(QWidget):
                 positions = [(left,y-27),(left,u+1),(x-tw-2,y),(r+2,y),(left,y+2)]
                 for shift in range(1,len(captions)+2):
                     positions.extend([(left,y-27-28*shift),(left,y+2+28*shift)])
+                if short:
+                    mid = (x+r-tw)/2
+                    positions = [(mid+j,y-31-m) if top else (mid+j,u+5+m)
+                                 for m in (0,30,60,90) for j in (0,-tw,tw)
+                                 for top in (True,False)] + positions
                 for xx,yy in positions:
                     caption = QRectF(xx,yy,tw,26)
+                    if short and any(caption.intersects(z) for z in sar_boxes):
+                        continue
                     if bounds.contains(caption) and not any(
                             rect.intersects(caption) for rect,_,_ in captions):
+                        if short:
+                            ax,ay=(x+r)/2,(y+u)/2
+                            bx=max(xx+3,min(xx+tw-3,ax))
+                            by=max(yy,min(yy+26,ay))
+                            p.setPen(QPen(QColor(0,0,0,155),3))
+                            p.drawLine(QPointF(ax,ay),QPointF(bx,by))
+                            p.setPen(QPen(col,1.3))
+                            p.drawLine(QPointF(ax,ay),QPointF(bx,by))
                         captions.append((caption,col,txt))
                         break
             for caption,col,txt in captions:

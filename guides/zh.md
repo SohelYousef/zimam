@@ -4,7 +4,7 @@
 
 ZIMAM 帮助无人机服务商、林业巡护队和水域救援人员在本地分析航拍视频，标记烟雾、火焰和疑似溺水迹象。查看测试结果并设计试点。
 
-[查看版本](https://github.com/SohelYousef/zimam/releases/tag/v2.1.0) · [洽谈试点](https://github.com/SohelYousef/zimam/issues/new?template=pilot.yml) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/zh/)
+[查看版本](https://github.com/SohelYousef/zimam/releases/tag/v2.2.0) · [洽谈试点](https://github.com/SohelYousef/zimam/issues/new?template=pilot.yml) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/zh/)
 
 [森林火灾烟雾与火焰识别](https://sohelyousef.github.io/zimam/zh/wildfire-detection/) · [疑似溺水识别与游泳者跟踪](https://sohelyousef.github.io/zimam/zh/water-rescue/)
 
@@ -21,6 +21,20 @@ ZIMAM 帮助无人机服务商、林业巡护队和水域救援人员在本地�
 [Yamm V1 → Y11 · CSV](../docs/results/yamm-y11.csv)
 
 ![水上救援与机队地图](../docs/images/yamm-zh.png)
+
+## Athar A02 · 无人机陆地搜救
+
+Athar 在森林和山区的航拍视频中标记可能出现的人员。它补偿无人机运动，并比较候选框内外的运动。操作员应复核全部视频，包括没有检测框的画面。
+
+在 234 帧有标注的森林画面中，以 IoU ≥ 0.50 为标准，A02 匹配了 92 帧，A01 匹配了 31 帧。可见度低于 20% 时仅匹配 3/34。部分片段用于开发。最后使用不同时段测试时，A02 匹配了 15/63，A01 为 0/63。
+
+![Athar A02 桌面界面显示塞浦路斯救援演练录像](../docs/images/athar-zh.png)
+
+[对比结果 · CSV](../docs/results/athar-a02.csv)
+
+Windows 为当前用户保护本地保存的视频流地址。导出机队配置时会移除这些地址。旧文件可能含有凭据，请妥善保管。
+
+[安全与升级说明](../SECURITY.md)
 
 ## 从视频到人工复核
 
@@ -75,11 +89,11 @@ ZIMAM 帮助无人机服务商、林业巡护队和水域救援人员在本地�
 请使用 Python 3.11 至 3.13，并安装版本匹配的 PyTorch 和 torchvision。在 PowerShell 中运行以下命令。安装程序会校验文件哈希，并一次性下载 DINOv2 Small（88 MB）。请自行选择录像。发行包不含训练视频或机队配置。 在 Windows 上也可解压发行包，运行一次 Install-ZIMAM.cmd，然后打开 ZIMAM.cmd。
 
 ~~~powershell
-git clone --branch v2.1.0 https://github.com/SohelYousef/zimam.git
+git clone --branch v2.2.0 https://github.com/SohelYousef/zimam.git
 cd zimam
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install torch torchvision
-.\.venv\Scripts\python.exe -m pip install -r zimam-v2/requirements-display.txt
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: torch==2.14.1 torchvision==0.29.1
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: -r zimam-v2/requirements-display.txt
 .\.venv\Scripts\python.exe setup_models.py
 .\.venv\Scripts\python.exe zimam/ZIMAM_V2.pyw
 ~~~

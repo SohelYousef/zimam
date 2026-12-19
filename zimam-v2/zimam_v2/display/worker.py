@@ -28,6 +28,11 @@ class Pipeline:
         torch.set_num_threads(3)
         self.device = select_device(device)
         self.module = module
+        if module == "athar":
+            from ..athar_a02 import load, Search
+            self.model = load(LEGACY / "models/athar-a02.pt", self.device)
+            self.search = Search()
+            return
         self.engine = ReviewEngine(module, "desktop", Policy(score=.25 if module == "yamm" else .35))
         if module == "sadeem":
             from ..sadeem_s08 import Fusion
@@ -75,6 +80,10 @@ class Pipeline:
     def reset(self):
         """Keep verified networks, recreate every source-specific temporal state."""
         from ..core import ReviewEngine
+        if self.module == "athar":
+            from ..athar_a02 import Search
+            self.search = Search()
+            return
         self.engine = ReviewEngine(self.module, "desktop", self.engine.policy)
         if self.module == "yamm":
             from ..yamm import WaterReview
@@ -124,6 +133,9 @@ class Pipeline:
                 self.review13.cases = Incidents()
 
     def step(self, frame, stamp):
+        if self.module == "athar":
+            from ..athar_a02 import predict as locate
+            return self.search.step(stamp, locate(self.model, frame, self.device), frame)
         from ..video import predict
         from ..sadeem_materials import regions
         threshold = self.engine.policy.score
@@ -166,6 +178,8 @@ class Pipeline:
         return boxes, events
 
     def finish(self):
+        if self.module == "athar":
+            return self.search.finish()
         if self.module == "yamm":
             return self.water.finish()
         return (self.moving.recovery.finish() + self.moving.review.finish()
@@ -340,6 +354,9 @@ def main():
     sys.stdout = sys.stderr
     os.environ["OPENCV_LOG_LEVEL"] = "SILENT"
     os.environ["YOLO_VERBOSE"] = "False"
+    os.environ["YOLO_AUTOINSTALL"] = "false"
+    os.environ["YOLO_OFFLINE"] = "true"
+    os.environ["HF_HUB_OFFLINE"] = "1"
     models = Models()
     while True:
         cfg = command()
@@ -348,7 +365,7 @@ def main():
             return 0
         if op == "warmup":
             errors = {}
-            for module in ("yamm", "sadeem"):
+            for module in ("yamm", "sadeem", "athar"):
                 try:
                     models.acquire(module, "auto")
                 except Exception as ex:

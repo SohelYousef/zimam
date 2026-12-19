@@ -3,7 +3,7 @@ ZIMAM  •  زمام   ¦   المراقبة والإنقاذ|ZIMAM • Monitori
 سديم|Sadeem|萨迪姆|Sadeem|Sadeem|Sadeem|Sadeem
 يم|Yamm|亚姆|Yamm|Yamm|Yamm|Yamm
 تعذّر تجهيز|Could not prepare|无法准备|Fehler beim Laden von|Chargement impossible|Caricamento non riuscito|Error de carga
-سديم ويم جاهزان. هذه معاينة مسجّلة. اضغط «بدء التحليل» لتشغيل النموذج.|Models ready. Recorded preview. Start analysis to run a model.|模型已就绪。当前为录制预览，点击“开始分析”运行模型。|Modelle bereit. Aufzeichnung. Analyse starten, um ein Modell zu nutzen.|Modèles prêts. Aperçu enregistré. Lancez l’analyse pour utiliser le modèle.|Modelli pronti. Anteprima registrata. Avvia l’analisi per usare il modello.|Modelos listos. Vista grabada. Inicia el análisis para usar el modelo.
+العقول الثلاثة جاهزة. هذه معاينة مسجّلة. اضغط «بدء التحليل» لتشغيل النموذج.|Models ready. Recorded preview. Start analysis to run a model.|模型已就绪。当前为录制预览，点击“开始分析”运行模型。|Modelle bereit. Aufzeichnung. Analyse starten, um ein Modell zu nutzen.|Modèles prêts. Aperçu enregistré. Lancez l’analyse pour utiliser le modèle.|Modelli pronti. Anteprima registrata. Avvia l’analisi per usare il modello.|Modelos listos. Vista grabada. Inicia el análisis para usar el modelo.
 زمام|V2|智控|V2|V2|V2|V2
 التخطيط والتحكم|Planner|规划与控制|Planung|Planification|Pianificazione|Planificación
 فتح نافذة زمام الأصلية|Open the original ZIMAM window|打开原版窗口|Originalfenster öffnen|Ouvrir la fenêtre d’origine|Apri la finestra originale|Abrir la ventana original
@@ -181,7 +181,7 @@ ZIMAM  •  زمام   ¦   المراقبة والإنقاذ|ZIMAM • Monitori
 اتصال|Connect|连接|Verbinden|Connecter|Connetti|Conectar
 قطع الاتصال|Disconnect|断开|Trennen|Déconnecter|Disconnetti|Desconectar
 اسم الوحدة|Unit name|无人机名称|Einheit|Unité|Unità|Unidad
-تُحفظ العناوين محلياً دون تشفير|Addresses are saved locally without encryption|地址将以明文保存在本机|Adressen werden lokal unverschlüsselt gespeichert|Adresses enregistrées localement sans chiffrement|Indirizzi salvati in locale senza cifratura|Direcciones guardadas localmente sin cifrado
+يحمي Windows روابط البث محلياً. تُستبعد من التصدير.|Windows protects stream URLs locally. Exports omit them.|Windows 在本机保护流地址，导出时会移除这些地址。|Windows schützt Stream-URLs lokal. Exporte enthalten sie nicht.|Windows protège les URL des flux sur ce PC. Elles sont exclues des exports.|Windows protegge gli URL dei flussi in locale. Sono esclusi dalle esportazioni.|Windows protege las URL de vídeo en el equipo y las excluye de las exportaciones.
 إلغاء|Cancel|取消|Abbrechen|Annuler|Annulla|Cancelar
 حفظ|Save|保存|Speichern|Enregistrer|Salva|Guardar
 لا توجد نتائج|No matches|无匹配结果|Keine Treffer|Aucun résultat|Nessun risultato|Sin resultados
@@ -190,3 +190,8 @@ ZIMAM  •  زمام   ¦   المراقبة والإنقاذ|ZIMAM • Monitori
 تم الحفظ|Saved|已保存|Gespeichert|Enregistré|Salvato|Guardado
 تم الاستيراد لهذه الجلسة|Imported for this session|已导入本次会话|Für diese Sitzung importiert|Importé pour cette session|Importato per la sessione|Importado para esta sesión
 تحقّق من منفذ الاتصال|Check connection port|检查连接端口|Anschluss prüfen|Vérifiez le port|Controlla la porta|Comprueba el puerto
+أثر|Athar|阿萨尔|Athar|Athar|Athar|Athar
+شخص محتمل|Possible person|疑似人员|Mögliche Person|Personne possible|Possibile persona|Posible persona
+حيوان محتمل|Possible animal|疑似动物|Mögliches Tier|Animal possible|Possibile animale|Posible animal
+البحث البري عن المفقودين|Land search|陆地搜救|Vermisstensuche|Recherche terrestre|Ricerca terrestre|Búsqueda terrestre
+تحميل أثر وفحص الأوزان|Loading and verifying Athar|正在加载并校验阿萨尔|Athar laden und prüfen|Chargement et contrôle d’Athar|Caricamento e verifica di Athar|Carga y verificación de Athar

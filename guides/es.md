@@ -4,7 +4,7 @@
 
 ZIMAM ayuda a empresas de drones y equipos de rescate a revisar humo, llamas y posibles signos de ahogamiento. Consulta los resultados y prepara una prueba local.
 
-[Ver la versión](https://github.com/SohelYousef/zimam/releases/tag/v2.1.0) · [Proponer una prueba](https://github.com/SohelYousef/zimam/issues/new?template=pilot.yml) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/es/)
+[Ver la versión](https://github.com/SohelYousef/zimam/releases/tag/v2.2.0) · [Proponer una prueba](https://github.com/SohelYousef/zimam/issues/new?template=pilot.yml) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/es/)
 
 [Detección de humo y llamas en el bosque](https://sohelyousef.github.io/zimam/es/incendios-forestales/) · [Seguimiento de bañistas y señales de ahogamiento](https://sohelyousef.github.io/zimam/es/rescate-acuatico/)
 
@@ -21,6 +21,20 @@ Yamm Y11 recuperó el mismo identificador tras 20 de 37 interrupciones, frente a
 [Yamm V1 → Y11 · CSV](../docs/results/yamm-y11.csv)
 
 ![Rescate acuático y mapa de la flota](../docs/images/yamm-es.png)
+
+## Athar A02 · Búsqueda y rescate terrestre con drones
+
+Athar señala posibles personas en grabaciones de bosques y montañas. Compensa el movimiento del dron y compara el movimiento dentro del recuadro con el de su entorno. Revise todo el vídeo, incluso los fotogramas sin recuadros.
+
+Con IoU ≥ 0,50, A02 acertó en 92 de 234 fotogramas de bosque y A01 en 31. Con menos del 20 % visible, A02 acertó en 3 de 34. Algunos vídeos se usaron en el desarrollo. En la prueba final con intervalos separados, A02 acertó en 15 de 63 y A01 en ninguno.
+
+![Athar A02 muestra la grabación de un simulacro de rescate en Chipre](../docs/images/athar-es.png)
+
+[Comparación · CSV](../docs/results/athar-a02.csv)
+
+Windows protege las URL de vídeo guardadas para el usuario actual. Se excluyen de la exportación de la flota. Los archivos antiguos pueden contener credenciales. Manténgalos en privado.
+
+[Seguridad y actualización](../SECURITY.md)
 
 ## Del vídeo a la revisión
 
@@ -75,11 +89,11 @@ En una grabación de 131 segundos la primera solicitud se mantuvo en el segundo 
 Usa Python 3.11–3.13 y versiones compatibles de PyTorch y torchvision. Ejecuta los comandos en PowerShell. La instalación verifica las huellas de los archivos y descarga DINOv2 Small una sola vez (88 MB). Usa tus propias grabaciones. Se excluyen vídeos de entrenamiento y configuraciones de flota. En Windows también puedes extraer el ZIP de la versión, ejecutar Install-ZIMAM.cmd una vez y abrir ZIMAM.cmd.
 
 ~~~powershell
-git clone --branch v2.1.0 https://github.com/SohelYousef/zimam.git
+git clone --branch v2.2.0 https://github.com/SohelYousef/zimam.git
 cd zimam
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install torch torchvision
-.\.venv\Scripts\python.exe -m pip install -r zimam-v2/requirements-display.txt
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: torch==2.14.1 torchvision==0.29.1
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: -r zimam-v2/requirements-display.txt
 .\.venv\Scripts\python.exe setup_models.py
 .\.venv\Scripts\python.exe zimam/ZIMAM_V2.pyw
 ~~~

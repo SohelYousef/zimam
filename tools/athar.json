@@ -1,0 +1,65 @@
+{
+  "en": [
+    "Land search and rescue with drones",
+    "Athar flags possible people in forest and mountain footage. It compensates for drone movement and compares motion inside a candidate box with its surroundings. Operators must review the full video, including frames without boxes.",
+    "In 234 labelled forest frames, A02 matched 92 boxes and A01 matched 31 at IoU ≥ 0.50. Only 3 of 34 cases with less than 20% visibility matched. Some clips informed development. The final time-separated test scored 15 of 63 for A02 and 0 for A01.",
+    "Windows protects saved stream URLs for the current user. Fleet exports omit stream URLs. Older files may still contain credentials. Keep them private.",
+    "Athar A02 in the desktop app during a recorded rescue exercise in Cyprus",
+    "Security and upgrade notes",
+    "Comparison"
+  ],
+  "ar": [
+    "البحث والإنقاذ البري بالدرونات",
+    "يرصد أثر أشخاصاً محتملين في الغابات والجبال. يعوّض حركة الدرون ويقارن حركة المنطقة داخل المربع بمحيطها. يجب مراجعة الفيديو كاملاً، بما فيه الإطارات بلا مربعات.",
+    "طابق أثر A02 المربع المرجعي في 92 من 234 إطار غابة مقابل 31 لـ A01 عند تداخل لا يقل عن 50٪. عند ظهور أقل من خُمس الشخص نجح في 3 من 34 فقط. استُخدمت بعض المقاطع في التطوير. في الاختبار الزمني الأخير طابق A02 خمسة عشر إطاراً من 63 مقابل صفر لـ A01.",
+    "يحمي Windows روابط البث المحفوظة لحساب المستخدم الحالي. تُستبعد الروابط من تصدير الأسطول. قد تحتوي الملفات القديمة على بيانات دخول، فاحتفظ بها بشكل خاص.",
+    "واجهة أثر A02 خلال عرض تسجيل تمرين إنقاذ في قبرص",
+    "الأمان والتحديث",
+    "نتائج المقارنة"
+  ],
+  "zh": [
+    "无人机陆地搜救",
+    "Athar 在森林和山区的航拍视频中标记可能出现的人员。它补偿无人机运动，并比较候选框内外的运动。操作员应复核全部视频，包括没有检测框的画面。",
+    "在 234 帧有标注的森林画面中，以 IoU ≥ 0.50 为标准，A02 匹配了 92 帧，A01 匹配了 31 帧。可见度低于 20% 时仅匹配 3/34。部分片段用于开发。最后使用不同时段测试时，A02 匹配了 15/63，A01 为 0/63。",
+    "Windows 为当前用户保护本地保存的视频流地址。导出机队配置时会移除这些地址。旧文件可能含有凭据，请妥善保管。",
+    "Athar A02 桌面界面显示塞浦路斯救援演练录像",
+    "安全与升级说明",
+    "对比结果"
+  ],
+  "de": [
+    "Suche und Rettung an Land mit Drohnen",
+    "Athar markiert mögliche Personen in Wald- und Bergaufnahmen. Es gleicht die Drohnenbewegung aus und vergleicht die Bewegung im Rahmen mit der Umgebung. Prüfen Sie das gesamte Video, auch Bilder ohne Markierung.",
+    "Bei IoU ≥ 0,50 traf A02 in 92 von 234 Waldbildern, A01 in 31. Bei weniger als 20 % Sichtbarkeit gelangen nur 3 von 34 Treffern. Einige Clips dienten der Entwicklung. Im letzten Test mit getrennten Zeitabschnitten traf A02 in 15 von 63 Bildern, A01 in keinem.",
+    "Windows schützt gespeicherte Stream-Adressen für das aktuelle Konto. Flottenexporte enthalten diese Adressen nicht. Ältere Dateien können Zugangsdaten enthalten. Halten Sie sie vertraulich.",
+    "Athar A02 zeigt die Aufnahme einer Rettungsübung auf Zypern",
+    "Sicherheit und Aktualisierung",
+    "Vergleich"
+  ],
+  "fr": [
+    "Recherche et sauvetage terrestres par drone",
+    "Athar signale des personnes possibles dans les vidéos de forêt et de montagne. Il compense le déplacement du drone et compare le mouvement dans le cadre à celui des alentours. Examinez toute la vidéo, y compris les images sans cadre.",
+    "Avec une IoU ≥ 0,50, A02 a obtenu 92 correspondances sur 234 images de forêt, contre 31 pour A01. Sous 20 % de visibilité, A02 en a obtenu 3 sur 34. Certaines séquences ont servi au développement. Sur les périodes distinctes du dernier test, A02 en a obtenu 15 sur 63 et A01 aucune.",
+    "Windows protège les URL des flux pour le compte actuel. Les exports de flotte les excluent. Les anciens fichiers peuvent contenir des identifiants. Gardez-les confidentiels.",
+    "Athar A02 affiche un exercice de sauvetage filmé à Chypre",
+    "Sécurité et mise à jour",
+    "Comparaison"
+  ],
+  "it": [
+    "Ricerca e soccorso a terra con droni",
+    "Athar segnala possibili persone nei filmati di boschi e montagne. Compensa il movimento del drone e confronta il moto dentro il riquadro con quello circostante. Esamina tutto il video, anche i fotogrammi senza riquadri.",
+    "Con IoU ≥ 0,50, A02 ha ottenuto 92 corrispondenze su 234 fotogrammi di bosco, contro 31 per A01. Con visibilità inferiore al 20%, solo 3 su 34. Alcuni filmati sono serviti allo sviluppo. Nel test finale su intervalli distinti, A02 ha ottenuto 15 su 63 e A01 zero.",
+    "Windows protegge gli URL dei flussi per l’utente corrente. Le esportazioni della flotta li escludono. I vecchi file potrebbero contenere credenziali e vanno tenuti riservati.",
+    "Athar A02 mostra una registrazione di un’esercitazione di soccorso a Cipro",
+    "Sicurezza e aggiornamento",
+    "Confronto"
+  ],
+  "es": [
+    "Búsqueda y rescate terrestre con drones",
+    "Athar señala posibles personas en grabaciones de bosques y montañas. Compensa el movimiento del dron y compara el movimiento dentro del recuadro con el de su entorno. Revise todo el vídeo, incluso los fotogramas sin recuadros.",
+    "Con IoU ≥ 0,50, A02 acertó en 92 de 234 fotogramas de bosque y A01 en 31. Con menos del 20 % visible, A02 acertó en 3 de 34. Algunos vídeos se usaron en el desarrollo. En la prueba final con intervalos separados, A02 acertó en 15 de 63 y A01 en ninguno.",
+    "Windows protege las URL de vídeo guardadas para el usuario actual. Se excluyen de la exportación de la flota. Los archivos antiguos pueden contener credenciales. Manténgalos en privado.",
+    "Athar A02 muestra la grabación de un simulacro de rescate en Chipre",
+    "Seguridad y actualización",
+    "Comparación"
+  ]
+}

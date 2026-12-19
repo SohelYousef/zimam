@@ -9,7 +9,8 @@ import time
 from PyQt5.QtCore import QObject, QIODevice, QSaveFile, QStandardPaths, QTimer, pyqtSignal
 from PyQt5.QtNetwork import QHostAddress, QAbstractSocket, QUdpSocket, QTcpSocket
 
-from .common import source
+from .common import source, Problem
+from .stream_protection import seal, unseal
 
 def settings_path():
     root = Path(QStandardPaths.writableLocation(QStandardPaths.AppLocalDataLocation))
@@ -35,7 +36,11 @@ def endpoint(raw):
 def load_config(path):
     if path.stat().st_size>1000000:
         raise ValueError("Oversize")
-    table=json.loads(path.read_text(encoding="utf-8-sig"))
+    with path.open("rb") as stream:
+        raw = stream.read(1_000_001)
+    if len(raw) > 1_000_000:
+        raise ValueError("Oversize")
+    table=json.loads(raw.decode("utf-8-sig"))
     if not isinstance(table,dict) or not table or not set(table)<=set(map(str,range(1,51))):
         raise ValueError("Invalid unit numbers")
     result={i:unit(i) for i in range(1,51)}
@@ -43,6 +48,10 @@ def load_config(path):
         n=int(number)
         if not isinstance(row,dict):
             raise ValueError("Invalid unit")
+        if "protected_stream" in row:
+            if row.get("rtsp"):
+                raise ValueError("Ambiguous stream")
+            row["rtsp"] = unseal(row["protected_stream"])
         for key in ("name","rtsp","connection"):
             value=row.get(key,result[n][key])
             if value is None:value=""
@@ -51,15 +60,40 @@ def load_config(path):
                 raise ValueError("Invalid field")
             result[n][key]=value.strip()
         result[n]["name"]=result[n]["name"][:40] or unit(n)["name"]
+        if result[n]["rtsp"]:
+            try:
+                address(result[n]["rtsp"])
+            except Problem:
+                raise ValueError("Invalid stream") from None
+        if result[n]["connection"]:
+            endpoint(result[n]["connection"])
         baud=row.get("baud",57600)
         if not re.fullmatch(r"[0-9]{3,7}",str(baud)) or not 300<=int(baud)<=4000000:
             raise ValueError("Invalid baud")
         result[n]["baud"]=int(baud)
     return result
 
-def write_config(path,table):
+def write_config(path,table, *, export=False):
+    # Project onto known fields. Never include a URL, query token or protected
+    # blob in an exported document. Keep the active in-memory feed untouched.
+    saved = {}
+    for number, row in table.items():
+        record = {k: row[k] for k in ("name", "baud", "connection")}
+        if record["connection"]:
+            endpoint(record["connection"])
+        feed = row.get("rtsp", "")
+        record["rtsp"] = ""
+        if feed:
+            kind, value = address(feed)
+            if kind == "camera":
+                record["rtsp"] = str(value)
+            elif not export:
+                record["protected_stream"] = seal(value)
+        saved[number] = record
     path.parent.mkdir(parents=True,exist_ok=True)
-    data=json.dumps(table,ensure_ascii=False,indent=2).encode("utf-8")
+    data=json.dumps(saved,ensure_ascii=False,indent=2).encode("utf-8")
+    if len(data) > 1_000_000:
+        raise ValueError("Oversize")
     out=QSaveFile(str(path))
     if not out.open(QIODevice.WriteOnly) or out.write(data)!=len(data) or not out.commit():
         out.cancelWriting()

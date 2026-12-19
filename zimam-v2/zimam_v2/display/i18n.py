@@ -56,7 +56,7 @@ def switch(w, index):
             if text.strip() == row[old]:
                 return text.replace(row[old],row[index])
         return text
-    w.setWindowTitle(tr("ZIMAM  •  زمام   |   المراقبة والإنقاذ")+"   2.1.0")
+    w.setWindowTitle(tr("ZIMAM  •  زمام   |   المراقبة والإنقاذ")+"   2.2.0")
     for widget in w.findChildren(QWidget):
         if isinstance(widget,(QLabel,QAbstractButton)) and widget.text() and widget is not w.filename:
             widget.setText(change(widget.text()))

@@ -23,7 +23,15 @@ def example(module, version="S12"):
     """Use only the self-contained cache for the authenticated example file."""
     path = CACHE / ("s13" if module=="sadeem" and version=="S13" else module)
     try:
-        doc = json.loads((path/"preview.json").read_bytes())
+        with (path / "preview.json").open("rb") as fp:
+            raw = fp.read(8_388_609)
+        if len(raw) > 8_388_608:
+            return []
+        doc = json.loads(raw)
+        if not isinstance(doc, dict):
+            return []
+        if module=="athar" and doc.get("version")!="A02":
+            return []
         if module=="yamm" and doc.get("version")!="Y11":
             return []
         if module=="sadeem" and doc.get("version","S12")!=version:
@@ -37,14 +45,14 @@ def example(module, version="S12"):
             check_sample(sample)
             if rows and not 0 < sample["at"]-rows[-1][0]["at"] <= 10:
                 return []
-            if digest(file) != sample["preview_sha"]:
+            if file.stat().st_size > 16_777_216 or digest(file) != sample["preview_sha"]:
                 return []
             im = QPixmap(str(file))
             if im.isNull() or [im.width(), im.height()] != sample["shape"]:
                 return []
             rows.append((sample, im))
         return rows
-    except (OSError, KeyError, TypeError, ValueError, OverflowError):
+    except (OSError, KeyError, TypeError, ValueError, OverflowError, RecursionError, AttributeError):
         return []
 
 
@@ -64,6 +72,9 @@ class Session(QObject):
         for key in ("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS"):
             env.insert(key, "3")
         env.insert("PYTHONUTF8","1")
+        for key in ("PYTHONPATH", "PYTHONHOME", "PYTHONSTARTUP", "PYTHONINSPECT"):
+            env.remove(key)
+        env.insert("PYTHONNOUSERSITE","1")
         self.proc.setProcessEnvironment(env)
         self.proc.setStandardErrorFile(QProcess.nullDevice())
         self.proc.readyReadStandardOutput.connect(self.read)
@@ -222,7 +233,7 @@ class Session(QObject):
             self.player = None
         if self.warming:
             self.warming = False
-            self.prepared.emit({}, dict(sadeem=status, yamm=status))
+            self.prepared.emit({}, dict(sadeem=status, yamm=status, athar=status))
         else:
             self.done.emit(status, self.end_events if status == "done" else [])
 

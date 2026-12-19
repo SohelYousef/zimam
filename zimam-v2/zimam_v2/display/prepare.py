@@ -47,7 +47,7 @@ def build(module, start, step, count, version="S13"):
                 r["track_id"] for r in b["regions"]]
         assert [e["time_s"] for s in samples for e in s["events"]
                 if e["event"] == "review_requested"] == [4.0]
-    doc = dict(module=module, version=version if module=="sadeem" else "Y11",
+    doc = dict(module=module, version=version if module=="sadeem" else "A02" if module=="athar" else "Y11",
                samples=samples, sha=digest(file), device=pipe.device, end=end)
     (dest/"preview.json").write_text(json.dumps(doc, allow_nan=False), "utf8")
     print(module, len(samples), [len(s["boxes"]) for s in samples],
@@ -58,3 +58,4 @@ if __name__ == "__main__":
     os.environ["YOLO_VERBOSE"] = "False"
     build("sadeem", 0, 1, 15)
     build("yamm", 2410, 5, 50)
+    build("athar", 0, 5, 36, "A02")

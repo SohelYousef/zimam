@@ -1,3 +1,10 @@
+# ZIMAM v2.2.0 · Athar and security updates
+
+- Add [Athar A02](ATHAR.md) and its A01 baseline, camera motion compensation, seven interface languages and annotated comparison results.
+- Protect locally saved RTSP URLs with Windows DPAPI. Exclude network video URLs from fleet exports. Validate imported connection fields, reject desktop UNC file inputs and bound metadata reads.
+- Pin model manifests, limit the DINOv2 download, disable automatic runtime installation and check both Athar checkpoints. Update Pillow and remove the runtime Transformers dependency.
+- Keep Sadeem S13, S12 and Yamm Y11. See [security and upgrade guidance](SECURITY.md).
+
 # ZIMAM v2.1.0 · Yamm Y11 and integrated fleet map
 
 - Review video and the map in one desktop window. The earlier launcher opens the same application.

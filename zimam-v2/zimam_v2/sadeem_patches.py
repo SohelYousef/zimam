@@ -20,12 +20,8 @@ def grid():
 def visual(path, device):
     if sha(path / "model.safetensors") != DINO_SHA:
         raise ValueError("Wrong DINOv2 backbone")
-    from transformers import Dinov2Model, Dinov2Config
-    from safetensors.torch import load_file
-    net = Dinov2Model(Dinov2Config(hidden_size=384,num_hidden_layers=12,
-                                  num_attention_heads=6,image_size=518,patch_size=14))
-    net.load_state_dict(load_file(str(path / "model.safetensors")), strict=True)
-    return net.eval().to(device)
+    from .visual_dino import Visual
+    return Visual(path / "model.safetensors").eval().to(device)
 
 
 def encode(net, images):

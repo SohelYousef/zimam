@@ -1,0 +1,3 @@
+model,photos,people,matches,unmatched,tiny,tiny_matches,lying,lying_matches,animal_images_with_false_person,rock_images_with_false_person
+A01,505,936,362,142,317,49,218,133,4,0
+A02,505,936,381,118,317,67,218,131,4,1

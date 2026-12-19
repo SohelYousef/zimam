@@ -10,9 +10,10 @@ BASE = Path(__file__).resolve().parents[2]
 LEGACY = BASE.parent / "zimam"
 S12 = BASE / ".local/sadeem/S12"
 CACHE = BASE / ".local/viewer"
-EXAMPLES = {"sadeem": S12 / "media/PALE12.mp4", "yamm": BASE.parent / "shark.mp4"}
+EXAMPLES = {"athar": BASE / ".local/athar/exercise.mp4", "sadeem": S12 / "media/PALE12.mp4", "yamm": BASE.parent / "shark.mp4"}
 MEDIA = (".mp4", ".mov", ".avi", ".mkv", ".webm", ".m4v")
 NAMES = {
+    "SAR person": "شخص محتمل", "SAR animal": "حيوان محتمل",
     "smoke": "دخان", "steam": "بخار", "dust": "غبار", "fog": "ضباب", "flame": "لهب",
     "cloud": "غيوم", "Person drowning": "اشتباه غرق", "Boat": "قارب",
     "Person in water": "شخص في الماء", "Person out of water": "شخص خارج الماء",
@@ -54,13 +55,19 @@ def digest(path):
 
 
 def source(kind, raw):
+    if not isinstance(raw, str) or len(raw)>32767 or any(not c.isprintable() for c in raw):
+        raise Problem({"rtsp":"stream", "camera":"camera"}.get(kind, "source"))
     raw = raw.strip()
     if kind == "file":
         p = Path(raw.strip('"'))
         try:
-            if p.suffix.lower() not in MEDIA or not p.is_file() or not p.stat().st_size:
+            if (str(p).startswith(("\\\\", "//")) or ":" in str(p)[len(p.drive):]
+                    or p.suffix.lower() not in MEDIA or not p.is_file() or not p.stat().st_size):
                 raise Problem("source")
-            return str(p.resolve())
+            local = p.resolve(strict=True)
+            if str(local).startswith(("\\\\", "//")) or local.suffix.lower() not in MEDIA:
+                raise Problem("source")
+            return str(local)
         except (OSError, ValueError):
             raise Problem("source") from None
     if kind == "camera":
@@ -70,7 +77,9 @@ def source(kind, raw):
     if kind == "rtsp":
         try:
             url = urlsplit(raw)
-            if (url.scheme not in ("rtsp", "rtsps") or not url.hostname or url.port == 0
+            if (len(raw)>2048 or "\\" in raw or url.fragment or url.netloc.count("@")>1
+                    or "%" in (url.hostname or "") or url.netloc.endswith(":")
+                    or url.scheme not in ("rtsp", "rtsps") or not url.hostname or url.port == 0
                     or any(s.isspace() or not s.isprintable() for s in raw)):
                 raise Problem("stream")
         except ValueError:
@@ -81,6 +90,8 @@ def source(kind, raw):
 
 def fleet(path=LEGACY / "zimam_fleet_config.json"):
     try:
+        if path.stat().st_size > 1_000_000:
+            return []
         table = json.loads(path.read_bytes())
         if not isinstance(table, dict):
             raise ValueError()
@@ -92,7 +103,7 @@ def fleet(path=LEGACY / "zimam_fleet_config.json"):
             feed = str(row.get("rtsp") if row.get("rtsp") is not None else "").strip()
             result.append((str(row.get("name") or f"D-{n:02}")[:40], feed))
         return result
-    except (OSError, UnicodeError, ValueError):
+    except (OSError, UnicodeError, ValueError, RecursionError):
         return []
 
 

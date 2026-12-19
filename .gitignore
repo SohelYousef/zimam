@@ -64,3 +64,4 @@ smart_data/
 !docs/**/trial.csv
 !checkpoints/Y11/*.pt
 !checkpoints/Y11/*.npz
+!checkpoints/Athar/*.pt
