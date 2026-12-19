@@ -4,7 +4,7 @@
 
 ZIMAM hilft Drohnenteams, Rauch, Flammen und Anzeichen für Ertrinken zu erkennen. Prüfen Sie die Ergebnisse und testen Sie eigene Aufnahmen.
 
-[Zur Veröffentlichung](https://github.com/SohelYousef/zimam/releases/tag/v2.2.0) · [Pilotversuch anfragen](https://github.com/SohelYousef/zimam/issues/new?template=pilot.yml) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/de/)
+[Zur Veröffentlichung](https://github.com/SohelYousef/zimam/releases/tag/v2.2.1) · [Pilotversuch anfragen](https://github.com/SohelYousef/zimam/issues/new?template=pilot.yml) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/de/)
 
 [Rauch und Flammen im Wald erkennen](https://sohelyousef.github.io/zimam/de/waldbranderkennung/) · [Schwimmer verfolgen und Anzeichen für Ertrinken prüfen](https://sohelyousef.github.io/zimam/de/wasserrettung/)
 
@@ -85,6 +85,12 @@ In einer 131 Sekunden langen Aufnahme erschien die erste Meldung weiterhin nach 
 - **S13** · Flammenrahmen, Nebelprüfung und Gruppierung
 
 ## Unter Windows testen
+
+[Für Windows herunterladen · EXE](https://github.com/SohelYousef/zimam/releases/download/v2.2.1/ZIMAM-Setup-2.2.1-x64.exe)
+
+Die EXE installiert alle drei Modelle mit eigener CPU-Laufzeitumgebung für Windows 10 oder 11 x64. Halten Sie 4 GB frei. Der erste Download umfasst etwa 562 MB. Python wird automatisch eingerichtet. Lokale Videos lassen sich danach offline auswerten.
+
+### Installation für Entwickler
 
 Nutzen Sie Python 3.11–3.13 und zueinander passende Versionen von PyTorch und torchvision. Führen Sie die Befehle in PowerShell aus. Die Einrichtung prüft die Dateihashes und lädt DINOv2 Small einmalig herunter (88 MB). Wählen Sie eigene Aufnahmen. Trainingsvideos und Flotteneinstellungen sind ausgenommen. Unter Windows können Sie auch die ZIP-Datei der Version entpacken, einmal Install-ZIMAM.cmd ausführen und dann ZIMAM.cmd öffnen.
 

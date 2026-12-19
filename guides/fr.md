@@ -4,7 +4,7 @@
 
 ZIMAM aide les opérateurs de drones à repérer les fumées, les flammes et les signes possibles de noyade. Consultez les résultats et préparez un essai local.
 
-[Découvrir la version](https://github.com/SohelYousef/zimam/releases/tag/v2.2.0) · [Proposer un essai](https://github.com/SohelYousef/zimam/issues/new?template=pilot.yml) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/fr/)
+[Découvrir la version](https://github.com/SohelYousef/zimam/releases/tag/v2.2.1) · [Proposer un essai](https://github.com/SohelYousef/zimam/issues/new?template=pilot.yml) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/fr/)
 
 [Détection de fumée et de flammes en forêt](https://sohelyousef.github.io/zimam/fr/detection-feux-foret/) · [Suivi des baigneurs et signes de noyade](https://sohelyousef.github.io/zimam/fr/sauvetage-aquatique/)
 
@@ -85,6 +85,12 @@ Sur un enregistrement de 131 secondes, la première demande arrive toujours à 2
 - **S13** · Cadres de flamme, brouillard et regroupement
 
 ## Essayer sous Windows
+
+[Télécharger pour Windows · EXE](https://github.com/SohelYousef/zimam/releases/download/v2.2.1/ZIMAM-Setup-2.2.1-x64.exe)
+
+Le fichier EXE installe les trois modèles et leur environnement CPU sous Windows 10 ou 11 x64. Prévoyez 4 Go libres et environ 562 Mo à télécharger une fois. Python est configuré automatiquement. Les vidéos locales peuvent ensuite être analysées hors ligne.
+
+### Installation pour les développeurs
 
 Utilisez Python 3.11 à 3.13 et des versions compatibles de PyTorch et torchvision. Lancez ces commandes dans PowerShell. Le programme vérifie les empreintes des fichiers et télécharge DINOv2 Small une seule fois (88 Mo). Utilisez vos propres vidéos. Les vidéos d’entraînement et les paramètres de flotte sont exclus. Sous Windows, vous pouvez aussi extraire le fichier ZIP de la version, lancer Install-ZIMAM.cmd une fois, puis ouvrir ZIMAM.cmd.
 

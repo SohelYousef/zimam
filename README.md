@@ -2,11 +2,11 @@
 
 **Drone video analysis for wildfires, water rescue and land search and rescue**
 
-[Sohel Yousef](https://github.com/SohelYousef) · Founder & Technical Lead of ZIMAM　／　**v2.2.0** · Research release
+[Sohel Yousef](https://github.com/SohelYousef) · Founder & Technical Lead of ZIMAM　／　**v2.2.1** · Windows installer
 
 [العربية](guides/ar.md)　·　[English](guides/en.md)　·　[简体中文](guides/zh.md)　·　[Deutsch](guides/de.md)　·　[Français](guides/fr.md)　·　[Italiano](guides/it.md)　·　[Español](guides/es.md)
 
-[**Explore the illustrated site**](https://sohelyousef.github.io/zimam/)　·　[**Get the release**](https://github.com/SohelYousef/zimam/releases/tag/v2.2.0)　·　[**Discuss a pilot**](https://github.com/SohelYousef/zimam/issues/new?template=pilot.yml)
+[**Explore the illustrated site**](https://sohelyousef.github.io/zimam/)　·　[**Get the release**](https://github.com/SohelYousef/zimam/releases/tag/v2.2.1)　·　[**Discuss a pilot**](https://github.com/SohelYousef/zimam/issues/new?template=pilot.yml)
 
 ZIMAM helps drone operators, forestry teams, water rescue researchers and ground search teams review aerial video on a local Windows workstation. Open a file, connect a camera or use an authorized RTSP stream. Inspect detections in context and acknowledge requests in the review log.
 
@@ -14,7 +14,13 @@ ZIMAM helps drone operators, forestry teams, water rescue researchers and ground
 
 [![Sadeem S13 marks two flames separately from a smoke plume in a moving drone recording](docs/images/sadeem-en.png)](https://sohelyousef.github.io/zimam/)
 
-## New in 2.2.0 · Athar A02 and security updates
+## [Download for Windows · تحميل زمام لويندوز](https://github.com/SohelYousef/zimam/releases/download/v2.2.1/ZIMAM-Setup-2.2.1-x64.exe)
+
+**Windows 10/11 x64** · Run the online EXE and select **Install**. It sets up a private CPU runtime and all three models. Allow about 562 MB of downloads and 4 GB of free storage. No manual Python installation. Open **ZIMAM Desktop** from Start to analyze local video offline. Setup 2.2.1 installs the tested v2.2.0 application. The installer is unsigned. [Installation, checksums and source](windows/README.md) · [Release](https://github.com/SohelYousef/zimam/releases/tag/v2.2.1)
+
+شغّل ملف التثبيت واختر «العربية» ثم «تثبيت». سيحمّل البرنامج كل المتطلبات تلقائياً مرة واحدة. افتح **ZIMAM Desktop** من قائمة ابدأ. يعمل تحليل الفيديو المحلي دون إنترنت. رقم المثبّت 2.2.1، وإصدار برنامج التحليل 2.2.0.
+
+## Athar A02 and security updates in 2.2.0
 
 [![Athar flags possible people during a recorded rescue exercise in Cyprus](docs/images/athar-en.png)](ATHAR.md)
 
@@ -59,7 +65,7 @@ Y11 recovered the same tracking ID after **20 of 37** short gaps, up from 11 wit
 
 ## Run the desktop application
 
-**Windows ZIP** · Install 64-bit Python 3.11–3.13 with the `python` command available. Extract [the Windows package](https://github.com/SohelYousef/zimam/releases/download/v2.2.0/ZIMAM-2.2.0-Windows.zip) to a fresh writable folder. Run `Install-ZIMAM.cmd` once with internet access, then open `ZIMAM.cmd`. Allow several GB for dependencies. The package contains source code, model components and launch scripts. Python and PyTorch are installed separately.
+**Developer ZIP for v2.2.0** · Install 64-bit Python 3.11–3.13 with the `python` command available. Extract [the Windows package](https://github.com/SohelYousef/zimam/releases/download/v2.2.0/ZIMAM-2.2.0-Windows.zip) to a fresh writable folder. Run `Install-ZIMAM.cmd` once with internet access, then open `ZIMAM.cmd`. Allow several GB for dependencies. The package contains source code, model components and launch scripts. Python and PyTorch are installed separately.
 
 **Manual setup** · Use 64-bit Windows with Git and Python 3.11–3.13. The development workstation used Python 3.13. For GPU support select a matching PyTorch and torchvision build for your hardware using the [PyTorch installer guide](https://pytorch.org/get-started/locally/). In PowerShell, start from a directory where you want the checkout.
 

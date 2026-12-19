@@ -8,7 +8,9 @@ root = Path(__file__).resolve().parents[1]
 site = root / 'docs'
 web = 'https://sohelyousef.github.io/zimam/'
 repo = 'https://github.com/SohelYousef/zimam'
-release = repo + '/releases/tag/v2.2.0'
+release = repo + '/releases/tag/v2.2.1'
+installer = repo + '/releases/download/v2.2.1/ZIMAM-Setup-2.2.1-x64.exe'
+windows = json.loads((root / 'tools/windows.json').read_text('utf-8'))
 issues = repo + '/issues/new?template=pilot.yml'
 topics = json.loads((root / 'tools/topics.json').read_text('utf-8'))
 athar = json.loads((root / 'tools/athar.json').read_text('utf-8'))
@@ -206,6 +208,7 @@ counts = {
 
 for key,source in locales.items():
     raw=source.splitlines()
+    download, desktop_info, developer_setup = map(escape, windows[key])
     land=[escape(v) for v in athar[key]]
     t=[escape(line) for line in raw]
     assert len(t)==29
@@ -224,14 +227,14 @@ for key,source in locales.items():
     sounds=''.join(f'<a dir="ltr" href="{prefix}audio/alert-{n}.wav">▷ {n}%</a>' for n in (25,55,78,95))
     photo=web+'images/sadeem-'+key+'.png'
     roles = profiles(raw)
-    schema={'@context':'https://schema.org','@type':'SoftwareSourceCode','name':'ZIMAM','version':'2.2.0','url':canonical,'codeRepository':repo,'description':raw[2],'image':photo,'inLanguage':lang(key),'programmingLanguage':'Python','author':person(0, roles),'contributor':[person(i, roles) for i in (1, 2)]}
+    schema={'@context':'https://schema.org','@type':'SoftwareSourceCode','name':'ZIMAM','version':'2.2.1','url':canonical,'codeRepository':repo,'description':raw[2],'image':photo,'inLanguage':lang(key),'programmingLanguage':'Python','author':person(0, roles),'contributor':[person(i, roles) for i in (1, 2)]}
     page = start_page(key, None, choices['title'], raw[2], photo, choices['fire']['alt'], schema)
     page += f"""
 <main class="lang-home">
-<div class="hero"><div><span class="tag"><bdi>V2.2.0</bdi>　/　{u[4]}</span>
+<div class="hero"><div><span class="tag"><bdi>V2.2.1</bdi>　/　{u[4]}</span>
 <h1>{t[1]}</h1><p>{t[2]}</p>
 <div class="topic-menu">{fire_link}{water_link}</div>
-<div class="actions"><a class="main" href="{release}">{t[3]} ↗</a><a href="{issues}">{t[4]}</a></div>
+<div class="actions"><a class="main" href="{installer}">{download} · EXE ↓</a><a href="{release}">{t[3]} ↗</a><a href="{issues}">{t[4]}</a></div>
 <nav><a href="#install">{u[7]}</a><a href="#results">{u[8]}</a><a href="#team">{u[9]}</a></nav>
 </div>{fig('sadeem',t[5],'fire')}</div>
 <section class="two"><div><span class="tag" dir="ltr">01　/　SADEEM S13</span><h2>{t[5]}</h2><p>{t[6]}</p>{fire_link}</div>
@@ -246,7 +249,7 @@ for key,source in locales.items():
 <aside>{t[15]}</aside>
 <div class="table"><table><thead><tr>{headers}</tr></thead><tbody>{table}</tbody></table></div>
 <details open><summary>{u[10]}</summary><ul>{story}</ul></details></section>
-<section class="two" id="install"><div><h2>{t[17]}</h2><p>{t[18]}</p><a href="{repo}">{u[3]} · GitHub ↗</a></div>
+<section class="two" id="install"><div><h2>{t[17]}</h2><p>{desktop_info}</p><div class="actions"><a class="main" href="{installer}">{download} · EXE ↓</a></div><p>{developer_setup}</p><p>{t[18]}</p><a href="{repo}">{u[3]} · GitHub ↗</a></div>
 <pre dir="ltr"><code>{escape(setup)}</code></pre></section>
 <section class="two" id="team"><div class="owner"><small>{t[19]}</small>{profile(0, roles)}<hr style="border:0;border-top:1px solid #30423a"><small>{t[20]}</small>
 {profile(1, roles)}{profile(2, roles)}</div>
@@ -267,7 +270,7 @@ for key,source in locales.items():
         '## '+t[12],t[13],t[14],'> '+t[15],
         '|'+t[16]+'|\n|---|---:|---:|---:|---:|\n'+'\n'.join('|'+'|'.join(row)+'|' for row in data),
         f'[{u[1]}](../docs/results/all-versions.csv)','## '+u[10],'\n'.join(f'- **{a}** · {b}' for a,b in steps),
-        '## '+t[17],t[18],'~~~powershell\n'+setup+'\n~~~','## '+t[19],profile(0, roles, markdown=True),
+        '## '+t[17],f'[{download} · EXE]({installer})',desktop_info,'### '+developer_setup,t[18],'~~~powershell\n'+setup+'\n~~~','## '+t[19],profile(0, roles, markdown=True),
         '## '+t[20],profile(1, roles, markdown=True),profile(2, roles, markdown=True),
         f'## [{t[4]}]({issues})',t[23]]
     put(root/'guides'/f'{key}.md','\n\n'.join(md))

@@ -1,0 +1,37 @@
+{
+  "en": [
+    "Download for Windows",
+    "The EXE sets up a private CPU runtime and all three models on Windows 10 or 11 x64. Allow 4 GB of free space and about 562 MB of downloads once. No manual Python setup. Local video works offline.",
+    "Developer setup"
+  ],
+  "ar": [
+    "تحميل لويندوز",
+    "يشغّل المثبّت العقول الثلاثة على المعالج العادي في ويندوز 10 و11 بنواة x64. وفّر 4 غيغابايت فارغة واتصالاً بالإنترنت لتنزيل نحو 562 ميغابايت أول مرة. ما من حاجة لتثبيت بايثون يدوياً. يعمل تحليل الملفات المحلية بعدها دون إنترنت.",
+    "تثبيت المطوّرين"
+  ],
+  "zh": [
+    "下载 Windows 版",
+    "安装程序为 Windows 10 或 11 x64 配置独立的 CPU 运行环境及三个模型。请预留 4 GB 磁盘空间，首次联网下载约 562 MB。无需手动安装 Python，之后可离线分析本地视频。",
+    "开发者安装"
+  ],
+  "de": [
+    "Für Windows herunterladen",
+    "Die EXE installiert alle drei Modelle mit eigener CPU-Laufzeitumgebung für Windows 10 oder 11 x64. Halten Sie 4 GB frei. Der erste Download umfasst etwa 562 MB. Python wird automatisch eingerichtet. Lokale Videos lassen sich danach offline auswerten.",
+    "Installation für Entwickler"
+  ],
+  "fr": [
+    "Télécharger pour Windows",
+    "Le fichier EXE installe les trois modèles et leur environnement CPU sous Windows 10 ou 11 x64. Prévoyez 4 Go libres et environ 562 Mo à télécharger une fois. Python est configuré automatiquement. Les vidéos locales peuvent ensuite être analysées hors ligne.",
+    "Installation pour les développeurs"
+  ],
+  "it": [
+    "Scarica per Windows",
+    "Il file EXE configura i tre modelli e un ambiente CPU dedicato per Windows 10 o 11 x64. Servono 4 GB liberi e circa 562 MB da scaricare una volta. Python viene configurato automaticamente. I video locali si possono poi analizzare offline.",
+    "Installazione per sviluppatori"
+  ],
+  "es": [
+    "Descargar para Windows",
+    "El EXE configura los tres modelos y su entorno de CPU en Windows 10 u 11 x64. Reserva 4 GB de espacio y una descarga inicial de unos 562 MB. Python se instala automáticamente. Después puedes analizar vídeos locales sin conexión.",
+    "Instalación para desarrolladores"
+  ]
+}

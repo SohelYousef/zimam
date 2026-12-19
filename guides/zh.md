@@ -4,7 +4,7 @@
 
 ZIMAM 帮助无人机服务商、林业巡护队和水域救援人员在本地分析航拍视频，标记烟雾、火焰和疑似溺水迹象。查看测试结果并设计试点。
 
-[查看版本](https://github.com/SohelYousef/zimam/releases/tag/v2.2.0) · [洽谈试点](https://github.com/SohelYousef/zimam/issues/new?template=pilot.yml) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/zh/)
+[查看版本](https://github.com/SohelYousef/zimam/releases/tag/v2.2.1) · [洽谈试点](https://github.com/SohelYousef/zimam/issues/new?template=pilot.yml) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/zh/)
 
 [森林火灾烟雾与火焰识别](https://sohelyousef.github.io/zimam/zh/wildfire-detection/) · [疑似溺水识别与游泳者跟踪](https://sohelyousef.github.io/zimam/zh/water-rescue/)
 
@@ -85,6 +85,12 @@ Windows 为当前用户保护本地保存的视频流地址。导出机队配置
 - **S13** · 独立火焰框、雾气检查和事件合并
 
 ## 在 Windows 上试用
+
+[下载 Windows 版 · EXE](https://github.com/SohelYousef/zimam/releases/download/v2.2.1/ZIMAM-Setup-2.2.1-x64.exe)
+
+安装程序为 Windows 10 或 11 x64 配置独立的 CPU 运行环境及三个模型。请预留 4 GB 磁盘空间，首次联网下载约 562 MB。无需手动安装 Python，之后可离线分析本地视频。
+
+### 开发者安装
 
 请使用 Python 3.11 至 3.13，并安装版本匹配的 PyTorch 和 torchvision。在 PowerShell 中运行以下命令。安装程序会校验文件哈希，并一次性下载 DINOv2 Small（88 MB）。请自行选择录像。发行包不含训练视频或机队配置。 在 Windows 上也可解压发行包，运行一次 Install-ZIMAM.cmd，然后打开 ZIMAM.cmd。
 

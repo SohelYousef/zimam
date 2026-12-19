@@ -1,3 +1,9 @@
+# ZIMAM v2.2.1 · Windows installer
+
+- Install the existing v2.2.0 desktop, a private CPU runtime and verified models with one [Windows x64 setup EXE](windows/README.md). Local video review works offline after setup.
+- Verify digests, resume downloads, check all three models, add shortcuts and register removal in Windows Settings for the current account.
+- Publish install instructions in the seven supported languages. The public EXE retrieves third-party components from upstream. Model weights, training results and project licensing are unchanged.
+
 # ZIMAM v2.2.0 · Athar and security updates
 
 - Add [Athar A02](ATHAR.md) and its A01 baseline, camera motion compensation, seven interface languages and annotated comparison results.

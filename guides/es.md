@@ -4,7 +4,7 @@
 
 ZIMAM ayuda a empresas de drones y equipos de rescate a revisar humo, llamas y posibles signos de ahogamiento. Consulta los resultados y prepara una prueba local.
 
-[Ver la versión](https://github.com/SohelYousef/zimam/releases/tag/v2.2.0) · [Proponer una prueba](https://github.com/SohelYousef/zimam/issues/new?template=pilot.yml) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/es/)
+[Ver la versión](https://github.com/SohelYousef/zimam/releases/tag/v2.2.1) · [Proponer una prueba](https://github.com/SohelYousef/zimam/issues/new?template=pilot.yml) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/es/)
 
 [Detección de humo y llamas en el bosque](https://sohelyousef.github.io/zimam/es/incendios-forestales/) · [Seguimiento de bañistas y señales de ahogamiento](https://sohelyousef.github.io/zimam/es/rescate-acuatico/)
 
@@ -85,6 +85,12 @@ En una grabación de 131 segundos la primera solicitud se mantuvo en el segundo 
 - **S13** · Recuadros de llamas, niebla y agrupación
 
 ## Probar en Windows
+
+[Descargar para Windows · EXE](https://github.com/SohelYousef/zimam/releases/download/v2.2.1/ZIMAM-Setup-2.2.1-x64.exe)
+
+El EXE configura los tres modelos y su entorno de CPU en Windows 10 u 11 x64. Reserva 4 GB de espacio y una descarga inicial de unos 562 MB. Python se instala automáticamente. Después puedes analizar vídeos locales sin conexión.
+
+### Instalación para desarrolladores
 
 Usa Python 3.11–3.13 y versiones compatibles de PyTorch y torchvision. Ejecuta los comandos en PowerShell. La instalación verifica las huellas de los archivos y descarga DINOv2 Small una sola vez (88 MB). Usa tus propias grabaciones. Se excluyen vídeos de entrenamiento y configuraciones de flota. En Windows también puedes extraer el ZIP de la versión, ejecutar Install-ZIMAM.cmd una vez y abrir ZIMAM.cmd.
 

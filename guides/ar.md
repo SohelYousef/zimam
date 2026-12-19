@@ -4,7 +4,7 @@
 
 يساعد زمام شركات الطائرات المسيّرة وفرق الإنقاذ على رصد دخان حرائق الغابات ومؤشرات الغرق في الفيديو الجوي. اطّلع على النتائج وخطوات اختبار النظام محليًا.
 
-[تصفّح الإصدار](https://github.com/SohelYousef/zimam/releases/tag/v2.2.0) · [اقترح تجربة ميدانية](https://github.com/SohelYousef/zimam/issues/new?template=pilot.yml) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/ar/)
+[تصفّح الإصدار](https://github.com/SohelYousef/zimam/releases/tag/v2.2.1) · [اقترح تجربة ميدانية](https://github.com/SohelYousef/zimam/issues/new?template=pilot.yml) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/ar/)
 
 [كشف دخان حرائق الغابات واللهب](https://sohelyousef.github.io/zimam/ar/wildfire-detection/) · [رصد مؤشرات الغرق وتتبّع السباحين](https://sohelyousef.github.io/zimam/ar/water-rescue/)
 
@@ -85,6 +85,12 @@
 - **S13** · مربعات اللهب وفحص الضباب وتجميع التنبيهات
 
 ## جرّب زمام على ويندوز
+
+[تحميل لويندوز · EXE](https://github.com/SohelYousef/zimam/releases/download/v2.2.1/ZIMAM-Setup-2.2.1-x64.exe)
+
+يشغّل المثبّت العقول الثلاثة على المعالج العادي في ويندوز 10 و11 بنواة x64. وفّر 4 غيغابايت فارغة واتصالاً بالإنترنت لتنزيل نحو 562 ميغابايت أول مرة. ما من حاجة لتثبيت بايثون يدوياً. يعمل تحليل الملفات المحلية بعدها دون إنترنت.
+
+### تثبيت المطوّرين
 
 استخدم بايثون من 3.11 إلى 3.13 مع إصدارين متوافقين من PyTorch وtorchvision. نفّذ الأوامر في PowerShell. يتحقق التثبيت من بصمات الملفات ويحمّل DINOv2 Small مرة واحدة بحجم 88 ميغابايت. اختر فيديو من جهازك. لا تشمل الحزمة فيديوهات التدريب أو إعدادات الأسطول. على ويندوز يمكنك أيضًا فك ضغط حزمة الإصدار وتشغيل Install-ZIMAM.cmd مرة واحدة ثم فتح ZIMAM.cmd.
 

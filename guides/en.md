@@ -4,7 +4,7 @@
 
 ZIMAM helps drone operators review smoke, flames and possible signs of drowning in aerial video. Compare results and plan a trial with your rescue team.
 
-[Explore the release](https://github.com/SohelYousef/zimam/releases/tag/v2.2.0) · [Propose a pilot](https://github.com/SohelYousef/zimam/issues/new?template=pilot.yml) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/)
+[Explore the release](https://github.com/SohelYousef/zimam/releases/tag/v2.2.1) · [Propose a pilot](https://github.com/SohelYousef/zimam/issues/new?template=pilot.yml) · [ZIMAM ↗](https://sohelyousef.github.io/zimam/)
 
 [Wildfire smoke and flame detection](https://sohelyousef.github.io/zimam/wildfire-detection/) · [Signs of drowning and swimmer tracking](https://sohelyousef.github.io/zimam/water-rescue/)
 
@@ -85,6 +85,12 @@ On one 131-second recording the first request stayed at 20.35 seconds. Requests 
 - **S13** · Flame boxes, fog checks and incident grouping
 
 ## Try it on Windows
+
+[Download for Windows · EXE](https://github.com/SohelYousef/zimam/releases/download/v2.2.1/ZIMAM-Setup-2.2.1-x64.exe)
+
+The EXE sets up a private CPU runtime and all three models on Windows 10 or 11 x64. Allow 4 GB of free space and about 562 MB of downloads once. No manual Python setup. Local video works offline.
+
+### Developer setup
 
 Use Python 3.11–3.13 and a compatible PyTorch and torchvision pair. Run these commands in PowerShell. The setup checks hashes and downloads DINOv2 Small once (88 MB). Use your own footage. Training videos and fleet settings are excluded. On Windows you can also extract the release ZIP, run Install-ZIMAM.cmd once and open ZIMAM.cmd.
 

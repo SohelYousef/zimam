@@ -1,5 +1,7 @@
 # Security and safe upgrades
 
+The [v2.2.1 Windows installer](windows/README.md) verifies its downloads and sets up the existing desktop in its own directory. Verify the EXE against its GitHub release digest before use. It is unsigned. The ZIP steps below apply to the developer package.
+
 Use [ZIMAM v2.2.0](https://github.com/SohelYousef/zimam/releases/tag/v2.2.0) for current testing. Earlier builds remain available for comparison and do not receive these changes automatically.
 
 ## Upgrade on Windows
